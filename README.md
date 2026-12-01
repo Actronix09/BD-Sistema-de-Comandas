@@ -2,13 +2,15 @@
 
 **Sitio del proyecto:** <https://actronix09.github.io/BD-Sistema-de-Comandas/>
 
-**Aplicación del sistema de comandas:** <https://github.com/Actronix09/Sistema-de-Comandas> · **Demo en línea:** <https://actronix09.github.io/Sistema-de-Comandas/>
+**Aplicación del sistema de comandas:** <https://github.com/Actronix09/Sistema-de-Comandas>
+
+**Demo en línea:** <https://actronix09.github.io/Sistema-de-Comandas/>
 
 ---
 
 |Alumnos|Boleta|@GitHub|
 |---|---|---|
-|Damas Garnica Adrian|2034630785|[@Actronix09](<https://github.com/Actronix09>)|
+|Damas Garnica Adrian|2023630785|[@Actronix09](<https://github.com/Actronix09>)|
 |Hernandez Barrios Samuel Rodrigo|2026630008|[@Samuel-Hdzx07](<https://github.com/Samuel-Hdzx07>)|
 
 **Grupo:** 3CV4
@@ -24,6 +26,12 @@
 - **Fork del equipo:** [Samuel-Hdzx07/Proyecto-Asig-Sismos](<https://github.com/Samuel-Hdzx07/Proyecto-Asig-Sismos>)
 - **Identificador de la confirmación del fork:** `8569667cf4f46fab640dba3f82a7b324ca7efaf7`
 
+**Cambios en el equipo:**
+
+- **Práctica 2 (4-Octubre-2026):** cada integrante analizó un proyecto por su cuenta. Adrian trabajó el de obra pública y registró sus tres propuestas en los issues [#12](https://github.com/Actronix09/BD-Sistema-de-Comandas/issues/12), [#13](https://github.com/Actronix09/BD-Sistema-de-Comandas/issues/13) y [#14](https://github.com/Actronix09/BD-Sistema-de-Comandas/issues/14).
+- **14-Octubre-2026:** se integraron al equipo Esparza Ramón Fernando Adán y Ramos Padrón Jesús Emmanuel, y el equipo tomó como proyecto asignado *Visualización de Impacto de Sismos*. Con el visto bueno del profesor, Adrian dejó obra pública y pasó a Sismos, tanto en el proyecto asignado como en las [fuentes alternas](#trabajo-extra-fuentes-alternas).
+- **3-Noviembre-2026:** Fernando y Jesús dejaron el equipo. Desde las Prácticas 4 y 5 el equipo son Adrian y Samuel.
+
 ---
 
 En el siguiente repositorio se presenta el trabajo de investigación y desarrollo correspondiente a las prácticas de la asignatura de *Bases de Datos*.
@@ -32,6 +40,7 @@ En el siguiente repositorio se presenta el trabajo de investigación y desarroll
 
 - [Práctica 1. Investigación, caso de estudio y entorno](#práctica-1-investigación-caso-de-estudio-y-entorno)
 - [Práctica 2. Artículos y modelo entidad-relación extendido](#práctica-2-artículos-y-modelo-entidad-relación-extendido)
+  - [Trabajo extra: fuentes alternas](#trabajo-extra-fuentes-alternas)
 - [Práctica 3. Transformación al modelo relacional](#práctica-3-transformación-al-modelo-relacional)
 - [Prácticas 4 y 5. Dominios, carga, permisos e integridad referencial](#prácticas-4-y-5-dominios-carga-permisos-e-integridad-referencial)
 - [Prácticas 6, 7 y 8. Normalización, álgebra relacional y contenedor](#prácticas-6-7-y-8-normalización-álgebra-relacional-y-contenedor) (en desarrollo)
@@ -119,6 +128,23 @@ En el siguiente repositorio se presenta el trabajo de investigación y desarroll
   - [Justificación](<docs/practica2/ModeloEntidadRelaciónExtendido.md#justificación>)
 
 **Diagramas:** [EER en notación de Peter Chen](<modelo/diagrama-eer-chen.png>) y [EER en notación Crow's Foot](<modelo/diagrama-eer-crowsfeet.png>).
+
+### Trabajo extra: fuentes alternas
+
+Repositorio: [Actronix09/fuentes-alternas](https://github.com/Actronix09/fuentes-alternas) (22 al 27-Octubre-2026).
+
+Se ampliaron los almacenes de datos de los tres artículos con fuentes oficiales y citables. Cada sistema conserva el modelo original y suma un hecho nuevo, cargado con un ETL que se puede repetir y verificar. No se generaron registros ficticios.
+
+| Sistema | Fuente agregada | Quién lo hizo |
+| :-- | :-- | :-- |
+| Sismos | USGS ANSS ComCat, cruzado con el catálogo del SSN | **Adrian:** esquema, ETL, cruce con ComCat, hallazgo de las fechas recorridas e integración con la interfaz original (22 y 23-Octubre) |
+| Sismos: población y Norteamérica | Census Bureau, Statistics Canada y eventos de ComCat en EE. UU. y Canadá | **Samuel** (27-Octubre) |
+| Agua CDMX | SACMEX, reportes ciudadanos de agua | **Samuel:** ETL, integración y grafo RDF (23-Octubre) |
+| Obra pública | SHCP, gasto federalizado (SRFT) 2025 | **Samuel:** ETL y expedientes (23-Octubre) |
+
+Adrian armó la base del repositorio (22-Octubre) y el 27-Octubre separó los tres sistemas en un script por fuente.
+
+Cómo se ejecuta y qué se demuestra: [`README.md`](https://github.com/Actronix09/fuentes-alternas/blob/main/README.md) y [`ENTREGA.md`](https://github.com/Actronix09/fuentes-alternas/blob/main/ENTREGA.md) del repositorio.
 
 ## Práctica 3. Transformación al modelo relacional
 
