@@ -1,0 +1,51 @@
+== Dependencias de F que no salen de la clave primaria
+-- violaciones = valores del lado izquierdo con más de un valor del lado derecho
+                      dependencia                       | violaciones 
+--------------------------------------------------------+-------------
+ usuario: usuario → id_usuario                          |           0
+ usuario: fecha_nacimiento → día, mes, año              |           0
+ evento: fecha → día, mes, año                          |           0
+ cuenta: folio → numero_evento, numero_mesa, secuencial |           0
+ producto: nombre → id_producto                         |           0
+ ingrediente: nombre → id_ingrediente                   |           0
+ comanda: fecha_hora → día, mes, año, hora              |           0
+ pago: fecha_hora → día, mes, año, hora                 |           0
+ anticipo: fecha → día, mes, año                        |           0
+
+== bar_cocina: estacion_asignada → estado (el diccionario dice que estado es de la estación)
+ estacion_asignada |   estado   | personas 
+-------------------+------------+----------
+ bar               | desocupado |       14
+ bar               | ocupado    |        6
+ cocina            | desocupado |       13
+ cocina            | ocupado    |       12
+
+== Reglas que NO son dependencias, aunque los datos parezcan cumplirlas
+-- 1. fecha → numero_evento: "se suele atender un único evento a la vez" (suele, no siempre)
+ fechas_con_mas_de_un_evento 
+-----------------------------
+                           0
+
+-- 2. cuenta → id_mesero de la comanda: "una mesa puede ser atendida por más de un mesero"
+ cuentas_con_mas_de_un_mesero 
+------------------------------
+                            0
+
+-- 3. id_producto → precio_cobrado: los precios "cambian por temporada"
+ productos_cobrados_a_mas_de_un_precio 
+---------------------------------------
+                                     0
+
+-- 4. (numero_evento, id_producto) → cantidad_acordada en acuerdo: el mismo producto
+--    puede venir en dos paquetes del mismo evento, cada uno con su cantidad
+--    (comandas_carga no tiene la migración 003, así que modo_cobro no se puede revisar aquí)
+ productos_en_dos_paquetes_del_mismo_evento | con_cantidades_distintas 
+--------------------------------------------+--------------------------
+                                          0 |                        0
+
+-- 5. (numero_evento, numero_mesa, nombre) → secuencial en cuenta: el nombre solo es único
+--    entre las cuentas ABIERTAS de la mesa (índice parcial ux_cuenta_nombre_abierta)
+ nombres_repetidos_en_una_mesa 
+-------------------------------
+                             0
+
