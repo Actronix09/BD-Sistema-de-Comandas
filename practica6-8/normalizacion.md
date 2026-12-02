@@ -135,3 +135,196 @@ Cada tabla se revisa contra las cuatro pautas:
 ✓ cumple · ✗ falla · ⚠ el esquema cumple, pero una consulta mal escrita produce tuplas espurias.
 
 Ninguna de estas fallas viene de una dependencia funcional que rompa una forma normal: son decisiones de diseño (columnas opcionales, una relación sin tabla propia). Las formas normales se revisan en el ejercicio 1.3 con el conjunto de dependencias del 1.2.
+
+---
+
+## 1.2 Dependencias funcionales
+
+Una **dependencia funcional** `X → Y` dice que dos filas que coinciden en `X` coinciden también en `Y`: el valor de `X` determina el de `Y` (Elmasri & Navathe, 2016, cap. 14). Es una afirmación sobre **todos** los estados válidos de la tabla, no solo sobre los que hay hoy. Por eso cada dependencia de abajo lleva la regla del negocio que la justifica y no sale de mirar los datos.
+
+Las reglas se citan de cuatro fuentes:
+
+| Fuente | Documento |
+| :-- | :-- |
+| **E** | [Entrevista con el Cliente](<../docs/practica1/Entrevista.md>) |
+| **CE** | [Caso de Estudio](<../docs/practica1/CasoDeEstudio.md>) |
+| **DD** | [Diccionario de datos](<../docs/practica3/DiccionarioDeDatos.md>) |
+| **M003** | [Migración 003, cobro de los paquetes](<../sql/migraciones/003-cobro-paquetes.sql>) |
+
+Las claves se nombran como en los apuntes de clase: la **clave candidata** identifica cada fila y es mínima, la **primaria** es la candidata elegida y las demás candidatas son **alternativas**.
+
+El script [`verificaciones/1.2-dependencias.sql`](<verificaciones/1.2-dependencias.sql>) revisa que la base poblada no contradiga ninguna dependencia, y su salida está en [`evidencias/1.2-dependencias.txt`](<evidencias/1.2-dependencias.txt>). La base `comandas_carga` no tiene la migración `003`, así que las columnas de esa migración solo se justifican con la regla.
+
+### 1. El conjunto F
+
+Las dependencias que salen de la clave primaria se escriben juntas, con todos los atributos que determina la clave. Los atributos generados (los componentes de las fechas y el folio) también son dependencias: el gestor los calcula de otras columnas.
+
+**Evento, organizador y personal**
+
+| # | Dependencia | Regla del negocio |
+| :-- | :-- | :-- |
+| df1 | `numero_evento → fecha, tipo_evento, numero_asistentes, estado, secuencial_anfitrion` | CE: cada evento tiene «fecha, tipo de evento, … estado del evento». M003: el evento tiene **una** cuenta del anfitrión |
+| df2 | `fecha → fecha_dia, fecha_mes, fecha_anio` | Calendario: el día, el mes y el año son partes de la fecha (atributo compuesto, Regla 2) |
+| — | `evento_organizador` solo tiene dependencias triviales | CE: el organizador es multivaluado. Un evento tiene varios organizadores y una persona puede organizar varios eventos |
+| df3 | `id_usuario → nombre, usuario, fecha_nacimiento, contrasena_hash, rol` | E: «hay mesero, cocina, bar, y cajero/administrador»; la jerarquía es disjunta, así que cada persona tiene un solo rol |
+| df4 | `usuario → id_usuario` | DD: `usuario` es el «nombre de acceso al sistema»; con él se entra, así que no puede ser de dos personas |
+| df5 | `fecha_nacimiento → fecha_nacimiento_dia, fecha_nacimiento_mes, fecha_nacimiento_anio` | Calendario (Regla 2) |
+| df6 | `id_usuario → turno_asignado` (en `mesero`) | DD: «turno en el que trabaja» |
+| df7 | `∅ → rol` (en `mesero`, `bar_cocina` y `cajero_admin`) | Jerarquía disjunta: la tabla de un subtipo solo guarda personas de ese rol, así que `rol` vale lo mismo en todas sus filas |
+| df8 | `id_usuario → estacion_asignada` (en `bar_cocina`) | E: el personal de preparación trabaja en «cocina» o en «bar». DD: «estación en la que trabaja» |
+| df9 | `estacion_asignada → estado` (en `bar_cocina`) | DD: `estado` es la «disponibilidad de la estación», o sea, de la cocina o del bar y no de la persona |
+| df10 | `id_usuario → nivel_acceso, caja_asignada` (en `cajero_admin`) | DD: «nivel de acceso: cajero o administrador» y «número de caja que atiende» |
+
+`df7` tiene el lado izquierdo vacío: dice que la columna es constante. Se cumple en cualquier estado válido porque un `CHECK` fija el valor (`rol = 'mesero'`).
+
+**Mesa y cuenta**
+
+| # | Dependencia | Regla del negocio |
+| :-- | :-- | :-- |
+| df11 | `numero_evento, numero_mesa → id_mesero` | E: «cada mesa tiene su número», la cantidad «varía entre eventos» y «se asignan a cada mesero un grupo de mesas» |
+| df12 | `numero_evento, secuencial → numero_mesa, nombre, estado` | E: se cobra «por grupo de invitados», con «2 - 3 cuentas por mesa». DD: `secuencial` es el «número de cuenta dentro del evento» |
+| df13 | `numero_evento, numero_mesa, secuencial → folio` | DD: el folio es «evento-mesa-secuencial» |
+| df14 | `folio → numero_evento, numero_mesa, secuencial` | CE: la cuenta tiene un «identificador». Las partes del folio van separadas por guiones, así que se pueden leer de vuelta |
+
+**Catálogo: producto, inventario y paquetes**
+
+| # | Dependencia | Regla del negocio |
+| :-- | :-- | :-- |
+| df15 | `id_producto → nombre, descripcion, categoria, precio, id_producto_principal` | E: cada producto tiene «nombre, precio e ingredientes», una descripción breve y una categoría; las variantes apuntan a su principal |
+| df16 | `nombre → id_producto` | E: el producto se pide por su nombre en la carta, y las variantes tienen nombre propio porque tienen «tamaños distintos o preparación distintas» |
+| df17 | `id_ingrediente → nombre, unidad_medida, stock_actual, stock_minimo` | E: «queremos saber cuánto queda de cada ingrediente y cuándo hay que resurtir» |
+| df18 | `nombre → id_ingrediente` (en `ingrediente`) | E: «el tomate o el hielo se usan en muchos platillos y bebidas»: es un solo ingrediente con un solo stock |
+| df19 | `id_producto, id_ingrediente → cantidad_por_porcion` | E: «cada platillo o bebida tiene su receta con las cantidades» |
+| df20 | `numero_paquete → monto, detalles` | CE: el paquete tiene un «monto presupuestado» |
+| — | `paquete_producto` solo tiene dependencias triviales | CE: «el paquete incluye uno o varios productos», y un producto está en varios paquetes |
+| df21 | `numero_evento, numero_paquete, id_producto → cantidad_acordada, modo_cobro` | E: se compara «el consumo real contra lo presupuestado en el paquete del evento». M003: «cada producto acordado tiene un modo de cobro» |
+
+**Operación: comanda, pago y anticipo**
+
+| # | Dependencia | Regla del negocio |
+| :-- | :-- | :-- |
+| df22 | `id_comanda → fecha_hora, precio_cobrado, estado, detalles, numero_evento, secuencial, id_mesero, id_producto, id_bar_cocina, id_cajero_cancela, tipo_cobro` | CE: «cada comanda hace referencia a un producto», «cada comanda la levanta un solo mesero» y la cuenta «genera varias comandas» |
+| df23 | `fecha_hora → fecha_hora_dia, fecha_hora_mes, fecha_hora_anio, fecha_hora_hora` (en `comanda`) | Calendario (Regla 2) |
+| df24 | `numero_pago → monto, forma_pago, fecha_hora, numero_evento, secuencial, id_cajero, id_mesero_propina, monto_propina` | E: se registran los pagos con su forma de pago. CE: «una cuenta puede recibir uno o varios pagos» |
+| df25 | `fecha_hora → fecha_hora_dia, fecha_hora_mes, fecha_hora_anio, fecha_hora_hora` (en `pago`) | Calendario (Regla 2) |
+| df26 | `id_anticipo → monto, fecha, numero_evento` | E: el salón maneja «anticipos o depósitos antes del evento». CE: «un evento puede tener uno o varios anticipos» |
+| df27 | `fecha → fecha_dia, fecha_mes, fecha_anio` (en `anticipo`) | Calendario (Regla 2) |
+
+#### Lo que dicen los datos
+
+Ninguna dependencia de F tiene violaciones en la base, con una excepción: `df9`.
+
+| `estacion_asignada` | `estado` | Personas |
+| :-- | :-- | --: |
+| bar | desocupado | 14 |
+| bar | ocupado | 6 |
+| cocina | desocupado | 13 |
+| cocina | ocupado | 12 |
+
+Las dos estaciones aparecen a la vez ocupadas y desocupadas. Los datos usan `estado` como disponibilidad de **cada persona**, mientras que la regla del diccionario la define como disponibilidad de la **estación**. Es la anomalía que el 1.1 señaló en la pauta 1, y se resuelve en el 1.3.
+
+#### Reglas que no son dependencias
+
+Las cinco relaciones siguientes **se cumplen en todos los datos** y aun así no son dependencias, porque una regla del negocio permite un estado válido que las rompe. Si F se dedujera de los datos, las cinco habrían entrado por error.
+
+| No es dependencia | Lo que dicen los datos | Regla que la descarta |
+| :-- | :-- | :-- |
+| `fecha → numero_evento` | Ninguna fecha tiene dos eventos (240 eventos en 240 fechas) | E: «se **suele** atender un único evento a la vez»: suele, no siempre |
+| `numero_evento, secuencial → id_mesero` (en `comanda`) | Ninguna cuenta tiene comandas de dos meseros | CE: «una mesa puede ser atendida por más de un mesero», y E pide saber «qué mesero hizo qué orden» |
+| `id_producto → precio_cobrado` | Ningún producto se cobró a dos precios | E: los precios «tienen tendencia a cambiar por temporada», y la comanda guarda el que se cobró |
+| `numero_evento, id_producto → cantidad_acordada` (en `acuerdo`) | Ningún producto viene en dos paquetes del mismo evento | M003: «si el mismo producto viene en dos paquetes del evento, se suman»; cada paquete tiene su cantidad y su modo |
+| `numero_evento, numero_mesa, nombre → secuencial` (en `cuenta`) | Ninguna mesa repite un nombre de cuenta | El índice `ux_cuenta_nombre_abierta` solo lo prohíbe entre las cuentas **abiertas**: una cuenta cerrada puede llamarse igual que otra |
+
+### 2. Cierres y claves candidatas
+
+El **cierre** `X⁺` es el conjunto de todos los atributos que `X` determina. Se calcula así: se empieza con `X⁺ = X`, y mientras haya una dependencia `A → B` con `A ⊆ X⁺`, se agrega `B`. `X` es superclave si `X⁺` tiene todos los atributos de la tabla, y es clave candidata si además ningún subconjunto propio de `X` lo logra.
+
+Para no probar todas las combinaciones se usa una observación: un atributo que **no aparece a la derecha** de ninguna dependencia solo se obtiene si ya está en `X`, así que está en todas las claves.
+
+**Las tablas con más de una clave candidata**
+
+`usuario`. Ningún atributo queda fuera de los lados derechos (`id_usuario` está a la derecha de `df4` y `usuario` a la de `df3`), así que se prueba con cada atributo:
+
+1. `id_usuario⁺`: se empieza con `{id_usuario}`. Por `df3` entran `nombre, usuario, fecha_nacimiento, contrasena_hash, rol`, y por `df5` entran el día, el mes y el año. Tiene los 9 atributos.
+2. `usuario⁺`: se empieza con `{usuario}`. Por `df4` entra `id_usuario`, y desde ahí sigue igual que el paso 1. Tiene los 9 atributos.
+3. `nombre⁺ = {nombre}` y `fecha_nacimiento⁺ = {fecha_nacimiento, día, mes, año}`: no llegan a todo.
+
+Las claves candidatas son `{id_usuario}` (primaria) y `{usuario}` (alternativa, `uq_usuario_usuario`).
+
+`cuenta`. Los seis atributos son `numero_evento, secuencial, numero_mesa, nombre, folio, estado`.
+
+1. `{numero_evento, secuencial}⁺`: por `df12` entran `numero_mesa, nombre, estado`; ya están las tres partes del folio, y por `df13` entra `folio`. Tiene los 6.
+2. `folio⁺`: por `df14` entran `numero_evento, numero_mesa, secuencial`, y desde ahí `df12` agrega `nombre, estado`. Tiene los 6.
+3. `{numero_evento}⁺ = {numero_evento}` y `{secuencial}⁺ = {secuencial}`: ninguno solo es superclave, así que `{numero_evento, secuencial}` es mínima.
+
+Las claves candidatas son `{numero_evento, secuencial}` (primaria) y `{folio}`. `folio` es una clave alternativa que el esquema no declara como `UNIQUE`: no hace falta, porque es generada y el gestor la deriva de la primaria.
+
+`producto` e `ingrediente` tienen el mismo patrón que `usuario`: `id⁺` y `nombre⁺` tienen todos los atributos, así que `nombre` es la clave alternativa (`uq_producto_nombre`, `uq_ingrediente_nombre`).
+
+**Las tablas con una sola clave candidata**
+
+| Tabla | Atributos que no están a la derecha | Cierre de esos atributos | Clave candidata |
+| :-- | :-- | :-- | :-- |
+| `evento` | `numero_evento` | `df1` y luego `df2`: los 9 atributos | `{numero_evento}` |
+| `evento_organizador` | los 2 | ya son todos | `{numero_evento, organizador}` |
+| `mesero` | `id_usuario` | `df6` y `df7`: los 3 | `{id_usuario}` |
+| `bar_cocina` | `id_usuario` | `df8`, luego `df9` y `df7`: los 4 | `{id_usuario}` |
+| `cajero_admin` | `id_usuario` | `df10` y `df7`: los 4 | `{id_usuario}` |
+| `mesa` | `numero_evento, numero_mesa` | `df11`: los 3 | `{numero_evento, numero_mesa}` |
+| `receta` | `id_producto, id_ingrediente` | `df19`: los 3 | `{id_producto, id_ingrediente}` |
+| `paquete` | `numero_paquete` | `df20`: los 3 | `{numero_paquete}` |
+| `paquete_producto` | los 2 | ya son todos | `{numero_paquete, id_producto}` |
+| `acuerdo` | `numero_evento, numero_paquete, id_producto` | `df21`: los 5 | `{numero_evento, numero_paquete, id_producto}` |
+| `comanda` | `id_comanda` | `df22` y luego `df23`: los 16 | `{id_comanda}` |
+| `pago` | `numero_pago` | `df24` y luego `df25`: los 13 | `{numero_pago}` |
+| `anticipo` | `id_anticipo` | `df26` y luego `df27`: los 7 | `{id_anticipo}` |
+
+En estas tablas los atributos que no están a la derecha ya forman una superclave, y cualquier clave tiene que contenerlos, así que esa es la única candidata.
+
+### 3. Conjunto mínimo
+
+Un conjunto mínimo de `F` es equivalente a `F` y cumple tres condiciones: cada lado derecho tiene un solo atributo, ningún lado izquierdo tiene atributos sobrantes y ninguna dependencia se deduce de las demás.
+
+**Paso 1. Lados derechos simples.** Cada dependencia se parte en una por atributo, con la regla de descomposición (`X → AB` implica `X → A` y `X → B`). Por ejemplo, `df14` se vuelve tres:
+
+```text
+df14a  folio → numero_evento
+df14b  folio → numero_mesa
+df14c  folio → secuencial
+```
+
+**Paso 2. Atributos sobrantes del lado izquierdo.** Solo hay que revisar las dependencias con más de un atributo a la izquierda. Un atributo `B` de `X → A` sobra si `(X − B)⁺` ya contiene `A`.
+
+| Dependencia | Prueba | ¿Sobra? |
+| :-- | :-- | :-- |
+| `numero_evento, numero_mesa → id_mesero` | `{numero_evento}⁺` y `{numero_mesa}⁺` no tienen `id_mesero` | No |
+| `numero_evento, secuencial → numero_mesa` (y `nombre`, `estado`) | `{numero_evento}⁺` y `{secuencial}⁺` no los tienen | No |
+| `numero_evento, numero_mesa, secuencial → folio` | `{numero_evento, secuencial}⁺` tiene `numero_mesa` por `df12`, y con él `folio` | **Sí, sobra `numero_mesa`** |
+| `id_producto, id_ingrediente → cantidad_por_porcion` | ninguno de los dos solo determina la cantidad | No |
+| `numero_evento, numero_paquete, id_producto → cantidad_acordada` (y `modo_cobro`) | ningún par la determina; el par `(numero_evento, id_producto)` se descartó arriba con M003 | No |
+
+`df13` queda como `numero_evento, secuencial → folio`. La regla del diccionario dice que el folio se **escribe** con la mesa, pero la mesa ya depende de la cuenta, así que no hace falta para determinarlo.
+
+**Paso 3. Dependencias redundantes.** Una dependencia `X → A` es redundante si, quitándola, `X⁺` calculado con las demás todavía contiene `A`.
+
+| Dependencia | Cierre sin ella | ¿Redundante? |
+| :-- | :-- | :-- |
+| `folio → numero_mesa` (`df14b`) | `folio⁺`: por `df14a` y `df14c` entran `numero_evento` y `secuencial`, y por `df12` entra `numero_mesa` | **Sí, se quita** |
+| `numero_evento, secuencial → folio` | sin ella, `{numero_evento, secuencial}⁺` no tiene `folio` | No |
+| `id_usuario → usuario` y `usuario → id_usuario` | cada una es la única forma de llegar a su lado derecho | No |
+| las demás | cada atributo derecho solo aparece en esa dependencia | No |
+
+**Resultado.** El conjunto mínimo es igual a `F` con los lados derechos partidos, salvo en `cuenta`, donde queda:
+
+```text
+numero_evento, secuencial → numero_mesa
+numero_evento, secuencial → nombre
+numero_evento, secuencial → estado
+numero_evento, secuencial → folio
+folio → numero_evento
+folio → secuencial
+```
+
+### 4. Comparación con otro equipo
+
+> **Pendiente.** Falta intercambiar `F` con un equipo que conozca el dominio y demostrar si los dos conjuntos son equivalentes: cada dependencia de uno debe deducirse del otro (`F⁺ = G⁺`).

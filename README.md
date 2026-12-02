@@ -300,7 +300,7 @@ make -C sql experimento-samy
 
 | Parte | Entregable | Estado |
 | :-- | :-- | :-- |
-| Dependencias funcionales y normalización | `normalizacion.md`: pautas informales, conjunto $F$ con su regla del negocio, cierres, claves candidatas, conjunto mínimo, formas normales y descomposiciones | Pendiente |
+| Dependencias funcionales y normalización | `normalizacion.md`: pautas informales, conjunto $F$ con su regla del negocio, cierres, claves candidatas, conjunto mínimo, formas normales y descomposiciones | En desarrollo: [1.1 y 1.2](<practica6-8/normalizacion.md>) listos; falta el intercambio de $F$ y el 1.3 |
 | Migración de normalización | `sql/migraciones/004-…`, que mueve los renglones con `INSERT … SELECT` sobre la base poblada | Pendiente |
 | Almacén y formas normales | `almacen-y-formas-normales.md`: formas normales de las dimensiones de Sismos y cuándo conviene desnormalizar | Pendiente |
 | Datos en RelaX | `relax/exportar-grupo.*` y `relax/grupo.txt`, generados desde la base | Pendiente |
