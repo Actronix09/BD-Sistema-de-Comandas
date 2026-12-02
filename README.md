@@ -303,7 +303,7 @@ make -C sql experimento-samy
 | Dependencias funcionales y normalización | `normalizacion.md`: pautas informales, conjunto $F$ con su regla del negocio, cierres, claves candidatas, conjunto mínimo, formas normales y descomposiciones | En desarrollo: [1.1 a 1.3](<practica6-8/normalizacion.md>) listos; falta el intercambio de $F$ con otro equipo |
 | Migración de normalización | [`sql/migraciones/004-estacion.sql`](<sql/migraciones/004-estacion.sql>): saca el estado de la estación de `bar_cocina` a la tabla `estacion` con `INSERT … SELECT` sobre la base poblada ([evidencia](<practica6-8/evidencias/1.3-migracion-004.txt>)) | Lista; falta regenerar el diagrama relacional |
 | Almacén y formas normales | `almacen-y-formas-normales.md`: formas normales de las dimensiones de Sismos y cuándo conviene desnormalizar | Pendiente |
-| Datos en RelaX | `relax/exportar-grupo.*` y `relax/grupo.txt`, generados desde la base | Pendiente |
+| Datos en RelaX | [`relax/exportar-grupo.sh`](<practica6-8/relax/exportar-grupo.sh>) y [`relax/grupo.txt`](<practica6-8/relax/grupo.txt>), generados desde la base ([2.1](<practica6-8/algebra.md#21-los-datos-en-relax>)) | Listo; se regenera con la base del contenedor |
 | Consultas en álgebra relacional | `algebra.md` y `consultas/`: selección, proyección, conjuntos, producto, reuniones, agrupación y división, con su SQL y captura de RelaX | Pendiente |
 | Álgebra del proyecto asignado | Tres consultas de Sismos con su expresión y su árbol | Pendiente |
 | Contenedor | `compose.yaml` que levanta el gestor, migra y corre las consultas con un solo comando, con su README en inglés | Pendiente |
