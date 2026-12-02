@@ -89,6 +89,15 @@ GRANT INSERT, UPDATE ON evento, mesa, cuenta, comanda TO comandas_app;
 -- El dinero recibido no se edita ni se borra.
 GRANT INSERT ON pago, anticipo TO comandas_app;
 
+-- Las estaciones (migración 004) son fijas; solo cambia su estado.
+DO $$
+BEGIN
+    IF to_regclass('public.estacion') IS NOT NULL THEN
+        GRANT UPDATE (estado) ON estacion TO comandas_app;
+    END IF;
+END;
+$$;
+
 -- La carga pone los identificadores y ajusta las secuencias con setval.
 GRANT USAGE, UPDATE ON ALL SEQUENCES IN SCHEMA public TO comandas_app;
 
