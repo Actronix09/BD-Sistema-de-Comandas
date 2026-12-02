@@ -1,0 +1,315 @@
+group: Sistema de Comandas
+description[[ Muestra de la base normalizada del Sistema de Comandas (Prácticas 6, 7 y 8).
+Eventos 171, 176, 177, 178, 179, 180, 231, 236, 237, 240. Generada por practica6-8/relax/exportar-grupo.sh el 2026-12-02; no se edita a mano. ]]
+
+evento = {
+  numero_evento:number, fecha:date, fecha_dia:number, fecha_mes:number, fecha_anio:number, tipo_evento:string, numero_asistentes:number, estado:string
+  171, 2025-11-02, 2, 11, 2025, 'Empresarial', 281, 'finalizado'
+  176, 2025-12-04, 4, 12, 2025, 'Posada', 264, 'finalizado'
+  177, 2025-12-11, 11, 12, 2025, 'Empresarial', 51, 'finalizado'
+  178, 2025-12-14, 14, 12, 2025, 'Graduación', 169, 'finalizado'
+  179, 2025-12-22, 22, 12, 2025, 'Posada', 120, 'finalizado'
+  180, 2025-12-26, 26, 12, 2025, 'Graduación', 77, 'finalizado'
+  231, 2026-11-03, 3, 11, 2026, 'Posada', 164, 'en_curso'
+  236, 2026-12-01, 1, 12, 2026, 'Boda', 259, 'programado'
+  237, 2026-12-09, 9, 12, 2026, 'XV años', 175, 'programado'
+  240, 2026-12-26, 26, 12, 2026, 'XV años', 156, 'programado'
+}
+
+evento_organizador = {
+  numero_evento:number, organizador:string
+  171, 'Elena Hernández Torres'
+  176, 'Marta Ramírez Rodríguez'
+  177, 'Jorge Castillo Torres'
+  178, 'Miguel Vázquez Díaz'
+  179, 'Laura Flores Flores'
+  180, 'Tomás Ramírez Gutiérrez'
+  231, 'Ana López Flores'
+  236, 'Rosa Castillo Reyes'
+  237, 'Laura Ramírez Torres'
+  237, 'María López Vázquez'
+  240, 'Saúl Pérez Cruz'
+}
+
+anticipo = {
+  id_anticipo:number, monto:number, fecha:date, fecha_dia:number, fecha_mes:number, fecha_anio:number, numero_evento:number
+  244, 800.00, 2025-09-18, 18, 9, 2025, 171
+  251, 500.00, 2025-10-06, 6, 10, 2025, 176
+  252, 3400.00, 2025-11-03, 3, 11, 2025, 177
+  253, 1300.00, 2025-11-12, 12, 11, 2025, 178
+  254, 3600.00, 2025-10-26, 26, 10, 2025, 179
+  255, 1500.00, 2025-11-14, 14, 11, 2025, 179
+  256, 2100.00, 2025-11-11, 11, 11, 2025, 180
+  330, 2800.00, 2026-09-05, 5, 9, 2026, 231
+  331, 3200.00, 2026-10-01, 1, 10, 2026, 231
+  337, 2600.00, 2026-11-05, 5, 11, 2026, 236
+  338, 3200.00, 2026-11-28, 28, 11, 2026, 237
+  343, 1700.00, 2026-11-01, 1, 11, 2026, 240
+}
+
+mesa = {
+  numero_evento:number, numero_mesa:number, id_mesero:number
+  171, 1, 88
+  176, 1, 65
+  177, 2, 78
+  178, 1, 43
+  179, 2, 86
+  180, 2, 40
+  231, 1, 95
+  236, 1, 98
+  237, 1, 17
+  240, 1, 6
+}
+
+cuenta = {
+  numero_evento:number, secuencial:number, numero_mesa:number, nombre:string, folio:string, estado:string
+  171, 1, 1, 'Familia', '171-1-1', 'cerrada'
+  171, 2, 1, 'Amigos', '171-1-2', 'cerrada'
+  176, 1, 1, 'Novios', '176-1-1', 'cerrada'
+  176, 2, 1, 'Abuelos', '176-1-2', 'cerrada'
+  177, 2, 2, 'Compañeros', '177-2-2', 'cerrada'
+  177, 3, 2, 'Primos', '177-2-3', 'cerrada'
+  178, 1, 1, 'Compañeros', '178-1-1', 'cerrada'
+  178, 2, 1, 'Vecinos', '178-1-2', 'cerrada'
+  179, 3, 2, 'Compañeros', '179-2-3', 'cerrada'
+  179, 4, 2, 'Tíos', '179-2-4', 'cerrada'
+  180, 2, 2, 'Vecinos', '180-2-2', 'cerrada'
+  180, 3, 2, 'Familia', '180-2-3', 'cerrada'
+  231, 1, 1, 'Vecinos', '231-1-1', 'abierta'
+  231, 2, 1, 'Abuelos', '231-1-2', 'abierta'
+}
+
+usuario = {
+  id_usuario:number, nombre:string, usuario:string, fecha_nacimiento:date, fecha_nacimiento_dia:number, fecha_nacimiento_mes:number, fecha_nacimiento_anio:number, rol:string
+  6, 'Tomás Morales Flores', 'tmorales6', 1982-06-24, 24, 6, 1982, 'mesero'
+  17, 'Tomás Aguilar Gómez', 'taguilar17', 1967-08-22, 22, 8, 1967, 'mesero'
+  40, 'Tomás Ortiz López', 'tortiz40', 1986-11-21, 21, 11, 1986, 'mesero'
+  43, 'Luis Jiménez Vázquez', 'ljimenez43', 1971-10-14, 14, 10, 1971, 'mesero'
+  65, 'Saúl Herrera Reyes', 'sherrera65', 1978-10-24, 24, 10, 1978, 'mesero'
+  78, 'Julia Jiménez Torres', 'jjimenez78', 1981-06-24, 24, 6, 1981, 'mesero'
+  86, 'Tomás López Castillo', 'tlopez86', 1975-09-04, 4, 9, 1975, 'mesero'
+  88, 'Carmen Ortiz Gutiérrez', 'cortiz88', 1998-09-25, 25, 9, 1998, 'mesero'
+  95, 'José Mendoza Cruz', 'jmendoza95', 1966-04-23, 23, 4, 1966, 'mesero'
+  98, 'Ana Díaz Mendoza', 'adiaz98', 1980-09-14, 14, 9, 1980, 'mesero'
+  158, 'Hugo García Torres', 'hgarcia158', 1976-06-06, 6, 6, 1976, 'bar_cocina'
+  161, 'Elena Díaz Díaz', 'ediaz161', 1994-02-21, 21, 2, 1994, 'bar_cocina'
+  162, 'Nora Pérez Castillo', 'nperez162', 1992-06-22, 22, 6, 1992, 'bar_cocina'
+  163, 'Irene Castillo Vázquez', 'icastillo163', 1970-08-16, 16, 8, 1970, 'bar_cocina'
+  165, 'Carmen Mendoza Díaz', 'cmendoza165', 1992-12-21, 21, 12, 1992, 'bar_cocina'
+  168, 'Ana Jiménez Vázquez', 'ajimenez168', 1973-06-04, 4, 6, 1973, 'bar_cocina'
+  169, 'María Vázquez Sánchez', 'mvazquez169', 1978-02-28, 28, 2, 1978, 'bar_cocina'
+  170, 'Carmen Martínez Vázquez', 'cmartinez170', 1967-08-22, 22, 8, 1967, 'bar_cocina'
+  173, 'Raúl García Morales', 'rgarcia173', 1992-06-21, 21, 6, 1992, 'bar_cocina'
+  178, 'Laura Cruz Hernández', 'lcruz178', 1984-08-08, 8, 8, 1984, 'cajero_admin'
+  184, 'Tomás Ramírez Díaz', 'tramirez184', 1967-12-22, 22, 12, 1967, 'cajero_admin'
+  185, 'Luis Mendoza Ortiz', 'lmendoza185', 1967-11-02, 2, 11, 1967, 'cajero_admin'
+  189, 'Paula Jiménez Flores', 'pjimenez189', 1975-03-19, 19, 3, 1975, 'cajero_admin'
+  190, 'Ana Sánchez Gutiérrez', 'asanchez190', 2004-03-02, 2, 3, 2004, 'cajero_admin'
+  191, 'Marta Flores Martínez', 'mflores191', 1981-05-08, 8, 5, 1981, 'cajero_admin'
+  192, 'Nora Ruiz Mendoza', 'nruiz192', 1994-02-23, 23, 2, 1994, 'cajero_admin'
+  193, 'Diego Morales Pérez', 'dmorales193', 1986-10-03, 3, 10, 1986, 'cajero_admin'
+  196, 'Saúl Cruz Reyes', 'scruz196', 1973-10-25, 25, 10, 1973, 'cajero_admin'
+  197, 'Laura Vázquez Flores', 'lvazquez197', 1992-11-17, 17, 11, 1992, 'cajero_admin'
+}
+
+mesero = {
+  id_usuario:number, rol:string, turno_asignado:string
+  6, 'mesero', 'matutino'
+  17, 'mesero', 'vespertino'
+  40, 'mesero', 'vespertino'
+  43, 'mesero', 'nocturno'
+  65, 'mesero', 'vespertino'
+  78, 'mesero', 'matutino'
+  86, 'mesero', 'nocturno'
+  88, 'mesero', 'nocturno'
+  95, 'mesero', 'nocturno'
+  98, 'mesero', 'nocturno'
+}
+
+bar_cocina = {
+  id_usuario:number, rol:string, estacion_asignada:string
+  158, 'bar_cocina', 'bar'
+  161, 'bar_cocina', 'bar'
+  162, 'bar_cocina', 'bar'
+  163, 'bar_cocina', 'bar'
+  165, 'bar_cocina', 'bar'
+  168, 'bar_cocina', 'bar'
+  169, 'bar_cocina', 'bar'
+  170, 'bar_cocina', 'bar'
+  173, 'bar_cocina', 'bar'
+}
+
+cajero_admin = {
+  id_usuario:number, rol:string, nivel_acceso:string, caja_asignada:number
+  178, 'cajero_admin', 'administrador', 4
+  184, 'cajero_admin', 'cajero', 1
+  185, 'cajero_admin', 'cajero', 2
+  189, 'cajero_admin', 'cajero', 4
+  190, 'cajero_admin', 'cajero', 3
+  191, 'cajero_admin', 'cajero', 2
+  192, 'cajero_admin', 'cajero', 4
+  193, 'cajero_admin', 'cajero', 5
+  196, 'cajero_admin', 'cajero', 1
+  197, 'cajero_admin', 'cajero', 2
+}
+
+estacion = {
+  estacion:string, estado:string
+  'bar', 'desocupado'
+  'cocina', 'desocupado'
+}
+
+producto = {
+  id_producto:number, nombre:string, descripcion:string, categoria:string, precio:number, id_producto_principal:number
+  1, 'Tacos', null, 'alimentos', 30.00, null
+  6, 'Tacos de longaniza con queso', null, 'alimentos', 35.00, 1
+  50, 'Agua de 1 L', null, 'bebidas', 30.00, null
+  51, 'Agua de 1 L fría', null, 'bebidas', 30.00, 50
+  57, 'Refresco de 600 ml', null, 'bebidas', 35.00, null
+  60, 'Sidral de 600 ml fría', null, 'bebidas', 35.00, 57
+  62, 'Squirt de 600 ml fría', null, 'bebidas', 35.00, 57
+  66, 'Refresco de 3 L', null, 'bebidas', 100.00, null
+  67, 'Coca de 3 L fría', null, 'bebidas', 100.00, 66
+  68, 'Coca de 3 L al tiempo', null, 'bebidas', 100.00, 66
+  69, 'Squirt de 3 L fría', null, 'bebidas', 100.00, 66
+  71, 'Sidral de 3 L fría', null, 'bebidas', 100.00, 66
+  80, 'Preparada de 1 L', null, 'bebidas', 70.00, null
+  81, 'Tehuacán preparado de 1 L', null, 'bebidas', 70.00, 80
+  88, 'Michelada de 1 L', null, 'bebidas', 80.00, null
+  89, 'Michelada de 1 L con Clamato', null, 'bebidas', 90.00, 88
+  93, 'Cubetazo de 6 cervezas', null, 'bebidas', 180.00, null
+  98, 'Cerveza Modelo', null, 'bebidas', 40.00, null
+  99, 'Negra Modelo', null, 'bebidas', 40.00, 98
+  100, 'Modelo Especial', null, 'bebidas', 40.00, 98
+  101, 'Caguama', null, 'bebidas', 90.00, null
+  103, 'Caguama Corona preparada', null, 'bebidas', 100.00, 101
+  108, 'Caguama de la marca Modelo', null, 'bebidas', 100.00, null
+  109, 'Caguama Modelo', null, 'bebidas', 100.00, 108
+  111, 'Caguama Modelo Especial', null, 'bebidas', 100.00, 108
+  122, 'Vaso escarchado', null, 'bebidas', 5.00, null
+  148, 'Gorditas de res', 'Producto inventado, no está en el menú del salón', 'alimentos', 95.00, null
+  165, 'Quesadillas de pollo', 'Producto inventado, no está en el menú del salón', 'alimentos', 65.00, null
+  189, 'Agua fresca de sandía', 'Producto inventado, no está en el menú del salón', 'bebidas', 45.00, null
+  198, 'Cuba libre', 'Producto inventado, no está en el menú del salón', 'bebidas', 60.00, null
+}
+
+ingrediente = {
+  id_ingrediente:number, nombre:string, unidad_medida:string, stock_actual:number, stock_minimo:number
+  1, 'Aceite vegetal', 'ml', 906.720, 302.240
+  4, 'Agua embotellada de 1 L', 'pieza', 94.050, 31.350
+  5, 'Agua mineral Tehuacán para preparar', 'ml', 54873.000, 27436.500
+  17, 'Caguama Modelo', 'pieza', 18.690, 37.380
+  18, 'Caguama Modelo Especial', 'pieza', 11.760, 23.520
+  22, 'Cerveza de barril', 'ml', 13533.000, 27066.000
+  24, 'Chile en polvo', 'g', 520.560, 173.520
+  27, 'Clamato', 'ml', 23412.000, 11706.000
+  28, 'Coca de 3 L', 'pieza', 25.240, 50.480
+  30, 'Corona de 355 ml', 'pieza', 522.000, 174.000
+  35, 'Hielo', 'g', 12625.900, 25251.800
+  39, 'Jugo de limón', 'ml', 22790.250, 7596.750
+  44, 'Longaniza', 'g', 3733.650, 1244.550
+  48, 'Modelo Especial de 355 ml', 'pieza', 41.520, 20.760
+  50, 'Negra Modelo de 355 ml', 'pieza', 74.640, 24.880
+  60, 'Queso', 'g', 4252.780, 8505.560
+  63, 'Sal', 'g', 1573.080, 524.360
+  66, 'Salsa inglesa', 'ml', 3747.600, 1249.200
+  70, 'Sidral de 3 L', 'pieza', 126.420, 42.140
+  71, 'Sidral de 600 ml', 'pieza', 47.280, 23.640
+  72, 'Squirt de 3 L', 'pieza', 56.700, 18.900
+  73, 'Squirt de 600 ml', 'pieza', 71.640, 35.820
+  79, 'Tortilla de maíz', 'g', 6115.080, 12230.160
+}
+
+receta = {
+  id_producto:number, id_ingrediente:number, cantidad_por_porcion:number
+  6, 1, 4.000
+  6, 44, 50.000
+  6, 60, 5.000
+  6, 63, 1.000
+  6, 79, 36.000
+  51, 4, 1.000
+  60, 71, 1.000
+  62, 73, 1.000
+  67, 28, 1.000
+  68, 28, 1.000
+  69, 72, 1.000
+  71, 70, 1.000
+  81, 5, 900.000
+  81, 35, 180.000
+  81, 39, 60.000
+  81, 63, 6.000
+  89, 22, 900.000
+  89, 27, 200.000
+  89, 39, 60.000
+  89, 63, 6.000
+  89, 66, 10.000
+  93, 30, 6.000
+  99, 50, 1.000
+  100, 48, 1.000
+  109, 17, 1.000
+  111, 18, 1.000
+  122, 24, 5.000
+  122, 63, 5.000
+}
+
+paquete = {
+  numero_paquete:number, monto:number, detalles:string
+  2, 31000.00, 'Paquete Plata'
+  6, 28000.00, 'Paquete Infantil'
+}
+
+paquete_producto = {
+  numero_paquete:number, id_producto:number
+  2, 6
+  6, 189
+}
+
+acuerdo = {
+  numero_evento:number, numero_paquete:number, id_producto:number, cantidad_acordada:number
+  177, 2, 6, 40
+  177, 2, 81, 29
+  177, 2, 165, 15
+  177, 2, 189, 6
+  177, 2, 198, 15
+  236, 6, 68, 50
+  236, 6, 103, 61
+  236, 6, 148, 33
+}
+
+comanda = {
+  id_comanda:number, fecha_hora:string, fecha_hora_dia:number, fecha_hora_mes:number, fecha_hora_anio:number, fecha_hora_hora:string, precio_cobrado:number, estado:string, detalles:string, numero_evento:number, secuencial:number, id_mesero:number, id_producto:number, id_bar_cocina:number, id_cajero_cancela:number
+  27478, '2025-11-02 22:10', 2, 11, 2025, '22:10:00', 35.00, 'entregada', null, 171, 1, 88, 62, 162, null
+  27486, '2025-11-02 22:06', 2, 11, 2025, '22:06:00', 100.00, 'entregada', null, 171, 2, 88, 69, 165, null
+  28219, '2025-12-04 20:38', 4, 12, 2025, '20:38:00', 100.00, 'entregada', null, 176, 2, 65, 67, 163, null
+  28510, '2025-12-11 21:54', 11, 12, 2025, '21:54:00', 40.00, 'entregada', 'Sin cebolla', 177, 2, 78, 100, 161, null
+  28518, '2025-12-11 19:51', 11, 12, 2025, '19:51:00', 100.00, 'entregada', null, 177, 3, 78, 71, 170, null
+  28548, '2025-12-14 22:24', 14, 12, 2025, '22:24:00', 180.00, 'entregada', null, 178, 1, 43, 93, 170, null
+  28555, '2025-12-14 19:31', 14, 12, 2025, '19:31:00', 5.00, 'entregada', null, 178, 2, 43, 122, 162, null
+  28557, '2025-12-14 20:17', 14, 12, 2025, '20:17:00', 40.00, 'entregada', null, 178, 2, 43, 99, 163, null
+  28696, '2025-12-22 20:55', 22, 12, 2025, '20:55:00', 100.00, 'entregada', null, 179, 4, 86, 111, 161, null
+  28697, '2025-12-22 21:18', 22, 12, 2025, '21:18:00', 35.00, 'entregada', null, 179, 4, 86, 60, 169, null
+  28806, '2025-12-26 21:07', 26, 12, 2025, '21:07:00', 30.00, 'entregada', null, 180, 2, 40, 51, 161, null
+  28807, '2025-12-26 21:21', 26, 12, 2025, '21:21:00', 100.00, 'entregada', null, 180, 2, 40, 67, 165, null
+  28811, '2025-12-26 18:21', 26, 12, 2025, '18:21:00', 100.00, 'entregada', null, 180, 3, 40, 71, 168, null
+  28813, '2025-12-26 18:54', 26, 12, 2025, '18:54:00', 35.00, 'entregada', null, 180, 3, 40, 62, 173, null
+  37359, '2026-11-03 19:11', 3, 11, 2026, '19:11:00', 90.00, 'pendiente', null, 231, 1, 95, 89, null, null
+  37360, '2026-11-03 19:28', 3, 11, 2026, '19:28:00', 100.00, 'entregada', null, 231, 1, 95, 109, 158, null
+}
+
+pago = {
+  numero_pago:number, monto:number, forma_pago:string, fecha_hora:string, fecha_hora_dia:number, fecha_hora_mes:number, fecha_hora_anio:number, fecha_hora_hora:string, numero_evento:number, secuencial:number, id_cajero:number, id_mesero_propina:number, monto_propina:number
+  7110, 557.75, 'efectivo', '2025-11-03 00:07', 3, 11, 2025, '00:07:00', 171, 1, 178, 88, 72.75
+  7111, 222.00, 'efectivo', '2025-11-02 22:14', 2, 11, 2025, '22:14:00', 171, 2, 190, 88, 22.00
+  7286, 533.50, 'tarjeta', '2025-12-04 22:25', 4, 12, 2025, '22:25:00', 176, 1, 184, 65, 48.50
+  7287, 175.00, 'efectivo', '2025-12-04 20:57', 4, 12, 2025, '20:57:00', 176, 2, 189, null, null
+  7356, 483.00, 'efectivo', '2025-12-11 22:30', 11, 12, 2025, '22:30:00', 177, 2, 197, 78, 63.00
+  7357, 444.05, 'tarjeta', '2025-12-11 20:28', 11, 12, 2025, '20:28:00', 177, 3, 191, 78, 29.05
+  7365, 680.00, 'efectivo', '2025-12-14 23:31', 14, 12, 2025, '23:31:00', 178, 1, 193, null, null
+  7366, 106.00, 'efectivo', '2025-12-14 21:10', 14, 12, 2025, '21:10:00', 178, 2, 185, null, null
+  7367, 239.00, 'transferencia', '2025-12-14 21:36', 14, 12, 2025, '21:36:00', 178, 2, 196, null, null
+  7401, 345.00, 'efectivo', '2025-12-22 22:50', 22, 12, 2025, '22:50:00', 179, 3, 189, null, null
+  7402, 181.50, 'transferencia', '2025-12-22 21:59', 22, 12, 2025, '21:59:00', 179, 4, 192, 86, 16.50
+  7431, 411.95, 'efectivo', '2025-12-26 22:47', 26, 12, 2025, '22:47:00', 180, 2, 193, 40, 26.95
+  7432, 360.00, 'transferencia', '2025-12-26 19:46', 26, 12, 2025, '19:46:00', 180, 3, 192, null, null
+}
+
