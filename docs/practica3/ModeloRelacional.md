@@ -34,7 +34,8 @@ Notación: clave primaria <ins>subrayada</ins>, clave foránea en *cursiva* y �
 | **evento_organizador** | *<ins>numero_evento</ins>* `INTEGER`, <ins>organizador</ins> `VARCHAR(120)` |
 | **usuario** | <ins>id_usuario</ins> `INTEGER`, nombre `VARCHAR(120)`, usuario `VARCHAR(40)`, fecha_nacimiento `DATE`, fecha_nacimiento_dia ⚙ `SMALLINT`, fecha_nacimiento_mes ⚙ `SMALLINT`, fecha_nacimiento_anio ⚙ `SMALLINT`, contrasena_hash `VARCHAR(255)`, rol `VARCHAR(12)` |
 | **mesero** | *<ins>id_usuario</ins>* `INTEGER`, *rol* `VARCHAR(12)`, turno_asignado `VARCHAR(12)` |
-| **bar_cocina** | *<ins>id_usuario</ins>* `INTEGER`, *rol* `VARCHAR(12)`, estado `VARCHAR(10)`, estacion_asignada `VARCHAR(6)` |
+| **bar_cocina** | *<ins>id_usuario</ins>* `INTEGER`, *rol* `VARCHAR(12)`, *estacion_asignada* `VARCHAR(6)` |
+| **estacion** | <ins>estacion</ins> `VARCHAR(6)`, estado `VARCHAR(10)` |
 | **cajero_admin** | *<ins>id_usuario</ins>* `INTEGER`, *rol* `VARCHAR(12)`, nivel_acceso `VARCHAR(13)`, caja_asignada `SMALLINT` |
 | **mesa** | *<ins>numero_evento</ins>* `INTEGER`, <ins>numero_mesa</ins> `SMALLINT`, *id_mesero* `INTEGER` |
 | **cuenta** | *<ins>numero_evento</ins>* `INTEGER`, <ins>secuencial</ins> `SMALLINT`, *numero_mesa* `SMALLINT`, nombre `VARCHAR(60)`, folio ⚙ `VARCHAR(30)`, estado `VARCHAR(8)` |
@@ -50,7 +51,7 @@ Notación: clave primaria <ins>subrayada</ins>, clave foránea en *cursiva* y �
 
 ### Claves foráneas y acciones referenciales
 
-Las 26 claves foráneas del esquema, tal como quedaron registradas en el catálogo del gestor (las 25 de la Práctica 3 y la de la migración 003):
+Las 27 claves foráneas del esquema, tal como quedaron registradas en el catálogo del gestor (las 25 de la Práctica 3, la de la migración 003 y la de la migración 004):
 
 | # | Restricción | Tabla | Columnas | Referencia | ON DELETE | ON UPDATE |
 | :--: | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -80,8 +81,11 @@ Las 26 claves foráneas del esquema, tal como quedaron registradas en el catálo
 | 24 | `fk_pago_mesero_propina` | pago | id_mesero_propina | mesero (id_usuario) | RESTRICT | RESTRICT |
 | 25 | `fk_anticipo_evento` | anticipo | numero_evento | evento (numero_evento) | RESTRICT | CASCADE |
 | 26 | `fk_evento_cuenta_anfitrion` | evento | numero_evento, secuencial_anfitrion | cuenta (numero_evento, secuencial) | RESTRICT | RESTRICT |
+| 27 | `fk_bar_cocina_estacion` | bar_cocina | estacion_asignada | estacion (estacion) | RESTRICT | CASCADE |
 
 La 26 la agrega la migración 003 (cobro de los paquetes): la cuenta del anfitrión es una cuenta del mismo evento, y por eso la clave foránea es compuesta. Es opcional (`secuencial_anfitrion` admite NULL), así que no hace falta para crear un evento, cuando todavía no tiene cuentas.
+
+La 27 la agrega la migración 004 (normalización, Prácticas 6, 7 y 8): el estado de la estación salió de `bar_cocina` a la tabla `estacion`, y cada persona apunta a la estación en la que trabaja. El análisis está en [Normalización, ejercicio 1.3](<../../practica6-8/normalizacion.md#13-formas-normales>).
 
 El criterio de cada acción está en [Reglas de Transformación — Acciones referenciales](<ReglasDeTransformacion.md#acciones-referenciales>).
 
@@ -107,6 +111,8 @@ El criterio de cada acción está en [Reglas de Transformación — Acciones ref
 | pago | 1 | 3 | 0 | 4 | 4 columnas generadas |
 | anticipo | 1 | 1 | 0 | 1 | 3 columnas generadas |
 | **Total** | **17** | **25** | **4** | **34** | |
+
+La tabla cuenta las restricciones de la Práctica 3. Con la migración 004, `bar_cocina` queda con 2 FK y 2 CHECK (se fue `ck_bar_cocina_estado`), y se agrega `estacion` con 1 PK y 2 CHECK.
 
 Además de las restricciones, el esquema incluye:
 
@@ -343,6 +349,7 @@ El diagrama se diseñó a partir del [Diagrama Entidad-Relación Extendido](<../
 - Las FK compuestas se dibujan desde la columna que las distingue: `numero_mesa` en `cuenta`, `secuencial` en `comanda` y `pago`, `secuencial_anfitrion` en `evento`, e `id_usuario` en los subtipos, aunque su FK sea `(id_usuario, rol)`. Las de los subtipos son uno a uno y no llevan pata de gallo; la del anfitrión es cero o uno en los dos extremos (un evento tiene a lo más una cuenta del anfitrión).
 - Los tipos son los del esquema con las migraciones: los montos usan el dominio `dinero` (`NUMERIC(10,2)`) y las existencias y porciones el dominio `cantidad` (`NUMERIC(10,3)`), los dos de la migración 001. Dos tipos no caben en el ancho fijo de las tablas: `producto.id_producto_principal` aparece como `int` (es `INTEGER`) y `evento.secuencial_anfitrion` como `int2` (es `SMALLINT`).
 - El diagrama ya incluye la migración 003 (cobro de los paquetes): `acuerdo.modo_cobro`, `comanda.tipo_cobro`, `evento.secuencial_anfitrion` y la FK 26 hacia la cuenta del anfitrión.
+- Todavía no incluye la migración 004: la tabla `estacion` y la FK 27 faltan, y `bar_cocina` aún muestra la columna `estado`.
 - Las columnas generadas (los componentes de fecha y hora y `cuenta.folio`) aparecen como columnas normales; en 6.1 van marcadas con ⚙.
 - Las tablas se agrupan por área: arriba el catálogo y el inventario (ingrediente, receta, producto y paquete); a la izquierda el evento con sus organizadores, anticipos y cuentas; al centro mesa, acuerdo, comanda y pago; a la derecha la jerarquía de Usuario.
 

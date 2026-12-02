@@ -53,7 +53,7 @@ Los dominios fijan el tipo y la precisión comunes. Las reglas de negocio (por e
 | mesero | `turno_asignado` | `VARCHAR(12)` | Máximo 12 caracteres | Código corto de turno; el `CHECK` define las opciones. |
 | bar_cocina | `id_usuario` | `INTEGER` | 4 bytes | Clave primaria y foránea compatible con `usuario.id_usuario`. |
 | bar_cocina | `rol` | `VARCHAR(12)` | Máximo 12 caracteres | Copia el discriminador del supertipo; admite el valor fijo `bar_cocina`. |
-| bar_cocina | `estado` | `VARCHAR(10)` | Máximo 10 caracteres | Código de disponibilidad; el máximo alcanza para `desocupado` y el `CHECK` limita la lista. |
+| bar_cocina | `estado` | `VARCHAR(10)` | Máximo 10 caracteres | Código de disponibilidad; el máximo alcanza para `desocupado` y el `CHECK` limita la lista. Desde la migración 004 vive en `estacion.estado`. |
 | bar_cocina | `estacion_asignada` | `VARCHAR(6)` | Máximo 6 caracteres | Código de estación; seis caracteres alcanzan para `cocina`. |
 | cajero_admin | `id_usuario` | `INTEGER` | 4 bytes | Clave primaria y foránea compatible con `usuario.id_usuario`. |
 | cajero_admin | `rol` | `VARCHAR(12)` | Máximo 12 caracteres | Copia el discriminador del supertipo; admite el valor fijo `cajero_admin`. |

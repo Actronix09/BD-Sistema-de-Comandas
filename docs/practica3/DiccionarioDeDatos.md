@@ -8,7 +8,7 @@ En este documento se describe cada columna de las tablas resultantes de la trans
 
 **Origen:** generado desde el catálogo del gestor después de ejecutar [`sql/esquema.sql`](<../../sql/esquema.sql>). Las descripciones son los `COMMENT ON` del propio esquema, así que el diccionario y la base no pueden contradecirse.
 
-**Contenido:** 17 tablas y 100 columnas (97 de la Práctica 3 y 3 de la migración 003).
+**Contenido:** 18 tablas y 101 columnas: 97 de la Práctica 3, 3 de la migración 003 y, con la migración 004 (normalización, Prácticas 6, 7 y 8), la tabla `estacion` con 2 columnas y una columna menos en `bar_cocina`.
 
 ---
 
@@ -86,8 +86,18 @@ Subtipo Bar/Cocina de Usuario.
 | :-- | :-- | :-- | :-- | :-- |
 | bar_cocina | `id_usuario` | `INTEGER` | PK<br>FK → usuario (id_usuario, rol) · ON DELETE CASCADE · ON UPDATE RESTRICT | Usuario que trabaja en bar o cocina. |
 | bar_cocina | `rol` | `VARCHAR(12)` | FK → usuario (id_usuario, rol) · ON DELETE CASCADE · ON UPDATE RESTRICT<br>NOT NULL<br>DEFAULT 'bar_cocina'<br>`ck_bar_cocina_rol`: CHECK (rol = 'bar_cocina') | Copia fija del discriminador; obliga a que el usuario tenga rol bar_cocina. |
-| bar_cocina | `estado` | `VARCHAR(10)` | NOT NULL<br>DEFAULT 'desocupado'<br>`ck_bar_cocina_estado`: CHECK (estado IN ('ocupado', 'desocupado')) | Disponibilidad de la estación: ocupado o desocupado. |
-| bar_cocina | `estacion_asignada` | `VARCHAR(6)` | NOT NULL<br>`ck_bar_cocina_estacion`: CHECK (estacion_asignada IN ('bar', 'cocina')) | Estación en la que trabaja: bar o cocina. |
+| bar_cocina | `estacion_asignada` | `VARCHAR(6)` | FK → estacion · ON DELETE RESTRICT · ON UPDATE CASCADE<br>NOT NULL<br>`ck_bar_cocina_estacion`: CHECK (estacion_asignada IN ('bar', 'cocina')) | Estación en la que trabaja: bar o cocina. |
+
+Hasta la migración 004, `bar_cocina` tenía también la columna `estado`, «disponibilidad de la estación». Como cada fila es una persona y no una estación, `id_usuario → estacion_asignada → estado` era una dependencia transitiva: la tabla no estaba en 3FN. La 004 pasó el estado a la tabla `estacion`. El análisis está en [Normalización, ejercicio 1.3](<../../practica6-8/normalizacion.md#13-formas-normales>).
+
+## estacion
+
+Estación de preparación: bar o cocina. La agrega la migración 004.
+
+| Tabla | Columna | Tipo | Restricciones | Descripción |
+| :-- | :-- | :-- | :-- | :-- |
+| estacion | `estacion` | `VARCHAR(6)` | PK<br>`ck_estacion_nombre`: CHECK (estacion IN ('bar', 'cocina')) | Nombre de la estación: bar o cocina. |
+| estacion | `estado` | `VARCHAR(10)` | NOT NULL<br>DEFAULT 'desocupado'<br>`ck_estacion_estado`: CHECK (estado IN ('ocupado', 'desocupado')) | Disponibilidad de la estación: ocupado o desocupado. |
 
 ## cajero_admin
 
