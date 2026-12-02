@@ -328,3 +328,152 @@ folio → secuencial
 ### 4. Comparación con otro equipo
 
 > **Pendiente.** Falta intercambiar `F` con un equipo que conozca el dominio y demostrar si los dos conjuntos son equivalentes: cada dependencia de uno debe deducirse del otro (`F⁺ = G⁺`).
+
+---
+
+## 1.3 Formas normales
+
+El esquema está en 3FN y FNBC salvo en tres puntos. Uno es una falla real, `bar_cocina`, y la migración 004 la corrige. Los otros dos son redundancias que se conservan a propósito: las columnas generadas de las fechas y la columna `rol` de los subtipos. Ninguno de los dos admite anomalías.
+
+### 1. Las definiciones
+
+**Primera forma normal (1FN).** Se usan los criterios de los apuntes de clase. Una tabla está en 1FN si:
+
+1. Todos sus atributos contienen solo valores atómicos.
+2. Cada columna contiene valores de un solo tipo.
+3. Cada fila es única y se identifica con una clave primaria.
+4. No hay grupos repetidos ni arreglos en ninguna fila.
+
+**Atributo primo.** Es el que forma parte de alguna clave candidata. Las demás formas normales se escriben con esta idea (Elmasri & Navathe, 2016, cap. 14):
+
+- **2FN.** Está en 1FN, y ningún atributo no primo depende de una **parte** de una clave candidata (no hay dependencias parciales).
+- **3FN.** Para toda dependencia no trivial `X → A`, `X` es superclave o `A` es primo. Así se prohíben las dependencias transitivas: `clave → X → A` con `X` que no es clave.
+- **FNBC.** Para toda dependencia no trivial `X → A`, `X` es superclave. Es la 3FN sin la excepción del atributo primo.
+
+### 2. La forma normal de cada tabla
+
+**1FN: las 17 tablas cumplen.** Se revisaron contra las cuatro reglas de los apuntes:
+
+| Regla | Cómo la cumple el esquema |
+| :-- | :-- |
+| 1. Valores atómicos | Los atributos multivaluados del modelo ya salieron a su tabla en la Práctica 3, como en el ejemplo de los libros y sus autores. Los organizadores están en `evento_organizador` y los ingredientes en `receta`. Las fechas se guardan en una sola columna `DATE` o `TIMESTAMPTZ`, no como texto |
+| 2. Un tipo por columna | Cada columna tiene su tipo declarado, y los dominios de la migración 001 (`dinero`, `cantidad`) lo refuerzan |
+| 3. Nombres únicos de columnas | PostgreSQL no admite dos columnas con el mismo nombre en una tabla |
+| 4. El orden de las filas no importa | Ninguna consulta depende del orden físico. Las secuencias, como `cuenta.secuencial`, son datos, no el orden de las filas |
+
+El único valor que podría parecer compuesto es `cuenta.folio` (`58-3-12`). Es un identificador, como una CURP: se usa entero, y sus partes también están guardadas en sus propias columnas.
+
+**2FN: las 17 tablas cumplen.** Solo puede fallar una tabla con una clave candidata de varias columnas:
+
+| Tabla | Clave | Atributos no primos | ¿Alguno depende de una parte? |
+| :-- | :-- | :-- | :-- |
+| `evento_organizador` | `(numero_evento, organizador)` | ninguno | No hay nada que revisar |
+| `paquete_producto` | `(numero_paquete, id_producto)` | ninguno | No hay nada que revisar |
+| `mesa` | `(numero_evento, numero_mesa)` | `id_mesero` | No: el número de mesa se repite en cada evento |
+| `cuenta` | `(numero_evento, secuencial)` y `folio` | `numero_mesa`, `nombre`, `estado` | No: `secuencial` numera las cuentas de **un** evento |
+| `receta` | `(id_producto, id_ingrediente)` | `cantidad_por_porcion` | No: la cantidad es de la pareja |
+| `acuerdo` | `(numero_evento, numero_paquete, id_producto)` | `cantidad_acordada`, `modo_cobro` | No: M003 descarta `numero_evento, id_producto → cantidad_acordada` |
+
+`acuerdo` es el caso que más se acerca. Si la regla dijera que cada producto tiene una sola cantidad por evento, `cantidad_acordada` dependería de una parte de la clave y la tabla no estaría en 2FN. La migración 003 dice lo contrario: el mismo producto puede venir en dos paquetes del evento, cada uno con su cantidad.
+
+**3FN y FNBC.** Las dependencias de F cuyo lado izquierdo no es superclave son estas:
+
+| Dependencia | Tabla | ¿Qué rompe? | Qué se hace |
+| :-- | :-- | :-- | :-- |
+| `df9` `estacion_asignada → estado` | `bar_cocina` | 3FN: transitiva por `id_usuario → estacion_asignada → estado` | **Se descompone** (migración 004) |
+| `df2`, `df5`, `df23`, `df25` y `df27`: `fecha → día, mes, año` | `evento`, `usuario`, `comanda`, `pago`, `anticipo` | 3FN: transitiva por `clave → fecha → día` | Se conserva: columnas generadas |
+| `df7` `∅ → rol` | `mesero`, `bar_cocina`, `cajero_admin` | 3FN: `∅` no es superclave y `rol` no es primo | Se conserva: columna fija por `CHECK` |
+
+Las demás dependencias tienen a la izquierda una clave candidata. En `cuenta`, `folio → numero_evento` cumple porque `folio` es clave, y lo mismo pasa con `usuario → id_usuario`, `nombre → id_producto` y `nombre → id_ingrediente`.
+
+No hay ninguna tabla en 3FN que no esté en FNBC. Ese caso solo aparece cuando dos claves candidatas comparten atributos y una parte de una determina una parte de la otra. Las cuatro tablas con dos claves candidatas (`usuario`, `producto`, `ingrediente` y `cuenta`) tienen claves que no comparten columnas: en `cuenta` son `(numero_evento, secuencial)` y `folio`.
+
+#### Por qué se conservan las columnas generadas
+
+Los componentes de las fechas vienen de la Regla 2 de la transformación (atributo compuesto: una columna por componente). En sentido estricto son transitivos. La descomposición en 3FN sería una tabla `calendario (fecha, dia, mes, anio)` reunida con cada tabla que tiene una fecha. No se hace porque:
+
+- Son `GENERATED ALWAYS … STORED`: el gestor las calcula al insertar y al actualizar, y no se pueden escribir. Las tres anomalías desaparecen: no se pueden contradecir con `fecha`, no se repite nada a mano y no se pierde nada al borrar.
+- La tabla `calendario` tendría que contener cada fecha usada antes de poder registrar un evento, una comanda o un pago, y agregaría una reunión a todos los reportes por año o por mes.
+
+Es una desnormalización controlada. El ejercicio 1.4 trata cuándo conviene.
+
+#### Por qué se conserva `rol` en los subtipos
+
+`rol` vale siempre lo mismo en cada subtipo (`'mesero'` en `mesero`). Está ahí para la clave foránea compuesta `(id_usuario, rol) → usuario`, que impide que una persona esté en dos subtipos, como pide la jerarquía disjunta. Si se quitara, esa garantía tendría que pasar a un disparador. No admite anomalías porque un `CHECK` fija su valor y el `DEFAULT` lo llena.
+
+### 3. La descomposición de `bar_cocina`
+
+La tabla y sus dependencias, del 1.2:
+
+```text
+bar_cocina (id_usuario, rol, estado, estacion_asignada)
+
+df8  id_usuario        → estacion_asignada
+df9  estacion_asignada → estado
+df7  ∅                 → rol
+```
+
+Se elimina `df9` de la tabla: el atributo `estado` sale junto con su determinante a una relación nueva.
+
+```text
+R1 = bar_cocina (id_usuario, rol, estacion_asignada)     F1 = { id_usuario → estacion_asignada,  ∅ → rol }
+R2 = estacion   (estacion, estado)                       F2 = { estacion → estado }
+```
+
+`estacion_asignada` de R1 es clave foránea hacia `estacion` de R2.
+
+**Reunión sin pérdida.** La prueba de los atributos comunes pide que `R1 ∩ R2` determine a una de las dos relaciones:
+
+- `R1 ∩ R2 = {estacion}`.
+- `{estacion}⁺` en R2 es `{estacion, estado}`, o sea, todo R2.
+- Por lo tanto `R1 ∩ R2 → R2`, y `R1 ⋈ R2` devuelve exactamente las filas de la tabla original.
+
+En la base poblada, `bar_cocina ⋈ estacion` da 45 filas, las mismas 45 personas que había antes ([evidencia](<evidencias/1.3-migracion-004.txt>)).
+
+**Preservación de dependencias.** Hay que mostrar que `(F1 ∪ F2)⁺ = F⁺`:
+
+- `F1 ∪ F2 = { id_usuario → estacion_asignada, ∅ → rol, estacion → estado }`. Son `df8`, `df7` y `df9`, cada una dentro de una sola tabla.
+- Es el mismo conjunto mínimo que tenía `bar_cocina`, así que los dos generan el mismo cierre.
+- `id_usuario → estado` no se pierde: se deduce por transitividad, pasando por `estacion`.
+
+**FNBC.** En R1 el único lado izquierdo no vacío es `id_usuario`, su clave, y `∅ → rol` se conserva como ya se explicó. En R2 el único lado izquierdo es `estacion`, su clave. Las dos quedan en FNBC.
+
+**Qué gana el esquema.**
+
+- **Actualización.** Hoy, para decir que la cocina está ocupada hay que cambiar 25 filas, y si una se queda sin cambiar, la cocina queda ocupada y desocupada a la vez. Con la descomposición es una sola fila. La Práctica 5 tropezó con esto: su `UPDATE` sobre `bar_cocina.estado` calculó un estado por persona aunque la columna decía ser de la estación.
+- **Inserción.** Ya se puede registrar el estado de una estación que todavía no tiene personal.
+- **Borrado.** Dar de baja a la última persona de la estación ya no borra su estado.
+
+### 4. La migración 004
+
+[`sql/migraciones/004-estacion.sql`](<../sql/migraciones/004-estacion.sql>) hace la descomposición sobre la base poblada, en una sola transacción:
+
+1. Crea `estacion (estacion, estado)` con sus `CHECK`.
+2. Mueve los renglones con `INSERT … SELECT` desde `bar_cocina`: una fila por estación. No se vuelven a cargar.
+3. Agrega la clave foránea `fk_bar_cocina_estacion` (`ON DELETE RESTRICT`, `ON UPDATE CASCADE`).
+4. Revisa que toda persona tenga su estación y, si no, revierte todo.
+5. Quita `bar_cocina.estado` y da los permisos de la tabla nueva.
+
+Los datos de la Práctica 4 traen un estado por persona, y dentro de cada estación se contradicen (ver el 1.2). Para quedarse con uno se aplica la regla de la disponibilidad: **la estación está desocupada si al menos una persona de ella está desocupada**, porque todavía puede recibir otra comanda, y ocupada solo si todas lo están. El estado por persona se pierde, y no es un error: según el diccionario, ese dato nunca fue de la persona.
+
+**Resultado sobre la base poblada.** Se aplicó a `comandas_normalizada`, una copia de `comandas_carga`; la original no se tocó. La salida completa está en [`evidencias/1.3-migracion-004.txt`](<evidencias/1.3-migracion-004.txt>) y el script que la produce es [`verificaciones/1.3-estacion.sql`](<verificaciones/1.3-estacion.sql>).
+
+| | Antes | Después |
+| :-- | :-- | :-- |
+| Columnas de `bar_cocina` | `id_usuario, rol, estado, estacion_asignada` | `id_usuario, rol, estacion_asignada` |
+| Personas en `bar_cocina` | 45 (20 en bar y 25 en cocina) | 45 (20 en bar y 25 en cocina) |
+| Estado del bar | 6 personas ocupadas y 14 desocupadas | `desocupado` |
+| Estado de la cocina | 12 personas ocupadas y 13 desocupadas | `desocupado` |
+| Filas de `bar_cocina ⋈ estacion` | — | 45 |
+| Comandas preparadas que apuntan a una persona | 36,906 | 36,906 |
+
+**La migración funciona en los dos órdenes en que se arma la base:**
+
+- **Después de la carga**, como pide la práctica: la base poblada de arriba.
+- **Antes de la carga**, como hacen `make -C sql pruebas`, `poblar.sh` y la demo de lilyth, que aplican todas las migraciones y luego cargan.
+  - Con la base vacía crea las dos estaciones desocupadas.
+  - `poblar.sql` ya no inserta `estado` en `bar_cocina`, porque solo copia las columnas que existen, y le pone su estado a cada estación con la misma regla.
+  - `make -C sql pruebas` pasó completo con las migraciones 001 a 004 y 099.
+  - Una carga completa de prueba en una base desechable confirmó los 61,809 renglones sin rechazos y dejó las mismas dos estaciones. Después se borró esa base.
+
+Además se ajustó `099-permisos.sql`: si la tabla `estacion` existe, le da a `comandas_app` permiso para actualizar su estado.

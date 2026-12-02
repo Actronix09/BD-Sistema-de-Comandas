@@ -300,8 +300,8 @@ make -C sql experimento-samy
 
 | Parte | Entregable | Estado |
 | :-- | :-- | :-- |
-| Dependencias funcionales y normalización | `normalizacion.md`: pautas informales, conjunto $F$ con su regla del negocio, cierres, claves candidatas, conjunto mínimo, formas normales y descomposiciones | En desarrollo: [1.1 y 1.2](<practica6-8/normalizacion.md>) listos; falta el intercambio de $F$ y el 1.3 |
-| Migración de normalización | `sql/migraciones/004-…`, que mueve los renglones con `INSERT … SELECT` sobre la base poblada | Pendiente |
+| Dependencias funcionales y normalización | `normalizacion.md`: pautas informales, conjunto $F$ con su regla del negocio, cierres, claves candidatas, conjunto mínimo, formas normales y descomposiciones | En desarrollo: [1.1 a 1.3](<practica6-8/normalizacion.md>) listos; falta el intercambio de $F$ con otro equipo |
+| Migración de normalización | [`sql/migraciones/004-estacion.sql`](<sql/migraciones/004-estacion.sql>): saca el estado de la estación de `bar_cocina` a la tabla `estacion` con `INSERT … SELECT` sobre la base poblada ([evidencia](<practica6-8/evidencias/1.3-migracion-004.txt>)) | Lista; falta regenerar el diagrama relacional |
 | Almacén y formas normales | `almacen-y-formas-normales.md`: formas normales de las dimensiones de Sismos y cuándo conviene desnormalizar | Pendiente |
 | Datos en RelaX | `relax/exportar-grupo.*` y `relax/grupo.txt`, generados desde la base | Pendiente |
 | Consultas en álgebra relacional | `algebra.md` y `consultas/`: selección, proyección, conjuntos, producto, reuniones, agrupación y división, con su SQL y captura de RelaX | Pendiente |
