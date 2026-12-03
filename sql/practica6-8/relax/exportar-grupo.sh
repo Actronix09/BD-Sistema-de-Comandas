@@ -8,7 +8,7 @@
 #  La conexión sale de las variables de libpq (PGHOST, PGDATABASE, PGUSER…).
 #  Para usar el psql de un contenedor, se pasa el comando completo en PSQL:
 #
-#      PSQL="docker exec -i practica1-postgres psql -U pg-practica1 -d comandas_normalizada" \
+#      PSQL="docker exec -i practica1-postgres psql -U pg-practica1 -d comandas_p68" \
 #          sql/practica6-8/relax/exportar-grupo.sh
 #
 #  Deja la muestra en el esquema `relax` de la base y el grupo en grupo.txt.

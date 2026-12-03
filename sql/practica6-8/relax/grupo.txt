@@ -3,17 +3,17 @@ description[[ Muestra de la base normalizada del Sistema de Comandas (Prácticas
 Eventos 171, 176, 177, 178, 179, 180, 231, 236, 237, 240. Generada por sql/practica6-8/relax/exportar-grupo.sh el 2026-12-02; no se edita a mano. ]]
 
 evento = {
-  numero_evento:number, fecha:date, fecha_dia:number, fecha_mes:number, fecha_anio:number, tipo_evento:string, numero_asistentes:number, estado:string
-  171, 2025-11-02, 2, 11, 2025, 'Empresarial', 281, 'finalizado'
-  176, 2025-12-04, 4, 12, 2025, 'Posada', 264, 'finalizado'
-  177, 2025-12-11, 11, 12, 2025, 'Empresarial', 51, 'finalizado'
-  178, 2025-12-14, 14, 12, 2025, 'Graduación', 169, 'finalizado'
-  179, 2025-12-22, 22, 12, 2025, 'Posada', 120, 'finalizado'
-  180, 2025-12-26, 26, 12, 2025, 'Graduación', 77, 'finalizado'
-  231, 2026-11-03, 3, 11, 2026, 'Posada', 164, 'en_curso'
-  236, 2026-12-01, 1, 12, 2026, 'Boda', 259, 'programado'
-  237, 2026-12-09, 9, 12, 2026, 'XV años', 175, 'programado'
-  240, 2026-12-26, 26, 12, 2026, 'XV años', 156, 'programado'
+  numero_evento:number, fecha:date, fecha_dia:number, fecha_mes:number, fecha_anio:number, tipo_evento:string, numero_asistentes:number, estado:string, secuencial_anfitrion:number
+  171, 2025-11-02, 2, 11, 2025, 'Empresarial', 281, 'finalizado', null
+  176, 2025-12-04, 4, 12, 2025, 'Posada', 264, 'finalizado', null
+  177, 2025-12-11, 11, 12, 2025, 'Empresarial', 51, 'finalizado', null
+  178, 2025-12-14, 14, 12, 2025, 'Graduación', 169, 'finalizado', null
+  179, 2025-12-22, 22, 12, 2025, 'Posada', 120, 'finalizado', null
+  180, 2025-12-26, 26, 12, 2025, 'Graduación', 77, 'finalizado', null
+  231, 2026-11-03, 3, 11, 2026, 'Posada', 164, 'en_curso', null
+  236, 2026-12-01, 1, 12, 2026, 'Boda', 259, 'programado', null
+  237, 2026-12-09, 9, 12, 2026, 'XV años', 175, 'programado', null
+  240, 2026-12-26, 26, 12, 2026, 'XV años', 156, 'programado', null
 }
 
 evento_organizador = {
@@ -265,35 +265,35 @@ paquete_producto = {
 }
 
 acuerdo = {
-  numero_evento:number, numero_paquete:number, id_producto:number, cantidad_acordada:number
-  177, 2, 6, 40
-  177, 2, 81, 29
-  177, 2, 165, 15
-  177, 2, 189, 6
-  177, 2, 198, 15
-  236, 6, 68, 50
-  236, 6, 103, 61
-  236, 6, 148, 33
+  numero_evento:number, numero_paquete:number, id_producto:number, cantidad_acordada:number, modo_cobro:string
+  177, 2, 6, 40, 'aparte'
+  177, 2, 81, 29, 'aparte'
+  177, 2, 165, 15, 'aparte'
+  177, 2, 189, 6, 'aparte'
+  177, 2, 198, 15, 'aparte'
+  236, 6, 68, 50, 'aparte'
+  236, 6, 103, 61, 'aparte'
+  236, 6, 148, 33, 'aparte'
 }
 
 comanda = {
-  id_comanda:number, fecha_hora:string, fecha_hora_dia:number, fecha_hora_mes:number, fecha_hora_anio:number, fecha_hora_hora:string, precio_cobrado:number, estado:string, detalles:string, numero_evento:number, secuencial:number, id_mesero:number, id_producto:number, id_bar_cocina:number, id_cajero_cancela:number
-  27478, '2025-11-02 22:10', 2, 11, 2025, '22:10:00', 35.00, 'entregada', null, 171, 1, 88, 62, 162, null
-  27486, '2025-11-02 22:06', 2, 11, 2025, '22:06:00', 100.00, 'entregada', null, 171, 2, 88, 69, 165, null
-  28219, '2025-12-04 20:38', 4, 12, 2025, '20:38:00', 100.00, 'entregada', null, 176, 2, 65, 67, 163, null
-  28510, '2025-12-11 21:54', 11, 12, 2025, '21:54:00', 40.00, 'entregada', 'Sin cebolla', 177, 2, 78, 100, 161, null
-  28518, '2025-12-11 19:51', 11, 12, 2025, '19:51:00', 100.00, 'entregada', null, 177, 3, 78, 71, 170, null
-  28548, '2025-12-14 22:24', 14, 12, 2025, '22:24:00', 180.00, 'entregada', null, 178, 1, 43, 93, 170, null
-  28555, '2025-12-14 19:31', 14, 12, 2025, '19:31:00', 5.00, 'entregada', null, 178, 2, 43, 122, 162, null
-  28557, '2025-12-14 20:17', 14, 12, 2025, '20:17:00', 40.00, 'entregada', null, 178, 2, 43, 99, 163, null
-  28696, '2025-12-22 20:55', 22, 12, 2025, '20:55:00', 100.00, 'entregada', null, 179, 4, 86, 111, 161, null
-  28697, '2025-12-22 21:18', 22, 12, 2025, '21:18:00', 35.00, 'entregada', null, 179, 4, 86, 60, 169, null
-  28806, '2025-12-26 21:07', 26, 12, 2025, '21:07:00', 30.00, 'entregada', null, 180, 2, 40, 51, 161, null
-  28807, '2025-12-26 21:21', 26, 12, 2025, '21:21:00', 100.00, 'entregada', null, 180, 2, 40, 67, 165, null
-  28811, '2025-12-26 18:21', 26, 12, 2025, '18:21:00', 100.00, 'entregada', null, 180, 3, 40, 71, 168, null
-  28813, '2025-12-26 18:54', 26, 12, 2025, '18:54:00', 35.00, 'entregada', null, 180, 3, 40, 62, 173, null
-  37359, '2026-11-03 19:11', 3, 11, 2026, '19:11:00', 90.00, 'pendiente', null, 231, 1, 95, 89, null, null
-  37360, '2026-11-03 19:28', 3, 11, 2026, '19:28:00', 100.00, 'entregada', null, 231, 1, 95, 109, 158, null
+  id_comanda:number, fecha_hora:string, fecha_hora_dia:number, fecha_hora_mes:number, fecha_hora_anio:number, fecha_hora_hora:string, precio_cobrado:number, estado:string, detalles:string, numero_evento:number, secuencial:number, id_mesero:number, id_producto:number, id_bar_cocina:number, id_cajero_cancela:number, tipo_cobro:string
+  27478, '2025-11-02 22:10', 2, 11, 2025, '22:10:00', 35.00, 'entregada', null, 171, 1, 88, 62, 162, null, 'normal'
+  27486, '2025-11-02 22:06', 2, 11, 2025, '22:06:00', 100.00, 'entregada', null, 171, 2, 88, 69, 165, null, 'normal'
+  28219, '2025-12-04 20:38', 4, 12, 2025, '20:38:00', 100.00, 'entregada', null, 176, 2, 65, 67, 163, null, 'normal'
+  28510, '2025-12-11 21:54', 11, 12, 2025, '21:54:00', 40.00, 'entregada', 'Sin cebolla', 177, 2, 78, 100, 161, null, 'normal'
+  28518, '2025-12-11 19:51', 11, 12, 2025, '19:51:00', 100.00, 'entregada', null, 177, 3, 78, 71, 170, null, 'normal'
+  28548, '2025-12-14 22:24', 14, 12, 2025, '22:24:00', 180.00, 'entregada', null, 178, 1, 43, 93, 170, null, 'normal'
+  28555, '2025-12-14 19:31', 14, 12, 2025, '19:31:00', 5.00, 'entregada', null, 178, 2, 43, 122, 162, null, 'normal'
+  28557, '2025-12-14 20:17', 14, 12, 2025, '20:17:00', 40.00, 'entregada', null, 178, 2, 43, 99, 163, null, 'normal'
+  28696, '2025-12-22 20:55', 22, 12, 2025, '20:55:00', 100.00, 'entregada', null, 179, 4, 86, 111, 161, null, 'normal'
+  28697, '2025-12-22 21:18', 22, 12, 2025, '21:18:00', 35.00, 'entregada', null, 179, 4, 86, 60, 169, null, 'normal'
+  28806, '2025-12-26 21:07', 26, 12, 2025, '21:07:00', 30.00, 'entregada', null, 180, 2, 40, 51, 161, null, 'normal'
+  28807, '2025-12-26 21:21', 26, 12, 2025, '21:21:00', 100.00, 'entregada', null, 180, 2, 40, 67, 165, null, 'normal'
+  28811, '2025-12-26 18:21', 26, 12, 2025, '18:21:00', 100.00, 'entregada', null, 180, 3, 40, 71, 168, null, 'normal'
+  28813, '2025-12-26 18:54', 26, 12, 2025, '18:54:00', 35.00, 'entregada', null, 180, 3, 40, 62, 173, null, 'normal'
+  37359, '2026-11-03 19:11', 3, 11, 2026, '19:11:00', 90.00, 'pendiente', null, 231, 1, 95, 89, null, null, 'normal'
+  37360, '2026-11-03 19:28', 3, 11, 2026, '19:28:00', 100.00, 'entregada', null, 231, 1, 95, 109, 158, null, 'normal'
 }
 
 pago = {

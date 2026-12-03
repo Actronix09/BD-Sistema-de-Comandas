@@ -17,7 +17,7 @@ sql/practica6-8/relax/exportar-grupo.sh
 El script usa la conexión de las variables de libpq (`PGHOST`, `PGDATABASE`, `PGUSER`, …). Para usar el `psql` de un contenedor se le pasa el comando completo:
 
 ```bash
-PSQL="docker exec -i practica1-postgres psql -U pg-practica1 -d comandas_normalizada" \
+PSQL="docker exec -i practica1-postgres psql -U pg-practica1 -d comandas_p68" \
     sql/practica6-8/relax/exportar-grupo.sh
 ```
 
@@ -26,7 +26,7 @@ PSQL="docker exec -i practica1-postgres psql -U pg-practica1 -d comandas_normali
 [`relax/exportar-grupo.sql`](<../../sql/practica6-8/relax/exportar-grupo.sql>) hace tres cosas en orden:
 
 1. **Copia una muestra al esquema `relax`** de la misma base. Las tablas de `public` no se tocan. El SQL equivalente de cada consulta del 2.2 corre sobre ese esquema (`SET search_path = relax`), así que PostgreSQL y RelaX ven exactamente las mismas filas.
-2. **Revisa la integridad de la muestra.** Recorre las claves foráneas de `public` en el catálogo y, para cada una entre dos tablas de la muestra, busca filas hijas sin su fila padre. Si encuentra una, se detiene con error y no escribe nada. Con la muestra actual revisa 26 claves foráneas, y ninguna tiene huérfanas.
+2. **Revisa la integridad de la muestra.** Recorre las claves foráneas de `public` en el catálogo y, para cada una entre dos tablas de la muestra, busca filas hijas sin su fila padre. Si encuentra una, se detiene con error y no escribe nada. Con la muestra actual revisa las 27 claves foráneas, y ninguna tiene huérfanas.
 3. **Escribe el grupo** en el formato de RelaX. Toma las columnas del catálogo, así que si una migración agrega una columna, el grupo la incluye solo.
 
 ### Qué entra en la muestra

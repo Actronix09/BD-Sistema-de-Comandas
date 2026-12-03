@@ -5,7 +5,7 @@
 //  Prácticas 6, 7 y 8 · Ejercicio 2.2 · Bases de Datos (3CV4)
 //
 //      npm install -g playwright && npx playwright install chromium   # una vez
-//      PSQL="docker exec -i practica1-postgres psql -U pg-practica1 -d comandas_normalizada" \
+//      PSQL="docker exec -i practica1-postgres psql -U pg-practica1 -d comandas_p68" \
 //      NODE_PATH="$(npm root -g)" sql/practica6-8/relax/comprobar-consultas.js [01 02 …]
 //
 //  Necesita red para abrir RelaX. Por cada consulta de
