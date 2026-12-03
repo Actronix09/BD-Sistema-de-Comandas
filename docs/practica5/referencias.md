@@ -4,6 +4,8 @@ Práctica 5, ejercicios 2.1 y 2.2 · Sistema de Comandas
 
 Este documento enumera las 26 claves foráneas del esquema (las 25 de la Práctica 3 y la que agregó la migración 003), relaciona cada una con el modelo EER, indica si admite `NULL` y justifica por separado qué ocurre al borrar o actualizar la fila referenciada.
 
+> En las Prácticas 6, 7 y 8, la migración 004 agregó una clave más, `fk_bar_cocina_estacion`, y el esquema quedó con 27. Está en el [modelo relacional](<../practica3/ModeloRelacional.md>).
+
 ## Cómo leer la tabla
 
 - **Hija → padre** muestra las columnas de la tabla que guarda la referencia y las columnas a las que apunta.

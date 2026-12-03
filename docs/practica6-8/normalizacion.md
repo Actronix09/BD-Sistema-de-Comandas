@@ -352,7 +352,7 @@ El esquema está en 3FN y FNBC salvo en tres puntos. Uno es una falla real, `bar
 
 ### 2. La forma normal de cada tabla
 
-**1FN: las 17 tablas cumplen.** Se revisaron contra las cuatro reglas de los apuntes:
+**1FN: las 17 tablas de la Práctica 3 cumplen.** Se revisaron contra las cuatro reglas de los apuntes:
 
 | Regla | Cómo la cumple el esquema |
 | :-- | :-- |
@@ -363,7 +363,7 @@ El esquema está en 3FN y FNBC salvo en tres puntos. Uno es una falla real, `bar
 
 El único valor que podría parecer compuesto es `cuenta.folio` (`58-3-12`). Es un identificador, como una CURP: se usa entero, y sus partes también están guardadas en sus propias columnas.
 
-**2FN: las 17 tablas cumplen.** Solo puede fallar una tabla con una clave candidata de varias columnas:
+**2FN: las 17 tablas de la Práctica 3 cumplen.** Solo puede fallar una tabla con una clave candidata de varias columnas:
 
 | Tabla | Clave | Atributos no primos | ¿Alguno depende de una parte? |
 | :-- | :-- | :-- | :-- |

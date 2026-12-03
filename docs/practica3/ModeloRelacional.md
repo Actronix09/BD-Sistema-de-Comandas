@@ -357,7 +357,7 @@ El diagrama se diseñó a partir del [Diagrama Entidad-Relación Extendido](<../
 
 ## 6.4 Diccionario de datos
 
-Está en un documento aparte por su tamaño: [Diccionario de Datos](<DiccionarioDeDatos.md>). Documenta las 100 columnas de las 17 tablas con tabla, columna, tipo, restricciones y descripción, más las columnas calculadas de las seis vistas. Se generó desde el catálogo, y las descripciones son los `COMMENT ON COLUMN` del propio `esquema.sql`, así que cualquiera puede consultarlas también desde el gestor:
+Está en un documento aparte por su tamaño: [Diccionario de Datos](<DiccionarioDeDatos.md>). Documenta las 101 columnas de las 18 tablas (las 17 de la Práctica 3 y `estacion`, que agregó la migración 004) con tabla, columna, tipo, restricciones y descripción, más las columnas calculadas de las seis vistas. Se generó desde el catálogo, y las descripciones son los `COMMENT ON COLUMN` del propio `esquema.sql`, así que cualquiera puede consultarlas también desde el gestor:
 
 ```sql
 SELECT column_name, col_description('comanda'::regclass, ordinal_position)
