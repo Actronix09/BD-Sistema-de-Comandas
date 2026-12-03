@@ -109,7 +109,7 @@ tags:
 > [!todo]+ 4. Práctica integrada 6, 7 y 8 (como una sola)
 > - [ ] Una **decisión de normalización** con sus dependencias funcionales y claves candidatas, el paso a 3FN y la comprobación de FNBC.
 > - [ ] Una **consulta representativa en RelaX** con su SQL equivalente, comparando que salgan las mismas filas.
-> - [ ] Que en el repositorio quede el conjunto completo: selección, proyección, conjuntos, producto, reuniones, agrupación y división (ver [[Desarrollo Prácticas 6, 7 y 8#Parte 3 - Álgebra relacional (ISC 7 y 8 · IIA 6)|Parte 3]]).
+> - [x] Que en el repositorio quede el conjunto completo: selección, proyección, conjuntos, producto, reuniones, agrupación y división (ver [[Desarrollo Prácticas 6, 7 y 8#Parte 3 - Álgebra relacional (ISC 7 y 8 · IIA 6)|Parte 3]]).
 
 ---
 
