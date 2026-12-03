@@ -1,0 +1,72 @@
+== 01. ¿Qué bebidas cuestan 100 pesos o más?
+   π nombre, precio (σ categoria = 'bebidas' ∧ precio ≥ 100 (producto))
+   RelaX: 10 filas · PostgreSQL: 10 filas · mismas filas
+   columnas en RelaX: producto.nombre, producto.precio
+
+== 02. ¿En qué turnos trabajan los meseros?
+   π turno_asignado (mesero)
+   RelaX: 3 filas · PostgreSQL: 3 filas · mismas filas
+   columnas en RelaX: mesero.turno_asignado
+
+== 03. ¿Qué ingredientes están por debajo de su stock mínimo?
+   π nombre, unidad_medida, stock_actual, stock_minimo (σ stock_actual < stock_minimo (ingrediente))
+   RelaX: 7 filas · PostgreSQL: 7 filas · mismas filas
+   columnas en RelaX: ingrediente.nombre, ingrediente.unidad_medida, ingrediente.stock_actual, ingrediente.stock_minimo
+
+== 04. ¿Quién del personal atendió o cobró en el evento 178?
+   meseros = ρ id_usuario←id_mesero (π id_mesero (σ numero_evento = 178 (mesa)))
+   cajeros = ρ id_usuario←id_cajero (π id_cajero (σ numero_evento = 178 (pago)))
+   π id_usuario, nombre, rol ((meseros ∪ cajeros) ⋈ usuario)
+   RelaX: 4 filas · PostgreSQL: 4 filas · mismas filas
+   columnas en RelaX: mesa.id_usuario, usuario.nombre, usuario.rol
+
+== 05. ¿Qué productos de la muestra nunca se han pedido en una comanda?
+   sin_pedir = π id_producto (producto) - π id_producto (comanda)
+   π id_producto, nombre, categoria (sin_pedir ⋈ producto)
+   RelaX: 17 filas (2 páginas) · PostgreSQL: 17 filas · mismas filas
+   columnas en RelaX: producto.id_producto, producto.nombre, producto.categoria
+
+== 06. ¿Qué ingredientes se usan a la vez en un alimento y en una bebida?
+   de_alimentos = π id_ingrediente (σ categoria = 'alimentos' (producto) ⋈ receta)
+   de_bebidas = π id_ingrediente (σ categoria = 'bebidas' (producto) ⋈ receta)
+   π id_ingrediente, nombre ((de_alimentos ∩ de_bebidas) ⋈ ingrediente)
+   RelaX: 1 filas · PostgreSQL: 1 filas · mismas filas
+   columnas en RelaX: receta.id_ingrediente, ingrediente.nombre
+
+== 07. ¿Qué sale de combinar cada mesa con cada mesero, sin condición?
+   mesa ⨯ mesero
+   RelaX: 100 filas (10 páginas) · PostgreSQL: 100 filas · mismas filas
+   columnas en RelaX: mesa.numero_evento, mesa.numero_mesa, mesa.id_mesero, mesero.id_usuario, mesero.rol, mesero.turno_asignado
+
+== 08. ¿Qué mesero atiende cada cuenta?
+   π numero_evento, numero_mesa, id_mesero, folio, nombre (mesa ⋈ cuenta)
+   RelaX: 14 filas (2 páginas) · PostgreSQL: 14 filas · mismas filas
+   columnas en RelaX: mesa.numero_evento, mesa.numero_mesa, mesa.id_mesero, cuenta.folio, cuenta.nombre
+
+== 09. ¿Qué mesero recibió la propina de cada pago y en qué turno trabaja?
+   π numero_pago, monto_propina, id_usuario, turno_asignado (pago ⋈ id_mesero_propina = id_usuario mesero)
+   RelaX: 7 filas · PostgreSQL: 7 filas · mismas filas
+   columnas en RelaX: pago.numero_pago, pago.monto_propina, mesero.id_usuario, mesero.turno_asignado
+
+== 10. ¿Qué pagos tiene cada cuenta, incluidas las que todavía no tienen ninguno?
+   π folio, estado, numero_pago, monto (cuenta ⟕ pago)
+   RelaX: 15 filas (2 páginas) · PostgreSQL: 15 filas · mismas filas
+   columnas en RelaX: cuenta.folio, cuenta.estado, pago.numero_pago, pago.monto
+
+== 11. ¿Cuántos pagos se registraron y cuánto se cobró en cada evento?
+   γ numero_evento; count(*)→pagos, sum(monto)→cobrado (pago)
+   RelaX: 6 filas · PostgreSQL: 6 filas · mismas filas
+   columnas en RelaX: pago.numero_evento, pagos, cobrado
+
+== 12. ¿Cuántos eventos hay de cada tipo, con cuántos asistentes en total y cuál fue el más grande?
+   γ tipo_evento; count(*)→eventos, sum(numero_asistentes)→asistentes, max(numero_asistentes)→mayor (evento)
+   RelaX: 5 filas · PostgreSQL: 5 filas · mismas filas
+   columnas en RelaX: evento.tipo_evento, eventos, asistentes, mayor
+
+== 13. ¿Qué ingredientes llevan todas las bebidas preparadas (preparadas y micheladas de 1 L)?
+   preparadas = π id_producto (σ id_producto_principal = 80 ∨ id_producto_principal = 88 (producto))
+   π id_ingrediente, nombre ((π id_ingrediente, id_producto (receta) ÷ preparadas) ⋈ ingrediente)
+   RelaX: 2 filas · PostgreSQL: 2 filas · mismas filas
+   columnas en RelaX: receta.id_ingrediente, ingrediente.nombre
+
+13 consultas: RelaX y PostgreSQL devuelven las mismas filas.
