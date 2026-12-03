@@ -7,10 +7,10 @@
 --  aplicar sql/migraciones/004-estacion.sql. Detecta solo en qué estado está.
 --
 --      docker exec -i practica1-postgres psql -X -U pg-practica1 \
---          -d comandas_normalizada -f - < practica6-8/verificaciones/1.3-estacion.sql
+--          -d comandas_normalizada -f - < sql/practica6-8/1.3-estacion.sql
 --
 --  La salida de la secuencia completa está en
---  practica6-8/evidencias/1.3-migracion-004.txt.
+--  evidencias/practica6-8/1.3-migracion-004.txt.
 -- =====================================================================
 
 \pset footer off

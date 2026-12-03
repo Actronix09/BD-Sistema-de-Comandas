@@ -85,7 +85,7 @@ Las 27 claves foráneas del esquema, tal como quedaron registradas en el catálo
 
 La 26 la agrega la migración 003 (cobro de los paquetes): la cuenta del anfitrión es una cuenta del mismo evento, y por eso la clave foránea es compuesta. Es opcional (`secuencial_anfitrion` admite NULL), así que no hace falta para crear un evento, cuando todavía no tiene cuentas.
 
-La 27 la agrega la migración 004 (normalización, Prácticas 6, 7 y 8): el estado de la estación salió de `bar_cocina` a la tabla `estacion`, y cada persona apunta a la estación en la que trabaja. El análisis está en [Normalización, ejercicio 1.3](<../../practica6-8/normalizacion.md#13-formas-normales>).
+La 27 la agrega la migración 004 (normalización, Prácticas 6, 7 y 8): el estado de la estación salió de `bar_cocina` a la tabla `estacion`, y cada persona apunta a la estación en la que trabaja. El análisis está en [Normalización, ejercicio 1.3](<../practica6-8/normalizacion.md#13-formas-normales>).
 
 El criterio de cada acción está en [Reglas de Transformación — Acciones referenciales](<ReglasDeTransformacion.md#acciones-referenciales>).
 

@@ -100,7 +100,7 @@ UPDATE bar_cocina b
 
 **Resultado:** pasa de 18 ocupadas y 27 desocupadas a 26 ocupadas y 19 desocupadas. En los datos sintéticos este estado se generó sin revisar las comandas, y esta sentencia lo deja de acuerdo con ellas.
 
-> **Nota (Prácticas 6, 7 y 8).** La sentencia calcula el estado de cada **persona**, aunque la columna dice ser el de la **estación**: con 25 personas en cocina, la cocina quedaba a la vez ocupada y desocupada. Era una dependencia transitiva (`id_usuario → estacion_asignada → estado`), y la migración 004 pasó el estado a la tabla `estacion`. Ver [Normalización, ejercicio 1.3](<../../practica6-8/normalizacion.md#13-formas-normales>).
+> **Nota (Prácticas 6, 7 y 8).** La sentencia calcula el estado de cada **persona**, aunque la columna dice ser el de la **estación**: con 25 personas en cocina, la cocina quedaba a la vez ocupada y desocupada. Era una dependencia transitiva (`id_usuario → estacion_asignada → estado`), y la migración 004 pasó el estado a la tabla `estacion`. Ver [Normalización, ejercicio 1.3](<../practica6-8/normalizacion.md#13-formas-normales>).
 
 ## 3. Borrados
 

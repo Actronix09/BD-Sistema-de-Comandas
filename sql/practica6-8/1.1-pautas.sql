@@ -5,9 +5,9 @@
 --  Solo lee: no modifica nada. Se corre sobre la base poblada de la
 --  Práctica 4 (comandas_carga):
 --      docker exec -i practica1-postgres psql -X -U pg-practica1 \
---          -d comandas_carga -f - < practica6-8/verificaciones/1.1-pautas.sql
+--          -d comandas_carga -f - < sql/practica6-8/1.1-pautas.sql
 --
---  La salida se guarda en practica6-8/evidencias/1.1-pautas.txt.
+--  La salida se guarda en evidencias/practica6-8/1.1-pautas.txt.
 -- =====================================================================
 
 \pset footer off

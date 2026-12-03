@@ -6,13 +6,14 @@
 //
 //      npm install -g playwright && npx playwright install chromium   # una vez
 //      PSQL="docker exec -i practica1-postgres psql -U pg-practica1 -d comandas_normalizada" \
-//      NODE_PATH="$(npm root -g)" practica6-8/relax/comprobar-consultas.js [01 02 …]
+//      NODE_PATH="$(npm root -g)" sql/practica6-8/relax/comprobar-consultas.js [01 02 …]
 //
-//  Necesita red para abrir RelaX. Por cada consulta de consultas/NN-*.sql:
+//  Necesita red para abrir RelaX. Por cada consulta de
+//  sql/practica6-8/consultas/NN-*.sql:
 //    1. toma de las líneas con sangría del \echo la expresión en álgebra;
 //    2. la corre en RelaX con el grupo de grupo.txt y guarda la captura
 //       del árbol y la última página del resultado en
-//       evidencias/2.2-NN-relax.png;
+//       evidencias/practica6-8/2.2-NN-relax.png;
 //    3. corre el SQL del mismo archivo con psql;
 //    4. compara las filas sin importar el orden (RelaX no ordena).
 //  Termina con código 1 si alguna consulta no coincide.
@@ -30,19 +31,20 @@ try {
   process.exit(2);
 }
 
-const RAIZ = path.resolve(__dirname, '..');
+const CONSULTAS = path.resolve(__dirname, '..', 'consultas');
+const EVIDENCIAS = path.resolve(__dirname, '..', '..', '..', 'evidencias', 'practica6-8');
 const GRUPO = fs.readFileSync(path.join(__dirname, 'grupo.txt'), 'utf8');
 const PSQL = (process.env.PSQL || 'psql').split(/\s+/);
 const RELAX = 'https://dbis-uibk.github.io/relax/calc/local/uibk/local/0';
 
 const filtro = process.argv.slice(2);
-const archivos = fs.readdirSync(path.join(RAIZ, 'consultas'))
+const archivos = fs.readdirSync(CONSULTAS)
   .filter((f) => /^\d\d-.*\.sql$/.test(f))
   .filter((f) => filtro.length === 0 || filtro.includes(f.slice(0, 2)))
   .sort();
 
 function leer(archivo) {
-  const texto = fs.readFileSync(path.join(RAIZ, 'consultas', archivo), 'utf8');
+  const texto = fs.readFileSync(path.join(CONSULTAS, archivo), 'utf8');
   const lineas = texto.split('\n');
   const desdeEcho = (l) => l.replace(/^\\echo '(.*)'$/, '$1').replace(/''/g, "'");
   const pregunta = desdeEcho(lineas.find((l) => l.startsWith("\\echo '== ")) || '').replace(/^== /, '');
@@ -145,7 +147,7 @@ const visible = (selector) => `[...document.querySelectorAll('${selector}')].fil
       const y = window.scrollY;
       return { x: editor.left - 12, y: editor.top + y - 12, width: editor.width + 24, height: tabla.bottom - editor.top + 24 };
     });
-    await pagina.screenshot({ path: path.join(RAIZ, 'evidencias', `2.2-${nn}-relax.png`), fullPage: true, clip: recorte });
+    await pagina.screenshot({ path: path.join(EVIDENCIAS, `2.2-${nn}-relax.png`), fullPage: true, clip: recorte });
 
     const deRelax = resultado.filas.map((f) => f.map(normalizar).join(' | ')).sort();
     const dePostgres = filasDePostgres(sql).sort();

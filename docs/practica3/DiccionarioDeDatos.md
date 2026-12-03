@@ -88,7 +88,7 @@ Subtipo Bar/Cocina de Usuario.
 | bar_cocina | `rol` | `VARCHAR(12)` | FK → usuario (id_usuario, rol) · ON DELETE CASCADE · ON UPDATE RESTRICT<br>NOT NULL<br>DEFAULT 'bar_cocina'<br>`ck_bar_cocina_rol`: CHECK (rol = 'bar_cocina') | Copia fija del discriminador; obliga a que el usuario tenga rol bar_cocina. |
 | bar_cocina | `estacion_asignada` | `VARCHAR(6)` | FK → estacion · ON DELETE RESTRICT · ON UPDATE CASCADE<br>NOT NULL<br>`ck_bar_cocina_estacion`: CHECK (estacion_asignada IN ('bar', 'cocina')) | Estación en la que trabaja: bar o cocina. |
 
-Hasta la migración 004, `bar_cocina` tenía también la columna `estado`, «disponibilidad de la estación». Como cada fila es una persona y no una estación, `id_usuario → estacion_asignada → estado` era una dependencia transitiva: la tabla no estaba en 3FN. La 004 pasó el estado a la tabla `estacion`. El análisis está en [Normalización, ejercicio 1.3](<../../practica6-8/normalizacion.md#13-formas-normales>).
+Hasta la migración 004, `bar_cocina` tenía también la columna `estado`, «disponibilidad de la estación». Como cada fila es una persona y no una estación, `id_usuario → estacion_asignada → estado` era una dependencia transitiva: la tabla no estaba en 3FN. La 004 pasó el estado a la tabla `estacion`. El análisis está en [Normalización, ejercicio 1.3](<../practica6-8/normalizacion.md#13-formas-normales>).
 
 ## estacion
 

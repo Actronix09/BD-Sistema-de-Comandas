@@ -1,6 +1,6 @@
 group: Sistema de Comandas
 description[[ Muestra de la base normalizada del Sistema de Comandas (Prácticas 6, 7 y 8).
-Eventos 171, 176, 177, 178, 179, 180, 231, 236, 237, 240. Generada por practica6-8/relax/exportar-grupo.sh el 2026-12-02; no se edita a mano. ]]
+Eventos 171, 176, 177, 178, 179, 180, 231, 236, 237, 240. Generada por sql/practica6-8/relax/exportar-grupo.sh el 2026-12-02; no se edita a mano. ]]
 
 evento = {
   numero_evento:number, fecha:date, fecha_dia:number, fecha_mes:number, fecha_anio:number, tipo_evento:string, numero_asistentes:number, estado:string

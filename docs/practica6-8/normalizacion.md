@@ -2,9 +2,9 @@
 
 Prácticas 6, 7 y 8 · Bases de Datos (3CV4)
 
-Revisión del esquema de la Práctica 3 ([`sql/esquema.sql`](<../sql/esquema.sql>)) con las migraciones `001` a `003` ([`sql/migraciones/`](<../sql/migraciones>)). Las reglas del negocio salen de la [Entrevista con el Cliente](<../docs/practica1/Entrevista.md>) y del [Caso de Estudio](<../docs/practica1/CasoDeEstudio.md>).
+Revisión del esquema de la Práctica 3 ([`sql/esquema.sql`](<../../sql/esquema.sql>)) con las migraciones `001` a `003` ([`sql/migraciones/`](<../../sql/migraciones>)). Las reglas del negocio salen de la [Entrevista con el Cliente](<../practica1/Entrevista.md>) y del [Caso de Estudio](<../practica1/CasoDeEstudio.md>).
 
-Los números de este documento los devolvió la base poblada de la Práctica 4 (`comandas_carga`). El script que los obtiene es [`verificaciones/1.1-pautas.sql`](<verificaciones/1.1-pautas.sql>) y su salida está en [`evidencias/1.1-pautas.txt`](<evidencias/1.1-pautas.txt>).
+Los números de este documento los devolvió la base poblada de la Práctica 4 (`comandas_carga`). El script que los obtiene es [`verificaciones/1.1-pautas.sql`](<../../sql/practica6-8/1.1-pautas.sql>) y su salida está en [`evidencias/1.1-pautas.txt`](<../../evidencias/practica6-8/1.1-pautas.txt>).
 
 ---
 
@@ -146,14 +146,14 @@ Las reglas se citan de cuatro fuentes:
 
 | Fuente | Documento |
 | :-- | :-- |
-| **E** | [Entrevista con el Cliente](<../docs/practica1/Entrevista.md>) |
-| **CE** | [Caso de Estudio](<../docs/practica1/CasoDeEstudio.md>) |
-| **DD** | [Diccionario de datos](<../docs/practica3/DiccionarioDeDatos.md>) |
-| **M003** | [Migración 003, cobro de los paquetes](<../sql/migraciones/003-cobro-paquetes.sql>) |
+| **E** | [Entrevista con el Cliente](<../practica1/Entrevista.md>) |
+| **CE** | [Caso de Estudio](<../practica1/CasoDeEstudio.md>) |
+| **DD** | [Diccionario de datos](<../practica3/DiccionarioDeDatos.md>) |
+| **M003** | [Migración 003, cobro de los paquetes](<../../sql/migraciones/003-cobro-paquetes.sql>) |
 
 Las claves se nombran como en los apuntes de clase: la **clave candidata** identifica cada fila y es mínima, la **primaria** es la candidata elegida y las demás candidatas son **alternativas**.
 
-El script [`verificaciones/1.2-dependencias.sql`](<verificaciones/1.2-dependencias.sql>) revisa que la base poblada no contradiga ninguna dependencia, y su salida está en [`evidencias/1.2-dependencias.txt`](<evidencias/1.2-dependencias.txt>). La base `comandas_carga` no tiene la migración `003`, así que las columnas de esa migración solo se justifican con la regla.
+El script [`verificaciones/1.2-dependencias.sql`](<../../sql/practica6-8/1.2-dependencias.sql>) revisa que la base poblada no contradiga ninguna dependencia, y su salida está en [`evidencias/1.2-dependencias.txt`](<../../evidencias/practica6-8/1.2-dependencias.txt>). La base `comandas_carga` no tiene la migración `003`, así que las columnas de esa migración solo se justifican con la regla.
 
 ### 1. El conjunto F
 
@@ -428,7 +428,7 @@ R2 = estacion   (estacion, estado)                       F2 = { estacion → est
 - `{estacion}⁺` en R2 es `{estacion, estado}`, o sea, todo R2.
 - Por lo tanto `R1 ∩ R2 → R2`, y `R1 ⋈ R2` devuelve exactamente las filas de la tabla original.
 
-En la base poblada, `bar_cocina ⋈ estacion` da 45 filas, las mismas 45 personas que había antes ([evidencia](<evidencias/1.3-migracion-004.txt>)).
+En la base poblada, `bar_cocina ⋈ estacion` da 45 filas, las mismas 45 personas que había antes ([evidencia](<../../evidencias/practica6-8/1.3-migracion-004.txt>)).
 
 **Preservación de dependencias.** Hay que mostrar que `(F1 ∪ F2)⁺ = F⁺`:
 
@@ -446,7 +446,7 @@ En la base poblada, `bar_cocina ⋈ estacion` da 45 filas, las mismas 45 persona
 
 ### 4. La migración 004
 
-[`sql/migraciones/004-estacion.sql`](<../sql/migraciones/004-estacion.sql>) hace la descomposición sobre la base poblada, en una sola transacción:
+[`sql/migraciones/004-estacion.sql`](<../../sql/migraciones/004-estacion.sql>) hace la descomposición sobre la base poblada, en una sola transacción:
 
 1. Crea `estacion (estacion, estado)` con sus `CHECK`.
 2. Mueve los renglones con `INSERT … SELECT` desde `bar_cocina`: una fila por estación. No se vuelven a cargar.
@@ -456,7 +456,7 @@ En la base poblada, `bar_cocina ⋈ estacion` da 45 filas, las mismas 45 persona
 
 Los datos de la Práctica 4 traen un estado por persona, y dentro de cada estación se contradicen (ver el 1.2). Para quedarse con uno se aplica la regla de la disponibilidad: **la estación está desocupada si al menos una persona de ella está desocupada**, porque todavía puede recibir otra comanda, y ocupada solo si todas lo están. El estado por persona se pierde, y no es un error: según el diccionario, ese dato nunca fue de la persona.
 
-**Resultado sobre la base poblada.** Se aplicó a `comandas_normalizada`, una copia de `comandas_carga`; la original no se tocó. La salida completa está en [`evidencias/1.3-migracion-004.txt`](<evidencias/1.3-migracion-004.txt>) y el script que la produce es [`verificaciones/1.3-estacion.sql`](<verificaciones/1.3-estacion.sql>).
+**Resultado sobre la base poblada.** Se aplicó a `comandas_normalizada`, una copia de `comandas_carga`; la original no se tocó. La salida completa está en [`evidencias/1.3-migracion-004.txt`](<../../evidencias/practica6-8/1.3-migracion-004.txt>) y el script que la produce es [`verificaciones/1.3-estacion.sql`](<../../sql/practica6-8/1.3-estacion.sql>).
 
 | | Antes | Después |
 | :-- | :-- | :-- |

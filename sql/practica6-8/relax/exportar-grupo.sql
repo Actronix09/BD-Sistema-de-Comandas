@@ -265,7 +265,7 @@ $$;
 
 \pset tuples_only on
 \pset format unaligned
-SELECT format(E'group: Sistema de Comandas\ndescription[[ Muestra de la base normalizada del Sistema de Comandas (Prácticas 6, 7 y 8).\nEventos %s. Generada por practica6-8/relax/exportar-grupo.sh el %s; no se edita a mano. ]]\n',
+SELECT format(E'group: Sistema de Comandas\ndescription[[ Muestra de la base normalizada del Sistema de Comandas (Prácticas 6, 7 y 8).\nEventos %s. Generada por sql/practica6-8/relax/exportar-grupo.sh el %s; no se edita a mano. ]]\n',
               :'eventos', to_char(now() AT TIME ZONE 'America/Mexico_City', 'YYYY-MM-DD'))
        || E'\n'
        || string_agg(pg_temp.relacion(t), E'\n' ORDER BY n)
