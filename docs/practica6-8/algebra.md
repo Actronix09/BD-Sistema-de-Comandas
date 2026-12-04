@@ -51,7 +51,9 @@ Pegamos el grupo en el **Group Editor** de [RelaX](https://dbis-uibk.github.io/r
 Cada consulta es un archivo de [`consultas/`](<../../sql/practica6-8/consultas/>) con la pregunta, la expresión y el SQL. La expresión se escribe una sola vez, en las líneas con sangría del `\echo`, y de ahí la toman los dos scripts:
 
 - [`correr.sh`](<../../sql/practica6-8/consultas/correr.sh>) muestra en orden la pregunta, la expresión y el resultado de PostgreSQL ([salida](<../../evidencias/practica6-8/2.2-consultas.txt>)).
-- [`comprobar-consultas.js`](<../../sql/practica6-8/relax/comprobar-consultas.js>) pega cada expresión en RelaX, guarda la captura, lee todas las páginas del resultado y las compara con las filas de PostgreSQL. Las 13 coinciden ([salida](<../../evidencias/practica6-8/2.2-comprobacion.txt>)).
+- [`comprobar-consultas.js`](<../../sql/practica6-8/relax/comprobar-consultas.js>) pega cada expresión en RelaX, guarda la captura, lee todas las páginas del resultado y las compara con las filas de PostgreSQL. Las 13 coinciden ([salida completa](<../../evidencias/practica6-8/2.2-comprobacion.txt>)):
+
+![Las 13 consultas dan las mismas filas en RelaX y en PostgreSQL](<../../evidencias/practica6-8/2.2-comprobacion.png>)
 
 Al comprobarlas aprendimos tres cosas de RelaX:
 
@@ -71,6 +73,8 @@ $\sigma$ se queda con las filas y $\pi$ con las columnas: 10 de los 30 productos
 
 ![Consulta 01 en RelaX](<../../evidencias/practica6-8/2.2-01-relax.png>)
 
+![Consulta 01 en PostgreSQL](<../../evidencias/practica6-8/2.2-01-psql.png>)
+
 ### 02. Turnos de los meseros
 
 **¿En qué turnos trabajan los meseros?** · [`02-turnos-de-meseros.sql`](<../../sql/practica6-8/consultas/02-turnos-de-meseros.sql>)
@@ -83,6 +87,8 @@ Hay 10 meseros, pero solo salen 3 turnos. Una relación es un conjunto, así que
 
 ![Consulta 02 en RelaX](<../../evidencias/practica6-8/2.2-02-relax.png>)
 
+![Consulta 02 en PostgreSQL](<../../evidencias/practica6-8/2.2-02-psql.png>)
+
 ### 03. Ingredientes por resurtir
 
 **¿Qué ingredientes están por debajo de su stock mínimo?** · [`03-ingredientes-por-resurtir.sql`](<../../sql/practica6-8/consultas/03-ingredientes-por-resurtir.sql>)
@@ -94,6 +100,8 @@ Hay 10 meseros, pero solo salen 3 turnos. Una relación es un conjunto, así que
 Aquí la condición compara dos columnas de la misma fila. Salen 7 ingredientes, entre ellos la Coca de 3 L y el hielo. Es la misma condición con la que la pantalla de ingredientes del administrador marca lo que hay que resurtir.
 
 ![Consulta 03 en RelaX](<../../evidencias/practica6-8/2.2-03-relax.png>)
+
+![Consulta 03 en PostgreSQL](<../../evidencias/practica6-8/2.2-03-psql.png>)
 
 ### 04. Personal del evento 178
 
@@ -109,6 +117,8 @@ La unión pide relaciones compatibles: mismo número de atributos y mismos domin
 
 ![Consulta 04 en RelaX](<../../evidencias/practica6-8/2.2-04-relax.png>)
 
+![Consulta 04 en PostgreSQL](<../../evidencias/practica6-8/2.2-04-psql.png>)
+
 ### 05. Productos que nunca se pidieron
 
 **¿Qué productos de la muestra nunca se han pedido en una comanda?** · [`05-productos-sin-pedir.sql`](<../../sql/practica6-8/consultas/05-productos-sin-pedir.sql>)
@@ -121,6 +131,8 @@ sin_pedir = π id_producto (producto) - π id_producto (comanda)
 A diferencia de la unión, la diferencia no es conmutativa. Quedan 17 productos: 8 son principales, como «Refresco de 3 L», que nunca se piden porque lo que se pide es una variante («Coca de 3 L fría»); los otros 9 sí tienen comandas en la base completa, pero no en la muestra. En SQL es `EXCEPT`.
 
 ![Consulta 05 en RelaX](<../../evidencias/practica6-8/2.2-05-relax.png>)
+
+![Consulta 05 en PostgreSQL](<../../evidencias/practica6-8/2.2-05-psql.png>)
 
 ### 06. Ingrediente de un alimento y de una bebida
 
@@ -136,6 +148,8 @@ Solo la sal: va en los tacos de longaniza, en la escarcha del vaso, en el Tehuac
 
 ![Consulta 06 en RelaX](<../../evidencias/practica6-8/2.2-06-relax.png>)
 
+![Consulta 06 en PostgreSQL](<../../evidencias/practica6-8/2.2-06-psql.png>)
+
 ### 07. Cada mesa con cada mesero
 
 **¿Qué sale de combinar cada mesa con cada mesero, sin condición?** · [`07-mesas-por-meseros.sql`](<../../sql/practica6-8/consultas/07-mesas-por-meseros.sql>)
@@ -147,6 +161,8 @@ mesa ⨯ mesero
 Salen 10 × 10 = **100 filas**, y solo 10 tienen sentido. Las otras dicen cosas falsas, como que la mesa 1 del evento 240 la atiende el mesero 17, cuando la atiende el 6. Por eso el producto casi siempre va con una selección encima: `σ id_mesero = id_usuario (mesa ⨯ mesero)` da las 10 correctas, y eso ya es una reunión theta.
 
 ![Consulta 07 en RelaX](<../../evidencias/practica6-8/2.2-07-relax.png>)
+
+![Consulta 07 en PostgreSQL](<../../evidencias/practica6-8/2.2-07-psql.png>)
 
 ### 08. El mesero de cada cuenta
 
@@ -162,6 +178,8 @@ Igualar por nombre también puede salir mal: `cuenta ⋈ evento` da **0 filas**,
 
 ![Consulta 08 en RelaX](<../../evidencias/practica6-8/2.2-08-relax.png>)
 
+![Consulta 08 en PostgreSQL](<../../evidencias/practica6-8/2.2-08-psql.png>)
+
 ### 09. La propina de cada pago
 
 **¿Qué mesero recibió la propina de cada pago y en qué turno trabaja?** · [`09-propina-de-cada-pago.sql`](<../../sql/practica6-8/consultas/09-propina-de-cada-pago.sql>)
@@ -173,6 +191,8 @@ Igualar por nombre también puede salir mal: `cuenta ⋈ evento` da **0 filas**,
 Como las columnas se llaman distinto, usamos una reunión theta con la condición explícita. De 13 pagos quedan 7: los otros 6 no dejaron propina, su `id_mesero_propina` es nulo, y una comparación con nulo nunca es verdadera.
 
 ![Consulta 09 en RelaX](<../../evidencias/practica6-8/2.2-09-relax.png>)
+
+![Consulta 09 en PostgreSQL](<../../evidencias/practica6-8/2.2-09-psql.png>)
 
 ### 10. Las cuentas con sus pagos
 
@@ -186,6 +206,8 @@ La reunión externa izquierda conserva todas las cuentas. Salen 15 filas: la cue
 
 ![Consulta 10 en RelaX](<../../evidencias/practica6-8/2.2-10-relax.png>)
 
+![Consulta 10 en PostgreSQL](<../../evidencias/practica6-8/2.2-10-psql.png>)
+
 ### 11. Lo cobrado por evento
 
 **¿Cuántos pagos se registraron y cuánto se cobró en cada evento?** · [`11-cobrado-por-evento.sql`](<../../sql/practica6-8/consultas/11-cobrado-por-evento.sql>)
@@ -198,6 +220,8 @@ $\gamma$ forma un grupo por evento y devuelve una fila por grupo. Los 13 pagos d
 
 ![Consulta 11 en RelaX](<../../evidencias/practica6-8/2.2-11-relax.png>)
 
+![Consulta 11 en PostgreSQL](<../../evidencias/practica6-8/2.2-11-psql.png>)
+
 ### 12. Asistentes por tipo de evento
 
 **¿Cuántos eventos hay de cada tipo, con cuántos asistentes en total y cuál fue el más grande?** · [`12-asistentes-por-tipo.sql`](<../../sql/practica6-8/consultas/12-asistentes-por-tipo.sql>)
@@ -209,6 +233,8 @@ $\gamma$ forma un grupo por evento y devuelve una fila por grupo. Los 13 pagos d
 Varias funciones sobre los mismos grupos: las posadas son las más frecuentes (3 eventos y 548 asistentes), y el evento más grande fue uno empresarial, con 281 personas.
 
 ![Consulta 12 en RelaX](<../../evidencias/practica6-8/2.2-12-relax.png>)
+
+![Consulta 12 en PostgreSQL](<../../evidencias/practica6-8/2.2-12-psql.png>)
 
 ### 13. Ingredientes de todas las bebidas preparadas
 
@@ -226,3 +252,5 @@ $$R \div S = \pi_{ing}(R) - \pi_{ing}\big((\pi_{ing}(R) \times S) - R\big)$$
 Es decir, todos los ingredientes menos los que tienen alguna bebida a la que les falta. SQL no tiene división, así que lo escribimos con un doble `NOT EXISTS`: un ingrediente entra si no existe una bebida preparada cuya receta no lo lleve.
 
 ![Consulta 13 en RelaX](<../../evidencias/practica6-8/2.2-13-relax.png>)
+
+![Consulta 13 en PostgreSQL](<../../evidencias/practica6-8/2.2-13-psql.png>)

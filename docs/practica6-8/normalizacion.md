@@ -55,7 +55,9 @@ Con `comanda` y `pago` pasa algo parecido: los dos apuntan a la cuenta, así que
 
 Ninguna de estas fallas, salvo `bar_cocina`, rompe una forma normal: son decisiones de diseño, y las dejamos como están.
 
-**Resultado:** [`1.1-pautas.sql`](<../../sql/practica6-8/1.1-pautas.sql>) → [`1.1-pautas.txt`](<../../evidencias/practica6-8/1.1-pautas.txt>)
+**Resultado** de [`1.1-pautas.sql`](<../../sql/practica6-8/1.1-pautas.sql>) sobre la base poblada ([salida completa](<../../evidencias/practica6-8/1.1-pautas.txt>)):
+
+![Salida de 1.1-pautas.sql](<../../evidencias/practica6-8/1.1-pautas.png>)
 
 ---
 
@@ -125,7 +127,9 @@ También encontramos lo contrario: relaciones que se cumplen en **todos** los da
 
 El caso del mesero es el más tramposo. El generador de la Práctica 4 siempre usa al mesero de la mesa, así que los datos coinciden. Pero si a media fiesta el mesero de la mesa 5 se va y otro lo cubre, las comandas anteriores tienen que seguir diciendo quién las levantó.
 
-**Resultado:** [`1.2-dependencias.sql`](<../../sql/practica6-8/1.2-dependencias.sql>) → [`1.2-dependencias.txt`](<../../evidencias/practica6-8/1.2-dependencias.txt>)
+**Resultado** de [`1.2-dependencias.sql`](<../../sql/practica6-8/1.2-dependencias.sql>) ([salida completa](<../../evidencias/practica6-8/1.2-dependencias.txt>)):
+
+![Salida de 1.2-dependencias.sql](<../../evidencias/practica6-8/1.2-dependencias.png>)
 
 ### 3. Cierres y claves candidatas
 
@@ -243,4 +247,8 @@ Como cada persona traía su propio estado, decidimos que **una estación está d
 
 La aplicamos a una copia de la base poblada, como pide la práctica. También funciona al revés, cuando las migraciones van antes de la carga (`poblar.sh`, `make -C sql pruebas` y la demo): crea las dos estaciones y `poblar.sql` les asigna su estado con la misma regla.
 
-**Resultado:** [`1.3-estacion.sql`](<../../sql/practica6-8/1.3-estacion.sql>) → [`1.3-migracion-004.txt`](<../../evidencias/practica6-8/1.3-migracion-004.txt>)
+**Resultado** de [`1.3-estacion.sql`](<../../sql/practica6-8/1.3-estacion.sql>) antes y después de la migración ([salida completa](<../../evidencias/practica6-8/1.3-migracion-004.txt>)):
+
+![bar_cocina antes de la migración 004](<../../evidencias/practica6-8/1.3-antes.png>)
+
+![bar_cocina y estacion después de la migración 004](<../../evidencias/practica6-8/1.3-despues.png>)
