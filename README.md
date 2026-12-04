@@ -52,6 +52,10 @@ En el siguiente repositorio se presenta el trabajo de investigación y desarroll
 
 ## Práctica 1. Investigación, caso de estudio y entorno
 
+**Documentos de investigación en PDF:** [Investigación sobre bases de datos](<docs/practica1/investigación-bases-de-datos.pdf>) (introducción y marco teórico) · [Estado del arte](<docs/practica1/estado-del-arte.pdf>) · [Caso de estudio](<docs/practica1/caso-de-estudio.pdf>) (con la entrevista al cliente). Se generan desde los documentos de abajo con [`docs/LaTeX/Practica1/construir.sh`](<docs/LaTeX/Practica1/construir.sh>).
+
+Los mismos documentos en Markdown, por sección:
+
 - [Introducción](<docs/practica1/Introduccion.md>)
   - [Planteamiento del problema](<docs/practica1/Introduccion.md#planteamiento-del-problema>)
   - [Justificación](<docs/practica1/Introduccion.md#justificación>)
