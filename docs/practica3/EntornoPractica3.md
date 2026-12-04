@@ -1,6 +1,6 @@
 # Entorno de Trabajo de la Práctica 3
 
-En este documento se registra cómo se preparó el entorno para la Práctica 3: la rama de trabajo, el gestor de bases de datos levantado con el `compose.yml` del repositorio y la base de datos vacía donde se ejecuta el esquema relacional.
+Aquí dejamos registrado cómo preparamos el entorno de la Práctica 3: la rama de trabajo, el gestor levantado con el `compose.yml` del repositorio y la base vacía donde corremos el esquema.
 
 ---
 
@@ -12,7 +12,7 @@ En este documento se registra cómo se preparó el entorno para la Práctica 3: 
 
 ## Rama de trabajo
 
-La práctica se desarrolla en la rama `practica3`, creada a partir de `main` después de fusionar la Práctica 2. Igual que en la práctica anterior, cada sección se trabaja en su propia rama, que sale de `practica3` y regresa a ella por *pull request*:
+Trabajamos en la rama `practica3`, creada desde `main` después de fusionar la Práctica 2. Como en la práctica anterior, cada sección va en su propia rama, que sale de `practica3` y regresa por *pull request*:
 
 | Rama | Sale de | Contenido |
 | :-- | :-- | :-- |
@@ -30,14 +30,14 @@ git switch -c Practica3-Parte1-Entorno
 
 ## Levantamiento del gestor
 
-Se reutiliza la definición de contenedores de la Práctica 1, [`entorno/compose.yml`](<../../entorno/compose.yml>), sin cambios. Define un solo servicio `db` con la imagen `postgres:16.4-alpine`, el contenedor `practica1-postgres`, el puerto `5432` publicado en el anfitrión, la zona horaria `America/Mexico_City` y el volumen nombrado `practica1-pgdata`, que es el que conserva los datos aunque el contenedor se elimine (ver [Persistencia del Volumen de Docker](<../practica1/Persistencia del Volumen de Docker.md>)).
+Reutilizamos sin cambios el [`entorno/compose.yml`](<../../entorno/compose.yml>) de la Práctica 1: un servicio `db` con la imagen `postgres:16.4-alpine`, el contenedor `practica1-postgres`, el puerto `5432` publicado en el anfitrión, la zona horaria `America/Mexico_City` y el volumen `practica1-pgdata`, que conserva los datos aunque el contenedor se elimine (ver [Persistencia del Volumen de Docker](<../practica1/Persistencia del Volumen de Docker.md>)).
 
 ```bash
 docker compose -f entorno/compose.yml up -d
 docker ps --filter name=practica1-postgres
 ```
 
-Como el volumen ya existía desde la Práctica 1, `compose` no recrea nada y solo confirma que el contenedor está en ejecución:
+Como el volumen ya existía, `compose` no recrea nada y solo confirma que el contenedor corre:
 
 ```
  Container practica1-postgres Running
@@ -59,14 +59,14 @@ practica1-postgres   postgres:16.4-alpine   Up 7 minutes   0.0.0.0:5432->5432/tc
 
 ## Base de datos vacía
 
-El esquema del sistema de comandas no se mezcla con las bases de las prácticas anteriores (`pg-practica1` y `practica1`): se crea una base nueva, `comandas`, dentro del mismo servidor.
+Para no mezclar el esquema con las bases de las prácticas anteriores (`pg-practica1` y `practica1`), creamos una base nueva, `comandas`, en el mismo servidor.
 
 ```bash
 docker exec practica1-postgres createdb -U pg-practica1 -E UTF8 comandas
 docker exec practica1-postgres psql -U pg-practica1 -d comandas -c '\l comandas' -c '\dt'
 ```
 
-La base aparece en el listado y `\dt` confirma que no tiene ninguna tabla todavía:
+La base aparece en el listado y `\dt` confirma que aún no tiene tablas:
 
 ```
    Name   |    Owner     | Encoding | Locale Provider | Collate | Ctype | ICU Locale | ICU Rules | Access privileges
@@ -79,4 +79,4 @@ Did not find any relations.
 
 ![Creación de la base comandas y listado que confirma que todavía no tiene tablas](<../../evidencias/practica3/parte1/03 - Creación de la base vacia.png>)
 
-Sobre esta base se ejecuta `sql/esquema.sql`. La ejecución, el listado de tablas y los `INSERT` rechazados están documentados en la Parte 6, [Esquema Relacional](<ModeloRelacional.md>).
+Sobre esta base corremos `sql/esquema.sql`; la ejecución, las tablas y los `INSERT` rechazados están en la Parte 6, [Esquema Relacional](<ModeloRelacional.md>).
