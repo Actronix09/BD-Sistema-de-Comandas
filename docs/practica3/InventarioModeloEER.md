@@ -1,6 +1,6 @@
 # Inventario del Modelo Entidad-Relación Extendido
 
-En este documento se enlistan todos los elementos del modelo EER del sistema de comandas construido en la Práctica 2, antes de transformarlo en tablas. Este inventario es la lista contra la que se verifica al final, en la Parte 6.5, que ninguna entidad ni relación se perdió en el paso al modelo relacional.
+Aquí listamos todos los elementos del modelo EER de la Práctica 2 antes de pasarlo a tablas. Es la lista contra la que comprobamos, en la Parte 6.5, que ninguna entidad ni relación se perdió en la transformación.
 
 ---
 
@@ -8,7 +8,7 @@ En este documento se enlistan todos los elementos del modelo EER del sistema de 
 
 **Modelo de origen:** [Modelo Entidad-Relación Extendido del Sistema de Comandas](<../practica2/ModeloEntidadRelaciónExtendido.md>)
 
-**Contenido:** Entidades fuertes y débiles, relaciones con cardinalidades `(mín,máx)`, jerarquía de Usuario, atributos multivaluados, compuestos y derivados, relación ternaria y respuestas a las tres preguntas previas a la transformación.
+**Contenido:** entidades fuertes y débiles, relaciones con cardinalidades `(mín,máx)`, jerarquía de Usuario, atributos especiales, relación ternaria y las tres preguntas previas a la transformación.
 
 ---
 
@@ -16,7 +16,7 @@ En este documento se enlistan todos los elementos del modelo EER del sistema de 
 
 ## Entidades fuertes
 
-Son las entidades que tienen identificador propio y existen por sí mismas. Los atributos se escriben con la misma notación de la Práctica 2: `(PK)` clave primaria, `(AK)` clave alternativa, `(compuesto)`, `(multivaluado)`, `(derivado)` y `(opcional)`.
+Tienen identificador propio y existen por sí mismas. Usamos la notación de la Práctica 2: `(PK)` clave primaria, `(AK)` clave alternativa, `(compuesto)`, `(multivaluado)`, `(derivado)` y `(opcional)`.
 
 | # | Entidad | Atributos | Clave primaria |
 | :--: | :-- | :-- | :-- |
@@ -29,7 +29,7 @@ Son las entidades que tienen identificador propio y existen por sí mismas. Los 
 | 7 | **Paquete** | Número de paquete `(PK)`, Monto, Detalles | Número de paquete |
 | 8 | **Ingrediente** | ID `(PK)`, Nombre `(AK)`, Unidad de medida, Stock actual, Stock mínimo | ID |
 
-Los tres subtipos de Usuario (Mesero, Bar/Cocina y Cajero/Administrador) no se cuentan aquí como entidades fuertes independientes: heredan la identidad de Usuario y se inventarían en la sección de jerarquías.
+Los tres subtipos de Usuario (Mesero, Bar/Cocina y Cajero/Administrador) no cuentan como entidades fuertes: heredan la identidad de Usuario y van en la sección de jerarquías.
 
 ## Entidades débiles
 
@@ -38,13 +38,13 @@ Los tres subtipos de Usuario (Mesero, Bar/Cocina y Cajero/Administrador) no se c
 | 9 | **Mesa** | Número de mesa | Evento | *Pertenece* | Identificación | (Número de evento, Número de mesa) |
 | 10 | **Cuenta** | Secuencial | Evento | *Abre* | Identificación | (Número de evento, Secuencial) |
 
-Cuenta tiene además cinco atributos propios: Nombre (alias que la distingue de las demás cuentas de su mesa), Folio `(derivado: [#Evento]-[#Mesa]-[#Secuencial])`, Estado (abierta/cerrada), Total acumulado `(derivado)` y Saldo `(derivado)`. Mesa no tiene más atributos que su clave parcial.
+Cuenta tiene además cinco atributos: Nombre (alias que la distingue de las demás cuentas de su mesa), Folio `(derivado: [#Evento]-[#Mesa]-[#Secuencial])`, Estado (abierta/cerrada), Total acumulado `(derivado)` y Saldo `(derivado)`. Mesa solo tiene su clave parcial.
 
-Las dos dependencias son **de identificación**: el número de mesa y el secuencial de la cuenta se reinician en cada evento, así que por sí solos no distinguen nada. Cuenta se identifica por Evento y no por Mesa; la relación con la mesa (*Tiene*) solo registra dónde se abrió.
+Ambas dependencias son **de identificación**: el número de mesa y el secuencial se reinician en cada evento, así que solos no distinguen nada. Cuenta se identifica por Evento y no por Mesa; *Tiene* solo registra dónde se abrió.
 
 ## Relaciones
 
-La cardinalidad se escribe para cada participante como `(mín,máx)`: cuántas veces puede aparecer **una** ocurrencia de esa entidad en la relación.
+La cardinalidad `(mín,máx)` de cada participante dice cuántas veces aparece **una** ocurrencia suya en la relación.
 
 | # | Relación | Participante A | Participante B | Tipo | Atributos de la relación |
 | :--: | :-- | :-- | :-- | :-- | :-- |
@@ -73,7 +73,7 @@ La cardinalidad se escribe para cada participante como `(mín,máx)`: cuántas v
 | Uno a uno | 0 | — |
 | Ternaria | 1 | R16 |
 
-El modelo no tiene relaciones uno a uno: el caso más parecido, *Referencia*, es uno a muchos porque un mismo producto aparece en muchas comandas.
+No hay relaciones uno a uno: la más parecida, *Referencia*, es uno a muchos porque un producto aparece en muchas comandas.
 
 ## Jerarquías de generalización y especialización
 
@@ -83,7 +83,7 @@ El modelo no tiene relaciones uno a uno: el caso más parecido, *Referencia*, es
 | | Bar/Cocina | | | Estado (ocupado/desocupado), Estación asignada | *Prepara* |
 | | Cajero/Administrador | | | Nivel de acceso, Caja asignada | *Maneja*, *Cancela* |
 
-Es la única jerarquía del modelo. Es **disjunta** porque una persona tiene un solo rol a la vez, y **total** porque todo usuario del sistema es personal del salón con un rol asignado.
+Es la única jerarquía. Es **disjunta** porque una persona tiene un solo rol, y **total** porque todo usuario es personal del salón con un rol asignado.
 
 ## Atributos multivaluados, compuestos y derivados
 
@@ -142,7 +142,7 @@ No hay relaciones de orden mayor a tres.
 
 ### ¿Qué elementos van a requerir una tabla adicional?
 
-Una tabla por entidad es lo esperado: 8 fuertes y 2 débiles dan 10 tablas. Además de esas, el modelo necesita tablas que no corresponden a ninguna entidad:
+Las 8 entidades fuertes y las 2 débiles dan 10 tablas. Además, hacen falta tablas que no son entidades:
 
 | Elemento | Tabla adicional | Por qué |
 | :-- | :-- | :-- |
@@ -152,11 +152,11 @@ Una tabla por entidad es lo esperado: 8 fuertes y 2 débiles dan 10 tablas. Adem
 | *Acuerda* (Evento–Paquete–Producto) | Una tabla de la relación | Ternaria con atributo propio (Regla 7) |
 | Subtipos de Usuario | Hasta tres tablas, según la estrategia | Depende de la decisión de la jerarquía (Regla 9) |
 
-Las relaciones uno a muchos no generan tabla: se resuelven con una clave foránea en el lado muchos (Regla 4).
+Las uno a muchos no generan tabla: llevan una clave foránea en el lado muchos (Regla 4).
 
 ### ¿Qué atributos se convertirán en claves foráneas?
 
-Ninguno de los atributos dibujados en el EER se convierte en clave foránea: las claves foráneas aparecen al transformar las relaciones, como copia del identificador de la entidad del otro lado.
+Ningún atributo dibujado en el EER se vuelve clave foránea: aparecen al transformar las relaciones, como copia del identificador del otro lado.
 
 | Tabla que la recibe | Clave foránea (identificador que se copia) | Relación que la origina | ¿Admite nulos? |
 | :-- | :-- | :-- | :-- |
@@ -181,7 +181,7 @@ Ninguno de los atributos dibujados en el EER se convierte en clave foránea: las
 
 ### ¿Qué decisión tendrá que tomar cada jerarquía?
 
-El modelo tiene una sola jerarquía, la de Usuario, y la decisión es cuál de las tres estrategias de la Regla 9 usar:
+Solo está la de Usuario, y hay que elegir una de las tres estrategias de la Regla 9:
 
 | Estrategia | Qué implicaría para Usuario |
 | :-- | :-- |
@@ -189,7 +189,7 @@ El modelo tiene una sola jerarquía, la de Usuario, y la decisión es cuál de l
 | Tabla única con discriminador | Una sola tabla con un campo de rol. Cada subtipo tiene solo dos atributos, así que habría pocos nulos, pero las relaciones de los subtipos tendrían que apuntar a la tabla completa |
 | Tabla por subtipo, sin supertipo | Tres tablas que repiten nombre, usuario, contraseña y fecha de nacimiento. La jerarquía es total y disjunta, así que es válida, pero la clave alternativa Usuario tendría que ser única entre tres tablas distintas |
 
-Lo que inclina la decisión no son los atributos, sino que **cada subtipo tiene sus propias relaciones**: que una propina solo pueda ir a un mesero o una cancelación solo a un cajero depende de que exista una tabla a la cual apuntar. La decisión y su justificación están en la Parte 5, en [Reglas de Transformación](<ReglasDeTransformacion.md#jerarquía-de-usuario>).
+Lo que inclina la decisión no son los atributos sino que **cada subtipo tiene sus propias relaciones**: para que una propina solo vaya a un mesero o una cancelación solo a un cajero, tiene que existir una tabla a la cual apuntar. La decisión está en la Parte 5, en [Reglas de Transformación](<ReglasDeTransformacion.md#jerarquía-de-usuario>).
 
 ## Resumen del inventario
 
