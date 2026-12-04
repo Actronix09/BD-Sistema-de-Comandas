@@ -312,7 +312,7 @@ make -C sql experimento-samy
 | Datos en RelaX | [`exportar-grupo.sh`](<sql/practica6-8/relax/exportar-grupo.sh>) genera [`grupo.txt`](<sql/practica6-8/relax/grupo.txt>) desde la base ([2.1](<docs/practica6-8/algebra.md#21-los-datos-en-relax>)) | Listo |
 | Consultas en álgebra | [`algebra.md`](<docs/practica6-8/algebra.md#22-consultas-en-álgebra>) y [`consultas/`](<sql/practica6-8/consultas/>): 13 consultas con su árbol de RelaX y su SQL, que devuelven las mismas filas ([evidencia](<evidencias/practica6-8/2.2-comprobacion.txt>)) | Listo |
 | Álgebra del proyecto asignado | Tres consultas de Sismos con su expresión y su árbol | Pendiente |
-| Contenedor | `compose.yaml` que levanta el gestor, migra y corre las consultas con un solo comando | Pendiente |
+| Contenedor | [`entorno/practica6-8/`](<entorno/practica6-8/README.md>): `docker compose -f entorno/practica6-8/compose.yaml up --exit-code-from consultas` arma la base normalizada (la 004 al final, sobre la base poblada), regenera el grupo de RelaX y corre las 13 consultas ([salida](<evidencias/practica6-8/4-contenedor.txt>)) | Listo; falta la prueba de Samy en un clon limpio |
 | Trabajo por integrante | Tres consultas propias y una descomposición explicada por cada integrante | Pendiente |
 
 ## Documento de desarrollo

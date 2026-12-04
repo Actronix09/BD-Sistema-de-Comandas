@@ -1,0 +1,482 @@
+ Network comandas-p68_default Creating 
+ Volume comandas-p68_datos Creating 
+ Volume comandas-p68_datos Created 
+ Network comandas-p68_default Created 
+ Container comandas-p68-db Creating 
+ Container comandas-p68-db Created 
+ Container comandas-p68-consultas Creating 
+ Container comandas-p68-consultas Created 
+Attaching to comandas-p68-consultas, comandas-p68-db
+ Container comandas-p68-db Starting 
+ Container comandas-p68-db Started 
+ Container comandas-p68-db Waiting 
+comandas-p68-db  | The files belonging to this database system will be owned by user "postgres".
+comandas-p68-db  | This user must also own the server process.
+comandas-p68-db  | 
+comandas-p68-db  | The database cluster will be initialized with locale "C".
+comandas-p68-db  | The default text search configuration will be set to "english".
+comandas-p68-db  | 
+comandas-p68-db  | Data page checksums are disabled.
+comandas-p68-db  | 
+comandas-p68-db  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+comandas-p68-db  | creating subdirectories ... ok
+comandas-p68-db  | selecting dynamic shared memory implementation ... posix
+comandas-p68-db  | selecting default max_connections ... 100
+comandas-p68-db  | selecting default shared_buffers ... 128MB
+comandas-p68-db  | selecting default time zone ... America/Mexico_City
+comandas-p68-db  | creating configuration files ... ok
+comandas-p68-db  | running bootstrap script ... ok
+comandas-p68-db  | sh: locale: not found
+comandas-p68-db  | 2026-12-04 12:58:40.613 CST [35] WARNING:  no usable system locales were found
+comandas-p68-db  | performing post-bootstrap initialization ... ok
+comandas-p68-db  | syncing data to disk ... ok
+comandas-p68-db  | 
+comandas-p68-db  | 
+comandas-p68-db  | Success. You can now start the database server using:
+comandas-p68-db  | 
+comandas-p68-db  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+comandas-p68-db  | 
+comandas-p68-db  | initdb: warning: enabling "trust" authentication for local connections
+comandas-p68-db  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+comandas-p68-db  | waiting for server to start....2026-12-04 12:58:40.937 CST [41] LOG:  starting PostgreSQL 16.4 on x86_64-pc-linux-musl, compiled by gcc (Alpine 13.2.1_git20240309) 13.2.1 20240309, 64-bit
+comandas-p68-db  | 2026-12-04 12:58:40.938 CST [41] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+comandas-p68-db  | 2026-12-04 12:58:40.942 CST [44] LOG:  database system was shut down at 2026-12-04 12:58:40 CST
+comandas-p68-db  | 2026-12-04 12:58:40.945 CST [41] LOG:  database system is ready to accept connections
+comandas-p68-db  |  done
+comandas-p68-db  | server started
+comandas-p68-db  | CREATE DATABASE
+comandas-p68-db  | 
+comandas-p68-db  | 
+comandas-p68-db  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/10-armar-base.sh
+comandas-p68-db  | ==> 1. Esquema de la Práctica 3
+comandas-p68-db  | ==> 2. Migraciones
+comandas-p68-db  |     001-dominios.sql
+comandas-p68-db  |     002-formato-usuario.sql
+comandas-p68-db  |     003-cobro-paquetes.sql
+comandas-p68-db  |     099-permisos.sql
+comandas-p68-db  | ==> 3. Carga de las Prácticas 4 y 5
+comandas-p68-db  | ==> Leyendo los CSV con \copy
+comandas-p68-db  | ==> Cargando las tablas
+comandas-p68-db  | 
+comandas-p68-db  | ==> Renglones por tabla
+comandas-p68-db  |        tabla        | leidos | insertados | ya_existian | rechazados 
+comandas-p68-db  | --------------------+--------+------------+-------------+------------
+comandas-p68-db  |  ingrediente        |    208 |        208 |           0 |          0
+comandas-p68-db  |  producto           |    214 |        214 |           0 |          0
+comandas-p68-db  |  receta             |    681 |        681 |           0 |          0
+comandas-p68-db  |  usuario            |    200 |        200 |           0 |          0
+comandas-p68-db  |  mesero             |    130 |        130 |           0 |          0
+comandas-p68-db  |  bar_cocina         |     45 |         45 |           0 |          0
+comandas-p68-db  |  cajero_admin       |     25 |         25 |           0 |          0
+comandas-p68-db  |  paquete            |     12 |         12 |           0 |          0
+comandas-p68-db  |  paquete_producto   |    100 |        100 |           0 |          0
+comandas-p68-db  |  evento             |    240 |        240 |           0 |          0
+comandas-p68-db  |  evento_organizador |    360 |        360 |           0 |          0
+comandas-p68-db  |  acuerdo            |    625 |        625 |           0 |          0
+comandas-p68-db  |  anticipo           |    343 |        343 |           0 |          0
+comandas-p68-db  |  mesa               |   3943 |       3943 |           0 |          0
+comandas-p68-db  |  cuenta             |   7515 |       7515 |           0 |          0
+comandas-p68-db  |  comanda            |  37528 |      37528 |           0 |          0
+comandas-p68-db  |  pago               |   9640 |       9640 |           0 |          0
+comandas-p68-db  | 
+comandas-p68-db  |  leidos | insertados | ya_existian | rechazados 
+comandas-p68-db  | --------+------------+-------------+------------
+comandas-p68-db  |   61809 |      61809 |           0 |          0
+comandas-p68-db  | 
+comandas-p68-db  | 
+comandas-p68-db  | ==> Carga confirmada
+comandas-p68-db  | ==> 4. Migración de normalización (004) sobre la base poblada
+comandas-p68-db  | == Antes de la 004
+comandas-p68-db  | -- bar_cocina guarda un estado por persona
+comandas-p68-db  |  estacion_asignada |   estado   | personas 
+comandas-p68-db  | -------------------+------------+----------
+comandas-p68-db  |  bar               | desocupado |       14
+comandas-p68-db  |  bar               | ocupado    |        6
+comandas-p68-db  |  cocina            | desocupado |       13
+comandas-p68-db  |  cocina            | ocupado    |       12
+comandas-p68-db  | 
+comandas-p68-db  |  personas 
+comandas-p68-db  | ----------
+comandas-p68-db  |        45
+comandas-p68-db  | 
+comandas-p68-db  | -- comandas preparadas por una persona de bar_cocina
+comandas-p68-db  |  comandas_preparadas | sin_persona 
+comandas-p68-db  | ---------------------+-------------
+comandas-p68-db  |                36906 |           0
+comandas-p68-db  | 
+comandas-p68-db  | psql:/comandas/sql/migraciones/004-estacion.sql:75: NOTICE:  004: 45 personas en bar_cocina, 2 estaciones
+comandas-p68-db  | == Después de la 004
+comandas-p68-db  | -- columnas de bar_cocina
+comandas-p68-db  |       columna      
+comandas-p68-db  | -------------------
+comandas-p68-db  |  id_usuario
+comandas-p68-db  |  rol
+comandas-p68-db  |  estacion_asignada
+comandas-p68-db  | 
+comandas-p68-db  | -- estacion: una fila por estación
+comandas-p68-db  |  estacion |   estado   
+comandas-p68-db  | ----------+------------
+comandas-p68-db  |  bar      | desocupado
+comandas-p68-db  |  cocina   | desocupado
+comandas-p68-db  | 
+comandas-p68-db  | -- reunión sin pérdida: bar_cocina ⋈ estacion tiene las mismas filas que bar_cocina
+comandas-p68-db  |  personas | filas_de_la_reunion 
+comandas-p68-db  | ----------+---------------------
+comandas-p68-db  |        45 |                  45
+comandas-p68-db  | 
+comandas-p68-db  | -- personas por estación
+comandas-p68-db  |  estacion_asignada | personas 
+comandas-p68-db  | -------------------+----------
+comandas-p68-db  |  bar               |       20
+comandas-p68-db  |  cocina            |       25
+comandas-p68-db  | 
+comandas-p68-db  | -- las comandas siguen apuntando a su estación
+comandas-p68-db  |  comandas_preparadas | sin_persona 
+comandas-p68-db  | ---------------------+-------------
+comandas-p68-db  |                36906 |           0
+comandas-p68-db  | 
+comandas-p68-db  | ==> Base lista
+comandas-p68-db  | 
+comandas-p68-db  | waiting for server to shut down....2026-12-04 13:02:03.746 CST [41] LOG:  received fast shutdown request
+comandas-p68-db  | 2026-12-04 13:02:03.746 CST [41] LOG:  aborting any active transactions
+comandas-p68-db  | 2026-12-04 13:02:03.748 CST [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+comandas-p68-db  | 2026-12-04 13:02:03.749 CST [42] LOG:  shutting down
+comandas-p68-db  | 2026-12-04 13:02:03.749 CST [42] LOG:  checkpoint starting: shutdown immediate
+comandas-p68-db  | 2026-12-04 13:02:03.804 CST [42] LOG:  checkpoint complete: wrote 3641 buffers (22.2%); 0 WAL file(s) added, 0 removed, 4 recycled; write=0.019 s, sync=0.032 s, total=0.056 s; sync files=420, longest=0.001 s, average=0.001 s; distance=65541 kB, estimate=65541 kB; lsn=0/54F1328, redo lsn=0/54F1328
+comandas-p68-db  | 2026-12-04 13:02:03.810 CST [41] LOG:  database system is shut down
+comandas-p68-db  |  done
+comandas-p68-db  | server stopped
+comandas-p68-db  | 
+comandas-p68-db  | PostgreSQL init process complete; ready for start up.
+comandas-p68-db  | 
+comandas-p68-db  | 2026-12-04 13:02:03.863 CST [1] LOG:  starting PostgreSQL 16.4 on x86_64-pc-linux-musl, compiled by gcc (Alpine 13.2.1_git20240309) 13.2.1 20240309, 64-bit
+comandas-p68-db  | 2026-12-04 13:02:03.864 CST [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+comandas-p68-db  | 2026-12-04 13:02:03.864 CST [1] LOG:  listening on IPv6 address "::", port 5432
+comandas-p68-db  | 2026-12-04 13:02:03.866 CST [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+comandas-p68-db  | 2026-12-04 13:02:03.869 CST [332] LOG:  database system was shut down at 2026-12-04 13:02:03 CST
+comandas-p68-db  | 2026-12-04 13:02:03.873 CST [1] LOG:  database system is ready to accept connections
+ Container comandas-p68-db Healthy 
+ Container comandas-p68-consultas Starting 
+comandas-p68-consultas  | ==> Grupo de RelaX
+ Container comandas-p68-consultas Started 
+comandas-p68-consultas  | NOTICE:  integridad de la muestra: 27 claves foráneas revisadas
+comandas-p68-consultas  | grupo.txt: 18 relaciones
+comandas-p68-consultas  | 
+comandas-p68-consultas  | ==> Consultas en álgebra relacional (ejercicio 2.2)
+comandas-p68-consultas  | 
+comandas-p68-consultas  | == 01. ¿Qué bebidas cuestan 100 pesos o más?
+comandas-p68-consultas  | 
+comandas-p68-consultas  |    π nombre, precio (σ categoria = 'bebidas' ∧ precio ≥ 100 (producto))
+comandas-p68-consultas  | 
+comandas-p68-consultas  |            nombre           | precio 
+comandas-p68-consultas  | ----------------------------+--------
+comandas-p68-consultas  |  Cubetazo de 6 cervezas     | 180.00
+comandas-p68-consultas  |  Caguama Corona preparada   | 100.00
+comandas-p68-consultas  |  Caguama Modelo             | 100.00
+comandas-p68-consultas  |  Caguama Modelo Especial    | 100.00
+comandas-p68-consultas  |  Caguama de la marca Modelo | 100.00
+comandas-p68-consultas  |  Coca de 3 L al tiempo      | 100.00
+comandas-p68-consultas  |  Coca de 3 L fría           | 100.00
+comandas-p68-consultas  |  Refresco de 3 L            | 100.00
+comandas-p68-consultas  |  Sidral de 3 L fría         | 100.00
+comandas-p68-consultas  |  Squirt de 3 L fría         | 100.00
+comandas-p68-consultas  | (10 rows)
+comandas-p68-consultas  | 
+comandas-p68-consultas  | == 02. ¿En qué turnos trabajan los meseros?
+comandas-p68-consultas  | 
+comandas-p68-consultas  |    π turno_asignado (mesero)
+comandas-p68-consultas  | 
+comandas-p68-consultas  |  turno_asignado 
+comandas-p68-consultas  | ----------------
+comandas-p68-consultas  |  matutino
+comandas-p68-consultas  |  nocturno
+comandas-p68-consultas  |  vespertino
+comandas-p68-consultas  | (3 rows)
+comandas-p68-consultas  | 
+comandas-p68-consultas  | == 03. ¿Qué ingredientes están por debajo de su stock mínimo?
+comandas-p68-consultas  | 
+comandas-p68-consultas  |    π nombre, unidad_medida, stock_actual, stock_minimo (σ stock_actual < stock_minimo (ingrediente))
+comandas-p68-consultas  | 
+comandas-p68-consultas  |          nombre          | unidad_medida | stock_actual | stock_minimo 
+comandas-p68-consultas  | -------------------------+---------------+--------------+--------------
+comandas-p68-consultas  |  Caguama Modelo          | pieza         |       18.690 |       37.380
+comandas-p68-consultas  |  Caguama Modelo Especial | pieza         |       11.760 |       23.520
+comandas-p68-consultas  |  Cerveza de barril       | ml            |    13533.000 |    27066.000
+comandas-p68-consultas  |  Coca de 3 L             | pieza         |       25.240 |       50.480
+comandas-p68-consultas  |  Hielo                   | g             |    12625.900 |    25251.800
+comandas-p68-consultas  |  Queso                   | g             |     4252.780 |     8505.560
+comandas-p68-consultas  |  Tortilla de maíz        | g             |     6115.080 |    12230.160
+comandas-p68-consultas  | (7 rows)
+comandas-p68-consultas  | 
+comandas-p68-consultas  | == 04. ¿Quién del personal atendió o cobró en el evento 178?
+comandas-p68-consultas  | 
+comandas-p68-consultas  |    meseros = ρ id_usuario←id_mesero (π id_mesero (σ numero_evento = 178 (mesa)))
+comandas-p68-consultas  |    cajeros = ρ id_usuario←id_cajero (π id_cajero (σ numero_evento = 178 (pago)))
+comandas-p68-consultas  |    π id_usuario, nombre, rol ((meseros ∪ cajeros) ⋈ usuario)
+comandas-p68-consultas  | 
+comandas-p68-consultas  |  id_usuario |        nombre        |     rol      
+comandas-p68-consultas  | ------------+----------------------+--------------
+comandas-p68-consultas  |          43 | Luis Jiménez Vázquez | mesero
+comandas-p68-consultas  |         185 | Luis Mendoza Ortiz   | cajero_admin
+comandas-p68-consultas  |         193 | Diego Morales Pérez  | cajero_admin
+comandas-p68-consultas  |         196 | Saúl Cruz Reyes      | cajero_admin
+comandas-p68-consultas  | (4 rows)
+comandas-p68-consultas  | 
+comandas-p68-consultas  | == 05. ¿Qué productos de la muestra nunca se han pedido en una comanda?
+comandas-p68-consultas  | 
+comandas-p68-consultas  |    sin_pedir = π id_producto (producto) - π id_producto (comanda)
+comandas-p68-consultas  |    π id_producto, nombre, categoria (sin_pedir ⋈ producto)
+comandas-p68-consultas  | 
+comandas-p68-consultas  |  id_producto |            nombre            | categoria 
+comandas-p68-consultas  | -------------+------------------------------+-----------
+comandas-p68-consultas  |            1 | Tacos                        | alimentos
+comandas-p68-consultas  |            6 | Tacos de longaniza con queso | alimentos
+comandas-p68-consultas  |           50 | Agua de 1 L                  | bebidas
+comandas-p68-consultas  |           57 | Refresco de 600 ml           | bebidas
+comandas-p68-consultas  |           66 | Refresco de 3 L              | bebidas
+comandas-p68-consultas  |           68 | Coca de 3 L al tiempo        | bebidas
+comandas-p68-consultas  |           80 | Preparada de 1 L             | bebidas
+comandas-p68-consultas  |           81 | Tehuacán preparado de 1 L    | bebidas
+comandas-p68-consultas  |           88 | Michelada de 1 L             | bebidas
+comandas-p68-consultas  |           98 | Cerveza Modelo               | bebidas
+comandas-p68-consultas  |          101 | Caguama                      | bebidas
+comandas-p68-consultas  |          103 | Caguama Corona preparada     | bebidas
+comandas-p68-consultas  |          108 | Caguama de la marca Modelo   | bebidas
+comandas-p68-consultas  |          148 | Gorditas de res              | alimentos
+comandas-p68-consultas  |          165 | Quesadillas de pollo         | alimentos
+comandas-p68-consultas  |          189 | Agua fresca de sandía        | bebidas
+comandas-p68-consultas  |          198 | Cuba libre                   | bebidas
+comandas-p68-consultas  | (17 rows)
+comandas-p68-consultas  | 
+comandas-p68-consultas  | == 06. ¿Qué ingredientes se usan a la vez en un alimento y en una bebida?
+comandas-p68-consultas  | 
+comandas-p68-consultas  |    de_alimentos = π id_ingrediente (σ categoria = 'alimentos' (producto) ⋈ receta)
+comandas-p68-consultas  |    de_bebidas = π id_ingrediente (σ categoria = 'bebidas' (producto) ⋈ receta)
+comandas-p68-consultas  |    π id_ingrediente, nombre ((de_alimentos ∩ de_bebidas) ⋈ ingrediente)
+comandas-p68-consultas  | 
+comandas-p68-consultas  |  id_ingrediente | nombre 
+comandas-p68-consultas  | ----------------+--------
+comandas-p68-consultas  |              63 | Sal
+comandas-p68-consultas  | (1 row)
+comandas-p68-consultas  | 
+comandas-p68-consultas  | == 07. ¿Qué sale de combinar cada mesa con cada mesero, sin condición?
+comandas-p68-consultas  | 
+comandas-p68-consultas  |    mesa ⨯ mesero
+comandas-p68-consultas  | 
+comandas-p68-consultas  |  numero_evento | numero_mesa | id_mesero | id_usuario |  rol   | turno_asignado 
+comandas-p68-consultas  | ---------------+-------------+-----------+------------+--------+----------------
+comandas-p68-consultas  |            171 |           1 |        88 |          6 | mesero | matutino
+comandas-p68-consultas  |            171 |           1 |        88 |         17 | mesero | vespertino
+comandas-p68-consultas  |            171 |           1 |        88 |         40 | mesero | vespertino
+comandas-p68-consultas  |            171 |           1 |        88 |         43 | mesero | nocturno
+comandas-p68-consultas  |            171 |           1 |        88 |         65 | mesero | vespertino
+comandas-p68-consultas  |            171 |           1 |        88 |         78 | mesero | matutino
+comandas-p68-consultas  |            171 |           1 |        88 |         86 | mesero | nocturno
+comandas-p68-consultas  |            171 |           1 |        88 |         88 | mesero | nocturno
+comandas-p68-consultas  |            171 |           1 |        88 |         95 | mesero | nocturno
+comandas-p68-consultas  |            171 |           1 |        88 |         98 | mesero | nocturno
+comandas-p68-consultas  |            176 |           1 |        65 |          6 | mesero | matutino
+comandas-p68-consultas  |            176 |           1 |        65 |         17 | mesero | vespertino
+comandas-p68-consultas  |            176 |           1 |        65 |         40 | mesero | vespertino
+comandas-p68-consultas  |            176 |           1 |        65 |         43 | mesero | nocturno
+comandas-p68-consultas  |            176 |           1 |        65 |         65 | mesero | vespertino
+comandas-p68-consultas  |            176 |           1 |        65 |         78 | mesero | matutino
+comandas-p68-consultas  |            176 |           1 |        65 |         86 | mesero | nocturno
+comandas-p68-consultas  |            176 |           1 |        65 |         88 | mesero | nocturno
+comandas-p68-consultas  |            176 |           1 |        65 |         95 | mesero | nocturno
+comandas-p68-consultas  |            176 |           1 |        65 |         98 | mesero | nocturno
+comandas-p68-consultas  |            177 |           2 |        78 |          6 | mesero | matutino
+comandas-p68-consultas  |            177 |           2 |        78 |         17 | mesero | vespertino
+comandas-p68-consultas  |            177 |           2 |        78 |         40 | mesero | vespertino
+comandas-p68-consultas  |            177 |           2 |        78 |         43 | mesero | nocturno
+comandas-p68-consultas  |            177 |           2 |        78 |         65 | mesero | vespertino
+comandas-p68-consultas  |            177 |           2 |        78 |         78 | mesero | matutino
+comandas-p68-consultas  |            177 |           2 |        78 |         86 | mesero | nocturno
+comandas-p68-consultas  |            177 |           2 |        78 |         88 | mesero | nocturno
+comandas-p68-consultas  |            177 |           2 |        78 |         95 | mesero | nocturno
+comandas-p68-consultas  |            177 |           2 |        78 |         98 | mesero | nocturno
+comandas-p68-consultas  |            178 |           1 |        43 |          6 | mesero | matutino
+comandas-p68-consultas  |            178 |           1 |        43 |         17 | mesero | vespertino
+comandas-p68-consultas  |            178 |           1 |        43 |         40 | mesero | vespertino
+comandas-p68-consultas  |            178 |           1 |        43 |         43 | mesero | nocturno
+comandas-p68-consultas  |            178 |           1 |        43 |         65 | mesero | vespertino
+comandas-p68-consultas  |            178 |           1 |        43 |         78 | mesero | matutino
+comandas-p68-consultas  |            178 |           1 |        43 |         86 | mesero | nocturno
+comandas-p68-consultas  |            178 |           1 |        43 |         88 | mesero | nocturno
+comandas-p68-consultas  |            178 |           1 |        43 |         95 | mesero | nocturno
+comandas-p68-consultas  |            178 |           1 |        43 |         98 | mesero | nocturno
+comandas-p68-consultas  |            179 |           2 |        86 |          6 | mesero | matutino
+comandas-p68-consultas  |            179 |           2 |        86 |         17 | mesero | vespertino
+comandas-p68-consultas  |            179 |           2 |        86 |         40 | mesero | vespertino
+comandas-p68-consultas  |            179 |           2 |        86 |         43 | mesero | nocturno
+comandas-p68-consultas  |            179 |           2 |        86 |         65 | mesero | vespertino
+comandas-p68-consultas  |            179 |           2 |        86 |         78 | mesero | matutino
+comandas-p68-consultas  |            179 |           2 |        86 |         86 | mesero | nocturno
+comandas-p68-consultas  |            179 |           2 |        86 |         88 | mesero | nocturno
+comandas-p68-consultas  |            179 |           2 |        86 |         95 | mesero | nocturno
+comandas-p68-consultas  |            179 |           2 |        86 |         98 | mesero | nocturno
+comandas-p68-consultas  |            180 |           2 |        40 |          6 | mesero | matutino
+comandas-p68-consultas  |            180 |           2 |        40 |         17 | mesero | vespertino
+comandas-p68-consultas  |            180 |           2 |        40 |         40 | mesero | vespertino
+comandas-p68-consultas  |            180 |           2 |        40 |         43 | mesero | nocturno
+comandas-p68-consultas  |            180 |           2 |        40 |         65 | mesero | vespertino
+comandas-p68-consultas  |            180 |           2 |        40 |         78 | mesero | matutino
+comandas-p68-consultas  |            180 |           2 |        40 |         86 | mesero | nocturno
+comandas-p68-consultas  |            180 |           2 |        40 |         88 | mesero | nocturno
+comandas-p68-consultas  |            180 |           2 |        40 |         95 | mesero | nocturno
+comandas-p68-consultas  |            180 |           2 |        40 |         98 | mesero | nocturno
+comandas-p68-consultas  |            231 |           1 |        95 |          6 | mesero | matutino
+comandas-p68-consultas  |            231 |           1 |        95 |         17 | mesero | vespertino
+comandas-p68-consultas  |            231 |           1 |        95 |         40 | mesero | vespertino
+comandas-p68-consultas  |            231 |           1 |        95 |         43 | mesero | nocturno
+comandas-p68-consultas  |            231 |           1 |        95 |         65 | mesero | vespertino
+comandas-p68-consultas  |            231 |           1 |        95 |         78 | mesero | matutino
+comandas-p68-consultas  |            231 |           1 |        95 |         86 | mesero | nocturno
+comandas-p68-consultas  |            231 |           1 |        95 |         88 | mesero | nocturno
+comandas-p68-consultas  |            231 |           1 |        95 |         95 | mesero | nocturno
+comandas-p68-consultas  |            231 |           1 |        95 |         98 | mesero | nocturno
+comandas-p68-consultas  |            236 |           1 |        98 |          6 | mesero | matutino
+comandas-p68-consultas  |            236 |           1 |        98 |         17 | mesero | vespertino
+comandas-p68-consultas  |            236 |           1 |        98 |         40 | mesero | vespertino
+comandas-p68-consultas  |            236 |           1 |        98 |         43 | mesero | nocturno
+comandas-p68-consultas  |            236 |           1 |        98 |         65 | mesero | vespertino
+comandas-p68-consultas  |            236 |           1 |        98 |         78 | mesero | matutino
+comandas-p68-consultas  |            236 |           1 |        98 |         86 | mesero | nocturno
+comandas-p68-consultas  |            236 |           1 |        98 |         88 | mesero | nocturno
+comandas-p68-consultas  |            236 |           1 |        98 |         95 | mesero | nocturno
+comandas-p68-consultas  |            236 |           1 |        98 |         98 | mesero | nocturno
+comandas-p68-consultas  |            237 |           1 |        17 |          6 | mesero | matutino
+comandas-p68-consultas  |            237 |           1 |        17 |         17 | mesero | vespertino
+comandas-p68-consultas  |            237 |           1 |        17 |         40 | mesero | vespertino
+comandas-p68-consultas  |            237 |           1 |        17 |         43 | mesero | nocturno
+comandas-p68-consultas  |            237 |           1 |        17 |         65 | mesero | vespertino
+comandas-p68-consultas  |            237 |           1 |        17 |         78 | mesero | matutino
+comandas-p68-consultas  |            237 |           1 |        17 |         86 | mesero | nocturno
+comandas-p68-consultas  |            237 |           1 |        17 |         88 | mesero | nocturno
+comandas-p68-consultas  |            237 |           1 |        17 |         95 | mesero | nocturno
+comandas-p68-consultas  |            237 |           1 |        17 |         98 | mesero | nocturno
+comandas-p68-consultas  |            240 |           1 |         6 |          6 | mesero | matutino
+comandas-p68-consultas  |            240 |           1 |         6 |         17 | mesero | vespertino
+comandas-p68-consultas  |            240 |           1 |         6 |         40 | mesero | vespertino
+comandas-p68-consultas  |            240 |           1 |         6 |         43 | mesero | nocturno
+comandas-p68-consultas  |            240 |           1 |         6 |         65 | mesero | vespertino
+comandas-p68-consultas  |            240 |           1 |         6 |         78 | mesero | matutino
+comandas-p68-consultas  |            240 |           1 |         6 |         86 | mesero | nocturno
+comandas-p68-consultas  |            240 |           1 |         6 |         88 | mesero | nocturno
+comandas-p68-consultas  |            240 |           1 |         6 |         95 | mesero | nocturno
+comandas-p68-consultas  |            240 |           1 |         6 |         98 | mesero | nocturno
+comandas-p68-consultas  | (100 rows)
+comandas-p68-consultas  | 
+comandas-p68-consultas  | == 08. ¿Qué mesero atiende cada cuenta?
+comandas-p68-consultas  | 
+comandas-p68-consultas  |    π numero_evento, numero_mesa, id_mesero, folio, nombre (mesa ⋈ cuenta)
+comandas-p68-consultas  | 
+comandas-p68-consultas  |  numero_evento | numero_mesa | id_mesero |  folio  |   nombre   
+comandas-p68-consultas  | ---------------+-------------+-----------+---------+------------
+comandas-p68-consultas  |            171 |           1 |        88 | 171-1-1 | Familia
+comandas-p68-consultas  |            171 |           1 |        88 | 171-1-2 | Amigos
+comandas-p68-consultas  |            176 |           1 |        65 | 176-1-1 | Novios
+comandas-p68-consultas  |            176 |           1 |        65 | 176-1-2 | Abuelos
+comandas-p68-consultas  |            177 |           2 |        78 | 177-2-2 | Compañeros
+comandas-p68-consultas  |            177 |           2 |        78 | 177-2-3 | Primos
+comandas-p68-consultas  |            178 |           1 |        43 | 178-1-1 | Compañeros
+comandas-p68-consultas  |            178 |           1 |        43 | 178-1-2 | Vecinos
+comandas-p68-consultas  |            179 |           2 |        86 | 179-2-3 | Compañeros
+comandas-p68-consultas  |            179 |           2 |        86 | 179-2-4 | Tíos
+comandas-p68-consultas  |            180 |           2 |        40 | 180-2-2 | Vecinos
+comandas-p68-consultas  |            180 |           2 |        40 | 180-2-3 | Familia
+comandas-p68-consultas  |            231 |           1 |        95 | 231-1-1 | Vecinos
+comandas-p68-consultas  |            231 |           1 |        95 | 231-1-2 | Abuelos
+comandas-p68-consultas  | (14 rows)
+comandas-p68-consultas  | 
+comandas-p68-consultas  | == 09. ¿Qué mesero recibió la propina de cada pago y en qué turno trabaja?
+comandas-p68-consultas  | 
+comandas-p68-consultas  |    π numero_pago, monto_propina, id_usuario, turno_asignado (pago ⋈ id_mesero_propina = id_usuario mesero)
+comandas-p68-consultas  | 
+comandas-p68-consultas  |  numero_pago | monto_propina | id_usuario | turno_asignado 
+comandas-p68-consultas  | -------------+---------------+------------+----------------
+comandas-p68-consultas  |         7110 |         72.75 |         88 | nocturno
+comandas-p68-consultas  |         7111 |         22.00 |         88 | nocturno
+comandas-p68-consultas  |         7286 |         48.50 |         65 | vespertino
+comandas-p68-consultas  |         7356 |         63.00 |         78 | matutino
+comandas-p68-consultas  |         7357 |         29.05 |         78 | matutino
+comandas-p68-consultas  |         7402 |         16.50 |         86 | nocturno
+comandas-p68-consultas  |         7431 |         26.95 |         40 | vespertino
+comandas-p68-consultas  | (7 rows)
+comandas-p68-consultas  | 
+comandas-p68-consultas  | == 10. ¿Qué pagos tiene cada cuenta, incluidas las que todavía no tienen ninguno?
+comandas-p68-consultas  | 
+comandas-p68-consultas  |    π folio, estado, numero_pago, monto (cuenta ⟕ pago)
+comandas-p68-consultas  | 
+comandas-p68-consultas  |   folio  | estado  | numero_pago | monto  
+comandas-p68-consultas  | ---------+---------+-------------+--------
+comandas-p68-consultas  |  171-1-1 | cerrada |        7110 | 557.75
+comandas-p68-consultas  |  171-1-2 | cerrada |        7111 | 222.00
+comandas-p68-consultas  |  176-1-1 | cerrada |        7286 | 533.50
+comandas-p68-consultas  |  176-1-2 | cerrada |        7287 | 175.00
+comandas-p68-consultas  |  177-2-2 | cerrada |        7356 | 483.00
+comandas-p68-consultas  |  177-2-3 | cerrada |        7357 | 444.05
+comandas-p68-consultas  |  178-1-1 | cerrada |        7365 | 680.00
+comandas-p68-consultas  |  178-1-2 | cerrada |        7366 | 106.00
+comandas-p68-consultas  |  178-1-2 | cerrada |        7367 | 239.00
+comandas-p68-consultas  |  179-2-3 | cerrada |        7401 | 345.00
+comandas-p68-consultas  |  179-2-4 | cerrada |        7402 | 181.50
+comandas-p68-consultas  |  180-2-2 | cerrada |        7431 | 411.95
+comandas-p68-consultas  |  180-2-3 | cerrada |        7432 | 360.00
+comandas-p68-consultas  |  231-1-1 | abierta |      (nulo) | (nulo)
+comandas-p68-consultas  |  231-1-2 | abierta |      (nulo) | (nulo)
+comandas-p68-consultas  | (15 rows)
+comandas-p68-consultas  | 
+comandas-p68-consultas  | == 11. ¿Cuántos pagos se registraron y cuánto se cobró en cada evento?
+comandas-p68-consultas  | 
+comandas-p68-consultas  |    γ numero_evento; count(*)→pagos, sum(monto)→cobrado (pago)
+comandas-p68-consultas  | 
+comandas-p68-consultas  |  numero_evento | pagos | cobrado 
+comandas-p68-consultas  | ---------------+-------+---------
+comandas-p68-consultas  |            171 |     2 |  779.75
+comandas-p68-consultas  |            176 |     2 |  708.50
+comandas-p68-consultas  |            177 |     2 |  927.05
+comandas-p68-consultas  |            178 |     3 | 1025.00
+comandas-p68-consultas  |            179 |     2 |  526.50
+comandas-p68-consultas  |            180 |     2 |  771.95
+comandas-p68-consultas  | (6 rows)
+comandas-p68-consultas  | 
+comandas-p68-consultas  | == 12. ¿Cuántos eventos hay de cada tipo, con cuántos asistentes en total y cuál fue el más grande?
+comandas-p68-consultas  | 
+comandas-p68-consultas  |    γ tipo_evento; count(*)→eventos, sum(numero_asistentes)→asistentes, max(numero_asistentes)→mayor (evento)
+comandas-p68-consultas  | 
+comandas-p68-consultas  |  tipo_evento | eventos | asistentes | mayor 
+comandas-p68-consultas  | -------------+---------+------------+-------
+comandas-p68-consultas  |  Posada      |       3 |        548 |   264
+comandas-p68-consultas  |  Empresarial |       2 |        332 |   281
+comandas-p68-consultas  |  Graduación  |       2 |        246 |   169
+comandas-p68-consultas  |  XV años     |       2 |        331 |   175
+comandas-p68-consultas  |  Boda        |       1 |        259 |   259
+comandas-p68-consultas  | (5 rows)
+comandas-p68-consultas  | 
+comandas-p68-consultas  | == 13. ¿Qué ingredientes llevan todas las bebidas preparadas (preparadas y micheladas de 1 L)?
+comandas-p68-consultas  | 
+comandas-p68-consultas  |    preparadas = π id_producto (σ id_producto_principal = 80 ∨ id_producto_principal = 88 (producto))
+comandas-p68-consultas  |    π id_ingrediente, nombre ((π id_ingrediente, id_producto (receta) ÷ preparadas) ⋈ ingrediente)
+comandas-p68-consultas  | 
+comandas-p68-consultas  |  id_ingrediente |    nombre     
+comandas-p68-consultas  | ----------------+---------------
+comandas-p68-consultas  |              39 | Jugo de limón
+comandas-p68-consultas  |              63 | Sal
+comandas-p68-consultas  | (2 rows)
+comandas-p68-consultas  | 
+comandas-p68-consultas  | ==> Listo: 13 consultas sin errores y grupo de RelaX regenerado
+comandas-p68-consultas exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container comandas-p68-consultas Stopping 
+ Container comandas-p68-consultas Stopped 
+ Container comandas-p68-db Stopping 
+comandas-p68-db         | 2026-12-04 13:02:08.424 CST [1] LOG:  received fast shutdown request
+comandas-p68-db         | 2026-12-04 13:02:08.425 CST [1] LOG:  aborting any active transactions
+comandas-p68-db         | 2026-12-04 13:02:08.427 CST [1] LOG:  background worker "logical replication launcher" (PID 335) exited with exit code 1
+comandas-p68-db         | 2026-12-04 13:02:08.427 CST [330] LOG:  shutting down
+comandas-p68-db         | 2026-12-04 13:02:08.428 CST [330] LOG:  checkpoint starting: shutdown immediate
+comandas-p68-db         | 2026-12-04 13:02:08.445 CST [330] LOG:  checkpoint complete: wrote 1270 buffers (7.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.009 s, sync=0.006 s, total=0.018 s; sync files=76, longest=0.001 s, average=0.001 s; distance=884 kB, estimate=884 kB; lsn=0/55CE498, redo lsn=0/55CE498
+comandas-p68-db         | 2026-12-04 13:02:08.450 CST [1] LOG:  database system is shut down
+ Container comandas-p68-db Stopped 
+comandas-p68-db exited with code 0
