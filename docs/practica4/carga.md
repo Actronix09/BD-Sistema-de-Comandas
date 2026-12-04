@@ -1,14 +1,8 @@
 # Script de Carga del Sistema de Comandas
 
-En este documento se explica cómo se puebla la base con un solo comando y se muestra la evidencia de cada requisito: que sea repetible, ordenado, todo o nada, con cuentas, sin credenciales y eficiente.
+Práctica 4 · Bases de Datos (3CV4)
 
----
-
-**Proyecto:** Sistema de Comandas Profesional
-
-**Contenido:** Uso del script, decisiones de la carga, salida de las dos ejecuciones, comparación de tiempos y registro de rechazos.
-
-**Datos:** [Fuente de Datos](<fuente.md>)
+Poblamos la base con un solo comando y aquí mostramos la evidencia de cada requisito: que sea repetible, ordenado, todo o nada, con cuentas, sin credenciales y eficiente. Los datos salen de la [Fuente de Datos](<fuente.md>).
 
 ---
 
@@ -31,18 +25,18 @@ Si la base no existe, el script la crea con `sql/esquema.sql` y las migraciones 
 
 ## Cómo cumple cada requisito
 
-| Requisito | Cómo se cumple |
+| Requisito | Cómo lo cumplimos |
 | :-- | :-- |
 | Repetible | Cada tabla filtra con `NOT EXISTS` por su clave primaria. La segunda ejecución inserta 0 renglones y no termina en error |
-| Ordenado | Primero las tablas de las que dependen las demás, y además el orden que piden los disparadores (abajo) |
-| Todo o nada | Todo va en una transacción. Con un solo rechazo se revierte, y se informa el renglón y el motivo |
+| Ordenado | Primero las tablas de las que dependen las demás, y además el orden que piden los disparadores (tabla de abajo) |
+| Todo o nada | Todo va en una transacción. Con un solo rechazo se revierte y se informa el renglón y el motivo |
 | Con cuentas | Al terminar informa, por tabla, los renglones leídos, insertados, los que ya existían y los rechazados |
-| Sin credenciales | La conexión y las contraseñas salen de variables de entorno. `.env` no se sube al repositorio. La carga entra como `app_comandas`, el usuario del rol de la aplicación ([Usuarios y Permisos](<permisos.md>)) |
+| Sin credenciales | La conexión y las contraseñas salen de variables de entorno y `.env` no se sube al repositorio. La carga entra como `app_comandas`, el usuario del rol de la aplicación ([Usuarios y Permisos](<permisos.md>)) |
 | Eficiente | Los CSV entran con `\copy` a tablas temporales y pasan a las reales en tandas de 1000 renglones |
 
 ### Por qué `NOT EXISTS` y no `ON CONFLICT`
 
-`ON CONFLICT DO NOTHING` no sirve en este esquema. Los disparadores `BEFORE INSERT` corren antes de que el gestor revise el conflicto: si se repite un pago que ya está guardado, `tg_pago_saldo` lo compara contra una cuenta que ya está pagada y la carga falla con "el pago excede el saldo de la cuenta". Por eso los renglones que ya existen se filtran antes de insertar.
+`ON CONFLICT DO NOTHING` no sirve en este esquema: los disparadores `BEFORE INSERT` corren antes de que el gestor revise el conflicto. Si se repite un pago ya guardado, `tg_pago_saldo` lo compara contra una cuenta que ya está pagada y la carga falla con "el pago excede el saldo de la cuenta". Por eso filtramos los renglones que ya existen antes de insertar.
 
 ### El orden no es solo el de las claves foráneas
 
@@ -60,7 +54,7 @@ Si la base no existe, el script la crea con `sql/esquema.sql` y las migraciones 
 
 ### Cómo se ubica el renglón que falló
 
-Las tablas temporales tienen todas sus columnas como texto, así que un dato con el tipo equivocado no detiene el `\copy`. Cada tanda de 1000 renglones va en una subtransacción: si falla, solo esa tanda se repite renglón por renglón para anotar qué rechazó el gestor. Así, los datos correctos no pagan el costo de revisar uno por uno.
+Las tablas temporales tienen todas sus columnas como texto, así que un dato con el tipo equivocado no detiene el `\copy`. Cada tanda de 1000 renglones va en una subtransacción: si falla, solo esa tanda se repite renglón por renglón para anotar qué rechazó el gestor. Así los datos correctos no pagan el costo de revisarse uno por uno.
 
 ## Salida de las dos ejecuciones
 
@@ -110,7 +104,7 @@ No duplicó renglones ni descontó stock otra vez: la suma de `stock_actual` fue
 
 ## Comparación de tiempos
 
-`comparar_tiempos.sh` carga `comanda.csv` en una tabla sin restricciones ni disparadores, para medir solo la forma de cargar ([salida](<../../evidencias/practica4/comparacion-de-tiempos.txt>) y [captura](<../../evidencias/practica4/comparacion-de-tiempos.png>)):
+**Resultado:** `comparar_tiempos.sh` carga `comanda.csv` en una tabla sin restricciones ni disparadores, para medir solo la forma de cargar ([salida](<../../evidencias/practica4/comparacion-de-tiempos.txt>) y [captura](<../../evidencias/practica4/comparacion-de-tiempos.png>)):
 
 | Forma de cargar 37,528 renglones | Tiempo | Contra `\copy` |
 | :-- | :--: | :--: |
@@ -118,7 +112,7 @@ No duplicó renglones ni descontó stock otra vez: la suma de `stock_actual` fue
 | `INSERT` por renglón, en una transacción | 2.50 s | 15 veces más |
 | `INSERT` por renglón, con *autocommit* | 12.11 s | 71 veces más |
 
-La lectura de los CSV es casi instantánea. Casi todo el tiempo de la carga real se va en los disparadores de `comanda`, que descuentan el stock de cada receta: es el costo de que la base proteja sus reglas.
+Leer los CSV es casi instantáneo. Casi todo el tiempo de la carga real se va en los disparadores de `comanda`, que descuentan el stock de cada receta: es lo que cuesta que la base proteja sus reglas.
 
 ## Registro de rechazos
 
@@ -128,9 +122,9 @@ La lectura de los CSV es casi instantánea. Casi todo el tiempo de la carga real
 
 ### Los datos de prueba
 
-Para comprobar que las restricciones protegen la carga, `probar_rechazos.sh` agrega renglones malos a una copia de los CSV. **Estos renglones son de prueba y no están en `sql/datos/`.** Se rechazaron los 11, se revirtió la carga completa y las tablas quedaron en 0 renglones ([salida](<../../evidencias/practica4/carga-con-rechazos.txt>) y [captura](<../../evidencias/practica4/carga-con-rechazos.png>)).
+Para comprobar que las restricciones protegen la carga, `probar_rechazos.sh` agrega renglones malos a una copia de los CSV. **Son de prueba y no están en `sql/datos/`.** Se rechazaron los 11, se revirtió la carga completa y las tablas quedaron en 0 renglones ([salida](<../../evidencias/practica4/carga-con-rechazos.txt>) y [captura](<../../evidencias/practica4/carga-con-rechazos.png>)).
 
-| Tabla | Renglón | Dato | Restricción | Mensaje del gestor | ¿Dónde estaba el error? |
+| Tabla | Renglón | Dato | Restricción | Mensaje del gestor | Dónde estaba el error |
 | :-- | :--: | :-- | :-- | :-- | :-- |
 | `ingrediente` | 209 | Unidad `kg` | `ck_ingrediente_unidad` | new row for relation "ingrediente" violates check constraint | En el dato: se convierte a `g` |
 | `producto` | 215 | Precio `-5.00` | `ck_producto_precio` | new row for relation "producto" violates check constraint | En el dato |
