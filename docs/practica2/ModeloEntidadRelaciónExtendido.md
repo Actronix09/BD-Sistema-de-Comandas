@@ -221,18 +221,6 @@ El razonamiento de cada valor está en la [Justificación](#justificación).
 
 ---
 
-## Conceptos del modelo extendido que el caso no necesita
-
-Dejar dicho por qué no los usamos también es parte del análisis.
-
-**Categoría o unión.** Es un tipo cuyos miembros salen de la unión de varios tipos de entidad: `PROPIETARIO ⊆ PERSONA ∪ EMPRESA`. No tiene que ver con el atributo `Categoría` de Producto, que es solo una etiqueta (alimentos, bebidas, dulcería). No identificamos ninguna: cada entidad viene de un solo tipo. Lo más parecido sería juntar Anticipo y Pago en un "ingreso del evento", pero los dos ya se relacionan directo con Evento y con Cuenta, y unirlos solo sumaría un nivel de indirección.
-
-**Agregación.** Sirve para relacionar una relación completa con una tercera entidad. El único caso que la pediría, que la estación prepare el producto de la comanda, ya lo resuelve la binaria *Prepara*, porque la comanda apunta a un solo producto.
-
-**Caracterización.** No la ocupamos. Conviene confirmar con el profesor la definición exacta que usa, porque no aparece igual en todas las bibliografías.
-
----
-
 ## Modelo en notación de Peter Chen
 
 ![Diagrama entidad-relación extendido en notación de Peter Chen](<../../modelo/diagrama-eer-chen.svg>)

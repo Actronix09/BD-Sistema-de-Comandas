@@ -130,7 +130,6 @@ Cada práctica tiene su sección abajo, con una tabla que enlaza a sus documento
   - [Reconsideración de requisitos](<docs/practica2/ModeloEntidadRelaciónExtendido.md#reconsideración-de-requisitos>)
   - [Relaciones](<docs/practica2/ModeloEntidadRelaciónExtendido.md#relaciones>)
   - [Restricciones](<docs/practica2/ModeloEntidadRelaciónExtendido.md#restricciones>)
-  - [Conceptos del modelo extendido que el caso no necesita](<docs/practica2/ModeloEntidadRelaciónExtendido.md#conceptos-del-modelo-extendido-que-el-caso-no-necesita>)
   - [Modelo en notación de Peter Chen](<docs/practica2/ModeloEntidadRelaciónExtendido.md#modelo-en-notación-de-peter-chen>)
   - [Justificación](<docs/practica2/ModeloEntidadRelaciónExtendido.md#justificación>)
 
