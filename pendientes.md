@@ -82,7 +82,7 @@ tags:
 > - [x] **2.** Página de la demo en Pages: no un formulario, sino la app completa en modo demo (letrero, botones de acceso rápido, admin limitado).
 > - [x] **3.** PC fija: reinstalada con Fedora CoreOS (repo privado `servidor-lilyth`), con Tailscale en contenedor.
 > - [x] **4.** Base de demostración que se reinicia cada noche y revisión del `Origin` (solo `https://actronix09.github.io`). Falta el límite de peticiones.
-> - [x] La demo carga **los datos de la Práctica 4** (`sql/carga/poblar.sql`, ~62 mil renglones, todas las tablas principales con más de 200) y encima las cuentas de prueba. Así cumple con lo de las prácticas: el evento en curso (la posada) es de hoy y tiene los paquetes Oro y Plata incluidos.
+> - [x] La demo carga **los datos de la Práctica 4** y desde el 4-Diciembre los recorta a algo que se pueda recorrer: 12 eventos (6 finalizados, el en curso y 5 programados), unas 1,300 comandas y solo las 6 cuentas de prueba como personal. Todas las fechas se recorren para que el evento en curso (la posada) sea hoy, con los paquetes Oro y Plata incluidos. La base completa de la Práctica 4 (más de 200 filas por tabla) sigue en el contenedor de la Parte 4 (`entorno/practica6-8/`).
 > - [x] **5.** Funnel abierto al puerto 9000; probado desde internet (17 de 17).
 > - [x] La landing (`web/`) termina con la sección **Demo en línea**: 8 capturas de la app de escritorio contra la demo (inicio, mesero, cocina, caja y administración, en `web/imagenes/demo/`) y el botón **Abrir la demo** con las cuentas de prueba (24-Noviembre-2026).
 > - [ ] Probar desde el celular con datos móviles y revisar las pantallas en tamaño teléfono.
@@ -101,7 +101,7 @@ tags:
 > - [ ] Mostrar que las credenciales están en el servidor (`.env`), no en el navegador.
 
 > [!todo]+ 3. Esquema y reglas de integridad
-> - [ ] Mostrar el **modelo relacional actualizado** ya normalizado (`modelo/diagrama-relacional.*` regenerado tras la migración de la Práctica 6) y las tablas del registro.
+> - [ ] Mostrar el **modelo relacional actualizado** ya normalizado y las tablas del registro. El diagrama (`modelo/diagrama-relacional.*`) ya está regenerado (4-Diciembre), con la tabla `estacion`, la clave 27 y la especialización de Usuario.
 > - [ ] Explicar las **claves** y las restricciones de **dominio** e **integridad referencial** de esas tablas.
 > - [ ] Señalar dónde están los scripts: `sql/esquema.sql`, `sql/migraciones/`, `sql/carga/poblar.sh` y la migración de normalización.
 > - [ ] Justificar los **permisos** (rol de la aplicación con mínimo privilegio, de la Práctica 4), las **acciones referenciales** y las **transacciones**, si el registro toca más de una tabla.
