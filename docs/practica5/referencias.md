@@ -2,18 +2,17 @@
 
 Práctica 5, ejercicios 2.1 y 2.2 · Sistema de Comandas
 
-Este documento enumera las 26 claves foráneas del esquema (las 25 de la Práctica 3 y la que agregó la migración 003), relaciona cada una con el modelo EER, indica si admite `NULL` y justifica por separado qué ocurre al borrar o actualizar la fila referenciada.
+Aquí enumeramos las 26 claves foráneas del esquema (las 25 de la Práctica 3 y la que agregó la migración 003), las relacionamos con el modelo EER, decimos si admiten `NULL` y justificamos por separado qué pasa al borrar o actualizar la fila referenciada.
 
 > En las Prácticas 6, 7 y 8, la migración 004 agregó una clave más, `fk_bar_cocina_estacion`, y el esquema quedó con 27. Está en el [modelo relacional](<../practica3/ModeloRelacional.md>).
 
 ## Cómo leer la tabla
 
-- **Hija → padre** muestra las columnas de la tabla que guarda la referencia y las columnas a las que apunta.
-- **NULL** indica si la relación puede estar ausente en una fila hija. Que admita `NULL` no significa que se borre automáticamente una referencia que ya existe.
-- **`ON DELETE`** decide qué pasa con las hijas cuando se intenta borrar el padre.
-- **`ON UPDATE`** decide qué pasa con las hijas cuando cambia la clave del padre.
+- **Hija → padre:** columnas de la tabla que guarda la referencia y columnas a las que apunta.
+- **NULL:** si la relación puede faltar en una fila hija. Que admita `NULL` no borra una referencia que ya existe.
+- **`ON DELETE` / `ON UPDATE`:** qué pasa con las hijas cuando se intenta borrar el padre o cambia su clave.
 
-El modelo tiene **26 claves foráneas**: 21 son obligatorias y 5 opcionales. El esquema usa `ON DELETE CASCADE` en 9 claves y `ON DELETE RESTRICT` en 17; para cambios de clave usa `ON UPDATE CASCADE` en 14 y `ON UPDATE RESTRICT` en 12. No se usa `SET NULL`: una relación opcional puede no existir desde el principio, pero si existe se conserva para no borrar una responsabilidad o un dato histórico.
+Son **26 claves foráneas**: 21 obligatorias y 5 opcionales. Usamos `ON DELETE CASCADE` en 9 y `ON DELETE RESTRICT` en 17; para cambios de clave, `ON UPDATE CASCADE` en 14 y `ON UPDATE RESTRICT` en 12. No usamos `SET NULL`: una relación opcional puede no existir desde el principio, pero si existe la conservamos para no borrar una responsabilidad o un dato histórico.
 
 ## Inventario y justificación por clave
 
@@ -48,14 +47,14 @@ El modelo tiene **26 claves foráneas**: 21 son obligatorias y 5 opcionales. El 
 
 ## Por qué `NULL` no significa `SET NULL`
 
-Las cuatro relaciones opcionales son `producto.id_producto_principal`, `comanda.id_bar_cocina`, `comanda.id_cajero_cancela` y `pago.id_mesero_propina`. `NULL` significa que la relación aún no existe o no aplica: un producto puede no ser variante, una comanda puede no estar preparada o cancelada y un pago puede no incluir propina. Si la referencia ya se guardó, se usa `RESTRICT` para que borrar a la persona o producto no elimine en silencio el dato de responsabilidad o historial.
-
-En las relaciones obligatorias, la columna es `NOT NULL`. En claves compuestas, todas las columnas de la clave foránea son obligatorias.
+Las cuatro relaciones opcionales de la Práctica 3 son `producto.id_producto_principal`, `comanda.id_bar_cocina`, `comanda.id_cajero_cancela` y `pago.id_mesero_propina` (la quinta es la 26, de la migración 003). `NULL` quiere decir que la relación aún no existe o no aplica: un producto puede no ser variante, una comanda puede no estar preparada o cancelada y un pago puede no llevar propina. Si la referencia ya se guardó usamos `RESTRICT`, para que borrar a la persona o al producto no elimine en silencio el dato de responsabilidad o de historial. En las obligatorias la columna es `NOT NULL`, y en las claves compuestas todas sus columnas lo son.
 
 ## Relación con las reglas del modelo
 
-- Las filas débiles y de composición (organizadores, mesas, cuentas, subtipos, recetas de un producto, contenido de paquete y acuerdo de un evento) usan `CASCADE` cuando el padre es su propietario y la hija no tiene sentido separada.
-- Las filas que representan consumo, cobro, asignación de personal o un compromiso comercial usan `RESTRICT` para preservar historial y responsabilidades.
-- `CASCADE` en actualización mantiene la misma relación si se corrige una clave primaria; `RESTRICT` evita cambiar identidades de personal y referencias donde eso alteraría la atribución histórica.
-- El caso ejecutable de cada clase de acción y las consultas de comprobación están en [`pruebas-referenciales.md`](pruebas-referenciales.md) y [`sql/practica5/pruebas-referenciales.sql`](../../sql/practica5/pruebas-referenciales.sql).
+Pensemos en un mesero que se va a mitad de la fiesta: no podemos borrarlo si ya levantó comandas, porque perderíamos quién las atendió. En cambio, si se borra un evento, sus mesas sí desaparecen con él. De ahí salen las dos reglas:
 
+- **`CASCADE` en borrado:** filas débiles y de composición (organizadores, mesas, cuentas, subtipos, recetas de un producto, contenido de paquete y acuerdo de un evento), cuando el padre es su propietario y la hija no tiene sentido separada.
+- **`RESTRICT` en borrado:** filas de consumo, cobro, asignación de personal o compromiso comercial, para preservar historial y responsabilidades.
+- **En actualización:** `CASCADE` mantiene la relación si se corrige una clave primaria; `RESTRICT` evita cambiar identidades de personal y referencias donde eso alteraría la atribución histórica.
+
+El caso ejecutable de cada clase de acción y las consultas de comprobación están en [`pruebas-referenciales.md`](pruebas-referenciales.md) y [`sql/practica5/pruebas-referenciales.sql`](../../sql/practica5/pruebas-referenciales.sql).
