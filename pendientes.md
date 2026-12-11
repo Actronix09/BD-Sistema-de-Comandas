@@ -1,6 +1,6 @@
 # Pendientes del proyecto
 
-**Actualizado:** 11-Diciembre-2026, después de fusionar los PR #47, #48 y #49
+**Actualizado:** 11-Diciembre-2026, después de completar el trabajo individual de Samy y probar el contenedor de las prácticas 6–8
 
 | | |
 | :-- | :-- |
@@ -25,7 +25,7 @@
 | Prácticas 4 y 5 en el proyecto asignado | ◐ | Samy | Restricciones de dominio, auditorías y `integridad-almacen.md` |
 | Prácticas 6, 7 y 8 · proyecto asignado | ◐ | Samy | Prueba en un clon limpio, su trabajo individual y la desnormalización aterrizada en Comandas |
 | Prácticas 9 a 12 · proyecto asignado | ✘ | Samy | El ejercicio 3.4 |
-| Trabajo por integrante de las 6-8 | ✘ | Los dos | La fila sigue en «Pendiente» en el README |
+| Trabajo por integrante de las 6-8 | ◐ | Samy | Su archivo individual está listo y enlazado en el README; falta el de Adrian |
 | Presentación | ◐ | Los dos | Está en Canva; falta exportarla a PDF y subirla al repositorio |
 | Exposición | ◐ | Los dos | Confirmar qué pide la final y ensayar |
 
@@ -40,6 +40,7 @@
 | Landing con el título «Proyecto final» y el proyecto asignado en fuentes alternas | `web/index.html` |
 | Bloque del proyecto asignado y «Cambios en el equipo» en el README | `README.md` |
 | Filas del proyecto asignado de las 6-8 ligadas al trabajo de Samy | `README.md`, tabla de las Prácticas 6, 7 y 8 |
+| Trabajo individual de Samy y prueba limpia del contenedor de Comandas | [`docs/practica6-8/integrantes/Hernandez_Barrios_Samuel_Rodrigo.md`](<docs/practica6-8/integrantes/Hernandez_Barrios_Samuel_Rodrigo.md>) y [`entorno/practica6-8/README.md`](<entorno/practica6-8/README.md#verification-on-a-clean-clone>) |
 | Versión estática de los tres tableros, con su README y la sección de prácticas | [fuentes alternas](https://github.com/Actronix09/fuentes-alternas) |
 | Presentación con los diagramas al día, los artículos con DOI y sin notas | Canva, `EXPO_BD` |
 
