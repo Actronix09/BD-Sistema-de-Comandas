@@ -1,0 +1,37 @@
+== 01. ¿Qué eventos tuvieron al menos un pago por transferencia?
+   { e.numero_evento, e.tipo_evento | evento(e) and exists p (pago(p) and p.numero_evento = e.numero_evento and p.forma_pago = 'transferencia') }
+   RelaX: 3 filas · PostgreSQL: 3 filas · mismas filas
+   columnas en RelaX: e.numero_evento, e.tipo_evento
+   captura: evidencias/practica9-12/relax/1.1-c1.png
+
+== 02. ¿Qué cuentas no tienen ningún pago?
+   { c.folio, c.nombre, c.estado | cuenta(c) and not exists p (pago(p) and p.numero_evento = c.numero_evento and p.secuencial = c.secuencial) }
+   RelaX: 2 filas · PostgreSQL: 2 filas · mismas filas
+   columnas en RelaX: c.folio, c.nombre, c.estado
+   captura: evidencias/practica9-12/relax/1.1-c2.png
+
+== 03. ¿Qué productos llevan jugo de limón en su receta?
+   { p.id_producto, p.nombre | producto(p) and exists r (receta(r) and r.id_producto = p.id_producto and exists i (ingrediente(i) and i.id_ingrediente = r.id_ingrediente and i.nombre = 'Jugo de limón')) }
+   RelaX: 2 filas · PostgreSQL: 2 filas · mismas filas
+   columnas en RelaX: p.id_producto, p.nombre
+   captura: evidencias/practica9-12/relax/1.1-c3.png
+
+== 04. ¿Qué meseros recibieron una propina de más de 50 pesos en algún pago?
+   { u.id_usuario, u.nombre | usuario(u) and u.rol = 'mesero' and exists p (pago(p) and p.id_mesero_propina = u.id_usuario and p.monto_propina > 50) }
+   RelaX: 2 filas · PostgreSQL: 2 filas · mismas filas
+   columnas en RelaX: u.id_usuario, u.nombre
+   captura: evidencias/practica9-12/relax/1.1-c4.png
+
+== 05. ¿Qué eventos tienen comandas y todas están entregadas?
+   { e.numero_evento, e.tipo_evento | evento(e) and exists c (comanda(c) and c.numero_evento = e.numero_evento) and not exists d (comanda(d) and d.numero_evento = e.numero_evento and not (d.estado = 'entregada')) }
+   RelaX: 6 filas · PostgreSQL: 6 filas · mismas filas
+   columnas en RelaX: e.numero_evento, e.tipo_evento
+   captura: evidencias/practica9-12/relax/1.1-c5.png
+
+== 06. ¿Qué ingredientes llevan todas las bebidas preparadas (preparadas y micheladas de 1 L)?
+   { i.id_ingrediente, i.nombre | ingrediente(i) and exists r (receta(r) and r.id_ingrediente = i.id_ingrediente) and not exists p (producto(p) and (p.id_producto_principal = 80 or p.id_producto_principal = 88) and not exists s (receta(s) and s.id_producto = p.id_producto and s.id_ingrediente = i.id_ingrediente)) }
+   RelaX: 2 filas · PostgreSQL: 2 filas · mismas filas
+   columnas en RelaX: i.id_ingrediente, i.nombre
+   captura: evidencias/practica9-12/relax/1.3-tuplas.png
+
+6 consultas: RelaX y PostgreSQL devuelven las mismas filas.

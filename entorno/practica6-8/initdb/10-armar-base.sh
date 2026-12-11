@@ -22,8 +22,11 @@ psql_base -f "$SQL/esquema.sql"
 echo "==> 2. Migraciones"
 for migracion in "$SQL"/migraciones/*.sql; do
     nombre="$(basename "$migracion")"
-    # La 004 es la de normalización: va después de la carga.
-    [ "$nombre" = "004-estacion.sql" ] && continue
+    numero=$((10#${nombre%%-*}))
+    # La 004 es la de normalización: va después de la carga. Las 005 en adelante
+    # son de las Prácticas 9 a 12 y no corren en este contenedor (la 099 sí).
+    [ "$numero" -eq 4 ] && continue
+    [ "$numero" -ge 5 ] && [ "$numero" -ne 99 ] && continue
     echo "    $nombre"
     psql_base -f "$migracion"
 done

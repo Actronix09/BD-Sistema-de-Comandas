@@ -1,0 +1,43 @@
+==> 1. Borrar y crear la base comandas_desde_cero
+==> 2. Esquema y migraciones 001 a 003, y 099 (permisos)
+    esquema.sql
+    001-dominios.sql
+    002-formato-usuario.sql
+    003-cobro-paquetes.sql
+    099-permisos.sql
+==> 3. Carga de los datos
+==> 4. Migración 004 (normalización) sobre la base poblada
+    004-estacion.sql
+psql:<stdin>:75: NOTICE:  004: 45 personas en bar_cocina, 2 estaciones
+==> 5. Migraciones desde la 005
+    005-vistas.sql
+    006-historico.sql
+    007-auditoria.sql
+    008-procedimientos.sql
+    100-permisos-procedimientos.sql
+==> 6. Renglones por tabla (count(*) en este momento)
+       tabla        | renglones 
+--------------------+-----------
+ acuerdo            |       625
+ anticipo           |       343
+ bar_cocina         |        45
+ bitacora           |         0
+ cajero_admin       |        25
+ comanda            |     37528
+ comanda_historica  |         0
+ cuenta             |      7515
+ estacion           |         2
+ evento             |       240
+ evento_organizador |       360
+ ingrediente        |       208
+ mesa               |      3943
+ mesero             |       130
+ pago               |      9640
+ paquete            |        12
+ paquete_producto   |       100
+ producto           |       214
+ receta             |       681
+ usuario            |       200
+ TOTAL              |     61811
+
+==> Base comandas_desde_cero lista

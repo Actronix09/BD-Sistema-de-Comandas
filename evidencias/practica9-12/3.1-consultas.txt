@@ -1,0 +1,346 @@
+== 01. ¿Qué combinaciones de tipo y estado de evento hay en 2026?
+
+ tipo_evento |   estado   
+-------------+------------
+ Baile       | programado
+ Baile       | finalizado
+ Bautizo     | finalizado
+ Boda        | programado
+ Boda        | finalizado
+ Cumpleaños  | programado
+ Cumpleaños  | finalizado
+ Empresarial | finalizado
+ Graduación  | finalizado
+ Posada      | programado
+ Posada      | finalizado
+ Posada      | en_curso
+ Posada      | cancelado
+ XV años     | programado
+ XV años     | finalizado
+(15 rows)
+
+== 02. ¿Qué nombres de cuenta se usaron en los eventos 92 y 173?
+
+   nombre   
+------------
+ Compañeros
+ Familia
+ Invitados
+ Primos
+ Tíos
+ Vecinos
+(6 rows)
+
+== 03. ¿Qué ingredientes con queso están por debajo de su stock mínimo?
+
+         nombre         | unidad_medida | stock_actual | stock_minimo 
+------------------------+---------------+--------------+--------------
+ Queso                  | g             |     4252.780 |     8505.560
+ Queso Oaxaca           | g             |       48.150 |       96.300
+ Queso amarillo líquido | g             |      766.000 |     1532.000
+ Queso cotija           | g             |      173.750 |      347.500
+ Queso panela           | g             |      190.375 |      380.750
+(5 rows)
+
+== 04. ¿Qué bodas, XV años y bailes caen entre el 1 de noviembre y el 31 de diciembre de 2026?
+
+ numero_evento |   fecha    | tipo_evento |   estado   | numero_asistentes 
+---------------+------------+-------------+------------+-------------------
+           232 | 2026-11-08 | Boda        | programado |               271
+           234 | 2026-11-18 | Baile       | programado |                84
+           236 | 2026-12-01 | Boda        | programado |               259
+           237 | 2026-12-09 | XV años     | programado |               175
+           238 | 2026-12-14 | Baile       | programado |                57
+           239 | 2026-12-20 | Baile       | programado |               119
+           240 | 2026-12-26 | XV años     | programado |               156
+(7 rows)
+
+== 05. ¿Cuántos pagos del evento 92 no llevan propina?
+
+ pagos | con_is_null | con_igual_null | con_distinto_de_cero | con_propina 
+-------+-------------+----------------+----------------------+-------------
+     7 |           3 |              0 |                    4 |           4
+(1 row)
+
+== 06. ¿Cuánto se cobró en el evento 92 y cuánto de eso fue propina?
+
+ pagos | pagos_con_propina | cobrado | propinas | promedio_ignorando_nulos | promedio_nulo_como_cero | propina_minima | propina_maxima 
+-------+-------------------+---------+----------+--------------------------+-------------------------+----------------+----------------
+     7 |                 4 | 1818.85 |    73.85 |      18.4625000000000000 |     10.5500000000000000 |          12.40 |          29.10
+(1 row)
+
+== 07. ¿Cuántos productos hay, cuántos son variante de otro y qué rango de precios manejan?
+
+ productos | variantes | categorias | mas_barato | mas_caro | precio_promedio 
+-----------+-----------+------------+------------+----------+-----------------
+       214 |        83 |          3 |       5.00 |   200.00 |           62.31
+(1 row)
+
+== 08. ¿Cuánto se ha vendido en el evento 232, que todavía no se celebra?
+
+ comandas | vendido | promedio | la_mas_cara 
+----------+---------+----------+-------------
+        0 |  (nulo) |   (nulo) |      (nulo)
+(1 row)
+
+== 09. ¿Qué meseros han recibido más de 1,400 pesos en propinas?
+
+ id_mesero | pagos_con_propina | propinas 
+-----------+-------------------+----------
+         2 |                66 |  1526.48
+       127 |                58 |  1441.50
+        85 |                60 |  1413.78
+(3 rows)
+
+== 10. ¿Qué cuentas del evento 92 tienen al menos 8 comandas sin contar las canceladas?
+
+ secuencial | comandas_vigentes 
+------------+-------------------
+          3 |                 8
+          4 |                 8
+(2 rows)
+
+== 11. En el evento 231, que sigue en curso, ¿en qué estados hay 40 comandas o más?
+
+     estado     | comandas 
+----------------+----------
+ pendiente      |       55
+ en_preparacion |       43
+(2 rows)
+
+== 12. ¿Qué productos pidió la cuenta 92-2 y a qué precio de catálogo?
+
+ id_comanda |       nombre       | precio_catalogo | precio_cobrado |  estado   
+------------+--------------------+-----------------+----------------+-----------
+      15166 | Licuado de papaya  |           60.00 |          60.00 | entregada
+      15167 | Caguama Victoria   |           90.00 |          90.00 | entregada
+      15168 | Maruchan de piquín |           35.00 |          35.00 | entregada
+      15169 | Sidral de 3 L fría |          100.00 |         100.00 | entregada
+      15170 | Caguama León       |           90.00 |          90.00 | cancelada
+      15171 | Licuado de plátano |           30.00 |          30.00 | entregada
+      15172 | Sidral de 3 L fría |          100.00 |         100.00 | entregada
+      15173 | Copa de Torres 10  |           70.00 |          70.00 | entregada
+(8 rows)
+
+== 13. ¿Cuántas cuentas tiene cada evento desde el 231, incluidos los que aún no se celebran?
+
+ numero_evento |   fecha    |   estado   | cuentas 
+---------------+------------+------------+---------
+           231 | 2026-11-03 | en_curso   |      29
+           232 | 2026-11-08 | programado |       0
+           233 | 2026-11-15 | programado |       0
+           234 | 2026-11-18 | programado |       0
+           235 | 2026-11-25 | programado |       0
+           236 | 2026-12-01 | programado |       0
+           237 | 2026-12-09 | programado |       0
+           238 | 2026-12-14 | programado |       0
+           239 | 2026-12-20 | programado |       0
+           240 | 2026-12-26 | programado |       0
+(10 rows)
+
+== 14. ¿Cuántas veces se ha pedido cada producto de dulcería?
+
+ id_producto |          nombre           | veces_pedido 
+-------------+---------------------------+--------------
+          39 | Papas                     |            0
+          44 | Churritos                 |            0
+         207 | Cacahuates japoneses      |           96
+         210 | Alegrías                  |           99
+         204 | Paleta de caramelo        |          103
+         203 | Bolsa de gomitas          |          104
+         214 | Malvaviscos con chocolate |          106
+         209 | Obleas con cajeta         |          108
+         208 | Pepitas saladas           |          109
+         205 | Barra de chocolate        |          110
+         213 | Palanquetas               |          110
+         206 | Cacahuates salados        |          111
+         212 | Tamarindos enchilados     |          114
+         211 | Mazapán de cacahuate      |          115
+          41 | Papas adobadas            |          175
+          37 | Plato botana de fritura   |          194
+          46 | Churritos con chile       |          194
+          47 | Palomitas de microondas   |          207
+          40 | Papas naturales           |          209
+          42 | Papas con queso           |          210
+          45 | Churritos naturales       |          219
+          43 | Papas con limón           |          226
+(22 rows)
+
+== 15. En el evento 173, ¿qué pares de cuentas comparten mesa?
+
+ numero_mesa | cuenta_a | nombre_a | cuenta_b |  nombre_b  
+-------------+----------+----------+----------+------------
+           3 |        3 | Familia  |        4 | Compañeros
+           4 |        5 | Tíos     |        6 | Familia
+(2 rows)
+
+== 16. En el evento 92, ¿qué mesero atendió cada cuenta y de qué tipo de evento se trata?
+
+ numero_evento | tipo_evento | secuencial |  cuenta   | numero_mesa |       mesero       
+---------------+-------------+------------+-----------+-------------+--------------------
+            92 | Cumpleaños  |          1 | Primos    |           1 | Rosa Sánchez Cruz
+            92 | Cumpleaños  |          2 | Familia   |           2 | Julia Reyes Díaz
+            92 | Cumpleaños  |          3 | Invitados |           2 | Julia Reyes Díaz
+            92 | Cumpleaños  |          4 | Invitados |           3 | Ana Díaz Mendoza
+            92 | Cumpleaños  |          5 | Vecinos   |           4 | Saúl García García
+(5 rows)
+
+== 17. ¿Qué productos pidieron las cuentas 92-1 y 92-5, sin repetir?
+
+ id_producto |           nombre            
+-------------+-----------------------------
+           7 | Tacos campechanos con queso
+          16 | Choripán
+         119 | Copa de Torres 10
+         129 | Tostadas de pollo
+(4 rows)
+
+== 18. ¿Qué productos pidieron a la vez las cuentas 92-3 y 92-4?
+
+ id_producto | nombre 
+-------------+--------
+          85 | Té
+(1 row)
+
+== 19. ¿Qué productos entregó la cuenta 92-2 que la 92-1 no pidió?
+
+ id_producto |       nombre       
+-------------+--------------------
+          13 | Maruchan de piquín
+          71 | Sidral de 3 L fría
+         104 | Caguama Victoria
+         192 | Licuado de plátano
+         194 | Licuado de papaya
+(5 rows)
+
+== 20. ¿Qué productos de dulcería cuestan más que el precio promedio de la dulcería?
+
+ id_producto |         nombre          | precio 
+-------------+-------------------------+--------
+          47 | Palomitas de microondas |  50.00
+         207 | Cacahuates japoneses    |  40.00
+         209 | Obleas con cajeta       |  40.00
+         205 | Barra de chocolate      |  35.00
+         206 | Cacahuates salados      |  35.00
+          39 | Papas                   |  30.00
+          41 | Papas adobadas          |  30.00
+          43 | Papas con limón         |  30.00
+          42 | Papas con queso         |  30.00
+          40 | Papas naturales         |  30.00
+         208 | Pepitas saladas         |  30.00
+(11 rows)
+
+== 21. ¿Cómo se llaman los meseros que tuvieron mesa en el evento 92?
+
+ id_usuario |       nombre       
+------------+--------------------
+          2 | Saúl García García
+         29 | Rosa Sánchez Cruz
+         98 | Ana Díaz Mendoza
+        103 | Julia Reyes Díaz
+(4 rows)
+
+== 22. ¿Qué alimentos cuestan más que cualquier bebida?
+
+ id_producto | nombre  | precio 
+-------------+---------+--------
+          35 | Alambre | 200.00
+(1 row)
+
+== 23. En 2026, ¿cuánto gasta en promedio una cuenta según el tipo de evento?
+
+ tipo_evento | cuentas | gasto_promedio_por_cuenta 
+-------------+---------+---------------------------
+ Baile       |     182 |                    319.01
+ Graduación  |     239 |                    312.53
+ XV años     |     289 |                    309.12
+ Posada      |     248 |                    300.26
+ Cumpleaños  |     162 |                    299.69
+ Empresarial |     330 |                    299.17
+ Bautizo     |     130 |                    295.77
+ Boda        |     103 |                    293.69
+(8 rows)
+
+== 24. En el evento 173, ¿cuántas cuentas pidieron 3, 4, 5... comandas?
+
+ comandas | cuentas 
+----------+---------
+        3 |       2
+        4 |       1
+        5 |       1
+        7 |       1
+        8 |       1
+(5 rows)
+
+== 25. En el evento 92, ¿qué cuentas tienen al menos un pago con propina?
+
+ secuencial |  nombre   | numero_mesa 
+------------+-----------+-------------
+          2 | Familia   |           2
+          3 | Invitados |           2
+          4 | Invitados |           3
+          5 | Vecinos   |           4
+(4 rows)
+
+== 26. ¿Qué alimentos del menú no se han pedido nunca?
+
+ id_producto |  nombre  | precio 
+-------------+----------+--------
+           1 | Tacos    |  30.00
+          10 | Maruchan |  35.00
+          17 | Tortas   |  50.00
+          32 | Ensalada |  80.00
+(4 rows)
+
+== 27. ¿Qué eventos de 2026 pidieron todos los productos que habían acordado?
+
+ numero_evento |   fecha    | tipo_evento 
+---------------+------------+-------------
+           198 | 2026-04-15 | XV años
+(1 row)
+
+== 28. En el evento 173, ¿qué cuentas gastaron más que el promedio del evento?
+
+ secuencial | total  | promedio_evento 
+------------+--------+-----------------
+          3 | 530.00 |          308.33
+          6 | 455.00 |          308.33
+          2 | 350.00 |          308.33
+(3 rows)
+
+== 29. ¿Cuáles son los dos productos más caros de cada categoría, con empates?
+
+ categoria |              nombre               | precio | lugar 
+-----------+-----------------------------------+--------+-------
+ alimentos | Alambre                           | 200.00 |     1
+ alimentos | Alambre, media orden              | 120.00 |     2
+ alimentos | Burritos de res                   | 120.00 |     2
+ alimentos | Enchiladas de nopales             | 120.00 |     2
+ alimentos | Gorditas de champiñones           | 120.00 |     2
+ alimentos | Molletes de res                   | 120.00 |     2
+ alimentos | Quesadillas de champiñones        | 120.00 |     2
+ alimentos | Sopes de frijol                   | 120.00 |     2
+ alimentos | Sopes de nopales                  | 120.00 |     2
+ alimentos | Tostadas de res                   | 120.00 |     2
+ bebidas   | Cubetazo de 6 cervezas            | 180.00 |     1
+ bebidas   | Caguama Modelo Especial preparada | 110.00 |     2
+ bebidas   | Caguama Modelo preparada          | 110.00 |     2
+ bebidas   | Licuado de mango                  | 110.00 |     2
+ dulceria  | Palomitas de microondas           |  50.00 |     1
+ dulceria  | Cacahuates japoneses              |  40.00 |     2
+ dulceria  | Obleas con cajeta                 |  40.00 |     2
+(17 rows)
+
+== 30. En el evento 173, ¿cuánto llevaba cobrado el salón después de cada pago?
+
+ numero_pago | secuencial | monto  | acumulado 
+-------------+------------+--------+-----------
+        7222 |          1 |  87.00 |     87.00
+        7223 |          1 | 208.00 |    295.00
+        7224 |          2 | 350.00 |    645.00
+        7225 |          3 | 593.60 |   1238.60
+        7226 |          4 | 155.00 |   1393.60
+        7227 |          5 |  72.80 |   1466.40
+        7228 |          6 | 505.05 |   1971.45
+(7 rows)
+

@@ -1,0 +1,85 @@
+== 01. ¿Qué eventos tuvieron al menos un pago por transferencia?
+
+   { e.numero_evento, e.tipo_evento | evento(e) and exists p (pago(p) and p.numero_evento = e.numero_evento and p.forma_pago = 'transferencia') }
+
+ numero_evento | tipo_evento 
+---------------+-------------
+           178 | Graduación
+           179 | Posada
+           180 | Graduación
+(3 rows)
+
+== 02. ¿Qué cuentas no tienen ningún pago?
+
+   { c.folio, c.nombre, c.estado | cuenta(c) and not exists p (pago(p) and p.numero_evento = c.numero_evento and p.secuencial = c.secuencial) }
+
+  folio  | nombre  | estado  
+---------+---------+---------
+ 231-1-1 | Vecinos | abierta
+ 231-1-2 | Abuelos | abierta
+(2 rows)
+
+== 03. ¿Qué productos llevan jugo de limón en su receta?
+
+   { p.id_producto, p.nombre | producto(p) and exists r (receta(r) and r.id_producto = p.id_producto and exists i (ingrediente(i) and i.id_ingrediente = r.id_ingrediente and i.nombre = 'Jugo de limón')) }
+
+ id_producto |            nombre            
+-------------+------------------------------
+          81 | Tehuacán preparado de 1 L
+          89 | Michelada de 1 L con Clamato
+(2 rows)
+
+== 04. ¿Qué meseros recibieron una propina de más de 50 pesos en algún pago?
+
+   { u.id_usuario, u.nombre | usuario(u) and u.rol = 'mesero' and exists p (pago(p) and p.id_mesero_propina = u.id_usuario and p.monto_propina > 50) }
+
+ id_usuario |         nombre         
+------------+------------------------
+         78 | Julia Jiménez Torres
+         88 | Carmen Ortiz Gutiérrez
+(2 rows)
+
+== 05. ¿Qué eventos tienen comandas y todas están entregadas?
+
+   { e.numero_evento, e.tipo_evento | evento(e) and exists c (comanda(c) and c.numero_evento = e.numero_evento) and not exists d (comanda(d) and d.numero_evento = e.numero_evento and not (d.estado = 'entregada')) }
+
+ numero_evento | tipo_evento 
+---------------+-------------
+           171 | Empresarial
+           176 | Posada
+           177 | Empresarial
+           178 | Graduación
+           179 | Posada
+           180 | Graduación
+(6 rows)
+
+== 06. ¿Qué ingredientes llevan todas las bebidas preparadas (preparadas y micheladas de 1 L)?
+
+   Álgebra (la de 6-8):
+   preparadas = π id_producto (σ id_producto_principal = 80 ∨ id_producto_principal = 88 (producto))
+   π id_ingrediente, nombre ((π id_ingrediente, id_producto (receta) ÷ preparadas) ⋈ ingrediente)
+
+   Cálculo de tuplas:
+   { i.id_ingrediente, i.nombre | ingrediente(i) and exists r (receta(r) and r.id_ingrediente = i.id_ingrediente) and not exists p (producto(p) and (p.id_producto_principal = 80 or p.id_producto_principal = 88) and not exists s (receta(s) and s.id_producto = p.id_producto and s.id_ingrediente = i.id_ingrediente)) }
+
+-- (a) Álgebra: R ÷ S = π(R) − π((π(R) × S) − R), con los operadores básicos
+ id_ingrediente |    nombre     
+----------------+---------------
+             39 | Jugo de limón
+             63 | Sal
+(2 rows)
+
+-- (b) Cálculo de tuplas: el doble NOT EXISTS
+ id_ingrediente |    nombre     
+----------------+---------------
+             39 | Jugo de limón
+             63 | Sal
+(2 rows)
+
+-- (c) SQL como lo escribimos en 6-8 (el archivo 13)
+ id_ingrediente |    nombre     
+----------------+---------------
+             39 | Jugo de limón
+             63 | Sal
+(2 rows)
+

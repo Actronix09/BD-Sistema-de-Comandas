@@ -1,0 +1,156 @@
+=== Estado original de la 5.1 (valores de grupos.inscritos del dump), dentro de una transacción que se revierte
+BEGIN
+DROP TRIGGER
+UPDATE 24
+ grupos_descuadrados 
+---------------------
+                  24
+(1 row)
+
+ id_grupo | columna | real 
+----------+---------+------
+        1 |      35 |    2
+        2 |      40 |    0
+        3 |      30 |    2
+        4 |      28 |    1
+        5 |      25 |    2
+        6 |      32 |    2
+(6 rows)
+
+=== Se aplica 4.1-recalcular-inscritos.sql
+UPDATE 24
+ grupos_descuadrados 
+---------------------
+                   0
+(1 row)
+
+ROLLBACK
+
+=== Prueba 41-inscritos.sql (con 4.1-recalcular y 4.1-disparadores ya aplicados)
+Pager usage is off.
+DO
+BEGIN
+CREATE FUNCTION
+CREATE PROCEDURE
+
+=== Punto de partida
+ grupos_descuadrados | inscripciones 
+---------------------+---------------
+                   0 |            31
+(1 row)
+
+NOTICE:  ok  estado inicial: 0 grupos descuadrados
+CALL
+
+=== 1. Alta: un estudiante se inscribe en un grupo nuevo (g_a)
+ id_grupo | inscritos 
+----------+-----------
+        1 |         2
+(1 row)
+
+INSERT 0 1
+ id_grupo | inscritos 
+----------+-----------
+        1 |         3
+(1 row)
+
+NOTICE:  ok  alta: 0 grupos descuadrados
+CALL
+
+=== 2. Cambio de grupo: la inscripción pasa de g_a a otro grupo (g_b)
+ id_grupo | inscritos 
+----------+-----------
+        1 |         3
+       24 |         1
+(2 rows)
+
+UPDATE 1
+ id_grupo | inscritos 
+----------+-----------
+        1 |         2
+       24 |         2
+(2 rows)
+
+NOTICE:  ok  cambio de grupo: 0 grupos descuadrados
+CALL
+
+=== 3. Baja: se borra esa inscripción de g_b
+DELETE 1
+ id_grupo | inscritos 
+----------+-----------
+        1 |         2
+       24 |         1
+(2 rows)
+
+CALL
+NOTICE:  ok  baja: 0 grupos descuadrados
+
+=== 4. Un UPDATE que no cambia el grupo (una calificación) no debe mover el contador
+UPDATE 1
+ contador_igual 
+----------------
+ t
+(1 row)
+
+NOTICE:  ok  actualizar una calificación: 0 grupos descuadrados
+CALL
+
+=== 5. Cascada de clave: cambiar grupos.id_grupo arrastra las inscripciones
+ id_grupo | inscritos 
+----------+-----------
+        1 |         2
+(1 row)
+
+UPDATE 1
+ id_grupo | inscritos 
+----------+-----------
+     9000 |         2
+(1 row)
+
+CALL
+
+=== 6. Experimento d de la 5.1: borrar un estudiante (cascada sobre inscripciones)
+--- 6a. 2022-001 tiene una tutoría con ON DELETE RESTRICT: el borrado se rechaza completo
+NOTICE:  ok  cascada de id_grupo: 0 grupos descuadrados
+NOTICE:  ok  rechazado: update or delete on table "estudiantes" violates foreign key constraint "fk_tut_est" on table "tutorias"
+DO
+--- 6b. 2021-003 no tiene tutorías: se borra y sus inscripciones se van en cascada
+NOTICE:  ok  las 31 inscripciones siguen intactas
+ tutorias_de_2021_003 
+----------------------
+                    0
+(1 row)
+
+ id_grupo | inscritos_antes 
+----------+-----------------
+        8 |               2
+       22 |               1
+(2 rows)
+
+DELETE 1
+ id_grupo | inscritos_despues 
+----------+-------------------
+        8 |                 1
+       22 |                 0
+(2 rows)
+
+ inscritos_que_bajaron 
+-----------------------
+                     2
+(1 row)
+
+NOTICE:  ok  borrar un estudiante: 0 grupos descuadrados
+CALL
+--- 6c. 2022-001 con su tutoría borrada antes: ahora sí se borra
+DELETE 1
+DELETE 1
+NOTICE:  ok  borrar al estudiante que tenía tutoría: 0 grupos descuadrados
+CALL
+ROLLBACK
+
+=== Después del ROLLBACK la base queda como estaba
+ grupos_descuadrados | inscripciones | estudiantes 
+---------------------+---------------+-------------
+                   0 |            31 |          15
+(1 row)
+

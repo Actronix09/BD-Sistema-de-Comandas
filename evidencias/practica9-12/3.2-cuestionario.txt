@@ -1,0 +1,190 @@
+== 21. Lista el nombre completo de todos los profesores con su departamento
+        profesor         |        departamento        
+-------------------------+----------------------------
+ Ana García Martínez     | Ciencias de la Computación
+ Luis Pérez Rodríguez    | Ciencias de la Computación
+ María López Fernández   | Matemáticas
+ Carlos Ruiz Sánchez     | Ingeniería de Software
+ Laura Gómez Torres      | Ingeniería de Software
+ Jorge Martín Díaz       | Sistemas de Información
+ Patricia Hernández Cruz | Inteligencia Artificial
+ Roberto Silva Moreno    | Ciencias de la Computación
+ Carmen Vega Ramírez     | Inteligencia Artificial
+ Miguel Torres Castillo  | Redes y Telecomunicaciones
+ Elena Jiménez Ortiz     | Redes y Telecomunicaciones
+ Fernando Castro Mora    | Seguridad Informática
+ Isabel Ramos Vargas     | Seguridad Informática
+ Diego Flores Núñez      | Matemáticas
+ Sofía Mendoza Cruz      | Sistemas de Información
+(15 rows)
+
+
+== 22. ¿Cuántos estudiantes están inscritos en asignaturas del departamento 'Ciencias de la Computación'?
+ estudiantes 
+-------------
+           7
+(1 row)
+
+
+== 23. Muestra todas las asignaturas con sus prerequisitos (nombre de ambas)
+        asignatura         |          prerequisito          
+---------------------------+--------------------------------
+ Estructuras de Datos      | Introducción a la Programación
+ Algoritmos Avanzados      | Estructuras de Datos
+ Bases de Datos            | Estructuras de Datos
+ Inteligencia Artificial   | Algoritmos Avanzados
+ Inteligencia Artificial   | Álgebra Lineal
+ Aprendizaje Automático    | Inteligencia Artificial
+ Aprendizaje Automático    | Matemáticas Discretas
+ Deep Learning             | Aprendizaje Automático
+ Cálculo II                | Cálculo I
+ Álgebra Lineal            | Cálculo II
+ Matemáticas Discretas     | Álgebra Lineal
+ Redes Avanzadas           | Redes de Computadoras
+ Ingeniería de Software II | Ingeniería de Software I
+ Arquitectura de Software  | Ingeniería de Software II
+ Criptografía              | Matemáticas Discretas
+ Criptografía              | Fundamentos de Seguridad
+ Ethical Hacking           | Criptografía
+ Business Intelligence     | Bases de Datos
+ Business Intelligence     | Sistemas de Información
+(19 rows)
+
+
+== 24. ¿Cuántos profesores de categoría 'TIT' imparten grupos en semestre 2024-1?
+ profesores_tit 
+----------------
+              6
+(1 row)
+
+
+== 25. ¿Cuántos estudiantes tienen como tutor a un profesor del departamento 'Matemáticas'?
+ estudiantes 
+-------------
+           2
+(1 row)
+
+
+== 26. ¿Cuál es el nombre del profesor con el salario más alto?
+  nombre  |    apellido    | salario  
+----------+----------------+----------
+ Patricia | Hernández Cruz | 60000.00
+(1 row)
+
+
+== 27. ¿Cuántos profesores ganan más que el salario promedio?
+ profesores 
+------------
+          6
+(1 row)
+
+
+== 28. ¿Cuál es el nombre del estudiante con el promedio más alto?
+ nombre |  apellido   | promedio 
+--------+-------------+----------
+ Carmen | Flores Vega |     9.50
+(1 row)
+
+
+== 29. ¿Cuántas asignaturas tienen más créditos totales (teoría+práctica) que el promedio?
+ asignaturas 
+-------------
+           6
+(1 row)
+
+
+== 30. ¿Qué departamento tiene el mayor presupuesto? (nombre)
+         nombre          | presupuesto 
+-------------------------+-------------
+ Inteligencia Artificial |   600000.00
+(1 row)
+
+
+== 31. ¿Qué departamento tiene más profesores? (nombre y cantidad)
+           nombre           | profesores 
+----------------------------+------------
+ Ciencias de la Computación |          3
+(1 row)
+
+
+== 32. ¿Qué profesor imparte más grupos en semestre 2024-1? (nombre completo)
+      profesor       | grupos 
+---------------------+--------
+ Ana García Martínez |      4
+(1 row)
+
+
+== 33. ¿Cuántos estudiantes tiene cada tutor? (solo tutores con más de 2 estudiantes)
+ dni  |        tutor        | estudiantes 
+------+---------------------+-------------
+ P001 | Ana García Martínez |           3
+(1 row)
+
+
+== 34. ¿Cuál es el promedio de calificaciones finales de estudiantes aprobados?
+ aprobadas | promedio 
+-----------+----------
+        14 |     8.88
+(1 row)
+
+
+== 35. ¿Cuántas asignaturas hay por cada nivel? (Básico, Intermedio, Avanzado, Especialización)
+      nivel      | asignaturas 
+-----------------+-------------
+ Intermedio      |           8
+ Avanzado        |           7
+ Básico          |           4
+ Especialización |           2
+(4 rows)
+
+
+== 36. ¿Cuántos grupos están al límite o sobrecupo (inscritos >= cupo)?
+ grupos 
+--------
+      2
+(1 row)
+
+ codigo_asignatura | numero_grupo | cupo | inscritos 
+-------------------+--------------+------+-----------
+ CS101             | B            |   40 |        40
+ MA101             | B            |   45 |        46
+(2 rows)
+
+
+== 37. ¿Cuántas asignaturas NO tienen prerequisitos?
+ asignaturas 
+-------------
+           6
+(1 row)
+
+
+== 38. ¿Cuántos profesores NO imparten grupos en el semestre 2024-1?
+ profesores 
+------------
+          1
+(1 row)
+
+ dni  | nombre  |   apellido   
+------+---------+--------------
+ P008 | Roberto | Silva Moreno
+(1 row)
+
+
+== 39. ¿Cuántos estudiantes tienen promedio superior al promedio general?
+ estudiantes 
+-------------
+           8
+(1 row)
+
+
+== 40. ¿Cuál es la asignatura más popular (más inscripciones) en semestre 2024-1?
+ codigo |        nombre        | inscripciones 
+--------+----------------------+---------------
+ CS102  | Estructuras de Datos |             3
+(1 row)
+
+ codigo_asignatura |  nombre   | inscritos_oficiales 
+-------------------+-----------+---------------------
+ MA101             | Cálculo I |                  86
+(1 row)
+
