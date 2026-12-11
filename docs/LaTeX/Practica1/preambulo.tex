@@ -1,0 +1,15 @@
+% Lo que necesita el LaTeX que genera pandoc, además de Configuracion.tex.
+\usepackage{longtable}
+\usepackage{calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{tocdepth}{2}
+% Imágenes de los documentos: no más anchas que el texto
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,keepaspectratio}
+% pandoc marca las tablas sin título con \LTcaptype{none}: ese contador tiene que existir
+\newcounter{none}
+% Enlaces sin recuadros: el índice en negro y las direcciones en azul
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue!60!black}
