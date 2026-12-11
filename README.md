@@ -21,7 +21,8 @@
 
 **Proyecto Asignado:** 
 
-- **Fuentes alternas para tres data warehouses** (sismos, agua de la CDMX y obra pública municipal)
+- **Fuentes alternas para tres data warehouses** (Visualizador de sismos · Agua de la CDMX · Obras públicas)
+
 - **Repositorio del proyecto asignado:** [Actronix09/fuentes-alternas](https://github.com/Actronix09/fuentes-alternas)
 - **Versión publicada:** <https://actronix09.github.io/fuentes-alternas/>
 - **Repositorios originales:** [Seismic-Data-Visualization-System](https://github.com/gabrielhuav/Seismic-Data-Visualization-System), [data_warehouse_cdmx](https://github.com/gabrielhuav/data_warehouse_cdmx), [Data_Warehouse_static](https://github.com/gabrielhuav/Data_Warehouse_static) y [PublicMunicipalWorks_DWH](https://github.com/gabrielhuav/PublicMunicipalWorks_DWH)
