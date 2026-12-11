@@ -1,0 +1,256 @@
+\newpage
+
+\section{Álgebra relacional y contenedor}
+\label{sec:algebra}
+
+En las Prácticas~7 y~8 escribimos trece consultas en álgebra relacional sobre una muestra de la base normalizada, las corrimos en RelaX \parencite{relax} y en PostgreSQL, y comprobamos que devolvieran las mismas filas. Al final armamos un contenedor que reconstruye todo con un solo comando.
+
+\subsection{Los datos en RelaX}
+
+RelaX no se conecta a PostgreSQL: lee un grupo de relaciones en texto que se pega en su \textit{Group Editor}. Para no editarlo a mano, \texttt{sql/practica6-8/relax/grupo.txt} sale de la base con un solo comando (\texttt{exportar-grupo.sh}). El script \texttt{exportar-grupo.sql} copia una muestra al esquema \texttt{relax} de la misma base, revisa que ninguna de las 27 claves foráneas deje filas huérfanas y escribe el grupo con las columnas que lee del catálogo. Las consultas corren sobre ese mismo esquema, así que RelaX y PostgreSQL ven exactamente las mismas filas. El grupo tiene 18 relaciones, y las fechas van como texto en la hora del salón y los nulos como \texttt{null}.
+
+Elegimos diez eventos y bajamos por las claves foráneas para que cada fila tenga a quién apuntar (Tabla~\ref{tab:muestra}). Casi todas las relaciones quedan entre 10 y 30 filas; cinco quedan abajo porque así es la base: \texttt{estacion} (2), \texttt{paquete} (2), \texttt{paquete\_producto} (2), \texttt{acuerdo} (8) y \texttt{bar\_cocina} (9).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{2.2cm}
+            >{\RaggedRight\arraybackslash}X
+            >{\RaggedRight\arraybackslash}X
+        }
+        \toprule
+        \textbf{Qué} & \textbf{Cuáles} & \textbf{Para qué} \\
+        \midrule
+        Eventos & 171 y 176 a 180 (finalizados), 231 (en curso), 236, 237 y 240 (programados) & Tener los tres estados; el 177 y el 236 tienen paquete \\
+        Cuentas & 2 por evento, de la misma mesa; las del 231 siguen abiertas y sin pagos & Reunión externa \\
+        Comandas & 2 por cuenta, de los 25 productos más pedidos & Que los productos se repitan entre eventos (división) \\
+        Mesas & Las de las cuentas y la mesa 1 de cada evento programado & Tener mesas sin cuentas (reunión natural) \\
+        Lo demás & Pagos, anticipos, acuerdos, productos, recetas completas y el personal que aparece & Que no falte ninguna fila referenciada \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{La muestra que exportamos a RelaX}
+    \label{tab:muestra}
+\end{table}
+
+Pegamos el grupo, cargó sin errores y una consulta de prueba devolvió los 8 eventos de diciembre (Figura~\ref{fig:grupo}). Resultado: \texttt{exportar-grupo.sh} $\rightarrow$ \texttt{evidencias/practica6-8/2.1-relax-grupo.png}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth, keepaspectratio]{../../evidencias/practica6-8/2.1-relax-grupo.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{El grupo cargado en RelaX con la consulta de prueba}
+    \label{fig:grupo}
+\end{figure}
+
+\subsection{Las trece consultas}
+
+Cada consulta es un archivo de \texttt{sql/practica6-8/consultas/} con la pregunta, la expresión y el SQL. La expresión se escribe una sola vez, en las líneas con sangría del \texttt{\textbackslash echo}, y de ahí la toman los dos scripts de la comprobación. La Tabla~\ref{tab:consultas} lista las trece.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\centering\arraybackslash}p{0.8cm}
+            >{\RaggedRight\arraybackslash}X
+            >{\RaggedRight\arraybackslash}p{4.6cm}
+        }
+        \toprule
+        \textbf{N.º} & \textbf{Pregunta} & \textbf{Operaciones} \\
+        \midrule
+        01 & ¿Qué bebidas cuestan 100 pesos o más? & $\sigma$, $\pi$ \\
+        02 & ¿En qué turnos trabajan los meseros? & $\pi$ (quita repetidos) \\
+        03 & ¿Qué ingredientes están por debajo de su stock mínimo? & $\sigma$ entre dos columnas, $\pi$ \\
+        04 & ¿Quién del personal atendió o cobró en el evento 178? & $\rho$, $\cup$, $\bowtie$ \\
+        05 & ¿Qué productos de la muestra nunca se han pedido? & $-$, $\bowtie$ \\
+        06 & ¿Qué ingredientes se usan a la vez en un alimento y en una bebida? & $\cap$, $\bowtie$, $\sigma$ \\
+        07 & ¿Qué sale de combinar cada mesa con cada mesero? & $\times$ \\
+        08 & ¿Qué mesero atiende cada cuenta? & $\bowtie$ natural \\
+        09 & ¿Qué mesero recibió la propina de cada pago y en qué turno trabaja? & $\bowtie$ theta \\
+        10 & ¿Qué pagos tiene cada cuenta, incluidas las que no tienen ninguno? & $\leftouterjoin$ \\
+        11 & ¿Cuántos pagos se registraron y cuánto se cobró por evento? & $\gamma$ \\
+        12 & ¿Cuántos eventos hay de cada tipo, con cuántos asistentes y cuál fue el más grande? & $\gamma$ con tres funciones \\
+        13 & ¿Qué ingredientes llevan todas las bebidas preparadas? & $\div$, $\bowtie$ \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Las trece consultas del ejercicio 2.2}
+    \label{tab:consultas}
+\end{table}
+
+\subsubsection{Reunión natural: la 08}
+
+La reunión natural iguala todas las columnas que se llaman igual:
+
+\[ \pi_{\mathit{numero\_evento},\ \mathit{numero\_mesa},\ \mathit{id\_mesero},\ \mathit{folio},\ \mathit{nombre}}(\mathit{mesa} \bowtie \mathit{cuenta}) \]
+
+Salen las 14 cuentas con su mesero, y las 3 mesas de los eventos programados se pierden porque todavía no tienen cuentas. Igualar por nombre también puede salir mal: $\mathit{cuenta} \bowtie \mathit{evento}$ da 0 filas, porque las dos tienen una columna \texttt{estado} que significa cosas distintas («cerrada» y «finalizado») y nunca coinciden. En SQL es \texttt{NATURAL JOIN}.
+
+\subsubsection{Reunión externa: la 10}
+
+\[ \pi_{\mathit{folio},\ \mathit{estado},\ \mathit{numero\_pago},\ \mathit{monto}}(\mathit{cuenta} \leftouterjoin \mathit{pago}) \]
+
+La reunión externa izquierda conserva todas las cuentas. Salen 15 filas: la cuenta 178-1-2 aparece dos veces porque se pagó en dos partes, y las dos cuentas del evento 231, que siguen abiertas, salen con el pago en \texttt{null} (Figura~\ref{fig:q10}). Una reunión natural las habría perdido.
+
+\begin{lstlisting}[style=codigoC, language=SQL, caption={Consulta 10 en SQL}, label=cod:q10]
+SELECT c.folio, c.estado, p.numero_pago, p.monto
+  FROM cuenta c
+  LEFT JOIN pago p USING (numero_evento, secuencial)
+ ORDER BY c.folio, p.numero_pago;
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth, keepaspectratio]{../../evidencias/practica6-8/2.2-10-relax.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Consulta 10 en RelaX (segunda página del resultado, donde aparecen los \texttt{null})}
+    \label{fig:q10}
+\end{figure}
+
+\subsubsection{Agrupación: la 11}
+
+\[ \gamma_{\mathit{numero\_evento};\ \mathit{count}(*) \rightarrow \mathit{pagos},\ \mathit{sum}(\mathit{monto}) \rightarrow \mathit{cobrado}}(\mathit{pago}) \]
+
+$\gamma$ forma un grupo por evento y devuelve una fila por grupo: los 13 pagos dan 6 eventos, y el 178 tiene 3 pagos y suma 1,025 pesos. Los eventos sin pagos no aparecen, porque $\gamma$ solo agrupa filas que existen; en SQL es \texttt{GROUP BY} (Figura~\ref{fig:q11}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth, keepaspectratio]{../../evidencias/practica6-8/2.2-11-relax.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Consulta 11 en RelaX}
+    \label{fig:q11}
+\end{figure}
+
+\subsubsection{División: la 13}
+
+La división responde preguntas con «todos»: devuelve los ingredientes que aparecen junto a cada una de las bebidas preparadas (las preparadas y las micheladas de 1~L, productos 80 y 88 como principales):
+
+\[ \mathit{preparadas} = \pi_{\mathit{id\_producto}}(\sigma_{\mathit{id\_producto\_principal}=80\ \vee\ \mathit{id\_producto\_principal}=88}(\mathit{producto})) \]
+\[ \pi_{\mathit{id\_ingrediente},\ \mathit{nombre}}\big((\pi_{\mathit{id\_ingrediente},\ \mathit{id\_producto}}(\mathit{receta}) \div \mathit{preparadas}) \bowtie \mathit{ingrediente}\big) \]
+
+Salen el jugo de limón y la sal: lo que la barra no puede dejar que se acabe si quiere seguir sirviendo cualquier preparada (Figura~\ref{fig:q13}). Con los operadores básicos, $R \div S = \pi_{ing}(R) - \pi_{ing}\big((\pi_{ing}(R) \times S) - R\big)$: todos los ingredientes menos los que tienen alguna bebida a la que les falta. SQL no tiene división, así que la escribimos con un doble \texttt{NOT EXISTS}: un ingrediente entra si no existe una bebida preparada cuya receta no lo lleve.
+
+\begin{lstlisting}[style=codigoC, language=SQL, caption={Consulta 13 en SQL}, label=cod:q13]
+SELECT i.id_ingrediente, i.nombre
+  FROM ingrediente i
+ WHERE EXISTS (SELECT 1 FROM receta r
+                WHERE r.id_ingrediente = i.id_ingrediente)
+   AND NOT EXISTS (
+         SELECT 1
+           FROM producto p
+          WHERE p.id_producto_principal IN (80, 88)
+            AND NOT EXISTS (
+                  SELECT 1
+                    FROM receta r
+                   WHERE r.id_producto = p.id_producto
+                     AND r.id_ingrediente = i.id_ingrediente))
+ ORDER BY i.id_ingrediente;
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth, keepaspectratio]{../../evidencias/practica6-8/2.2-13-relax.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Consulta 13 en RelaX}
+    \label{fig:q13}
+\end{figure}
+
+\subsection{Comprobación automática}
+
+\texttt{comprobar-consultas.js} pega cada expresión en RelaX, guarda la captura, lee todas las páginas del resultado y las compara con las filas que devuelve PostgreSQL. Las 13 coinciden (Figura~\ref{fig:comprobacion}). Resultado: \texttt{comprobar-consultas.js} $\rightarrow$ \texttt{evidencias/practica6-8/2.2-comprobacion.txt}. Al comprobarlas aprendimos tres cosas de RelaX:
+
+\begin{itemize}
+    \item El producto se escribe con el símbolo propio de RelaX, no con el $\times$ de multiplicación, que marca error de sintaxis.
+    \item En la división, los atributos del divisor tienen que ir al final del dividendo: con $\pi_{\mathit{id\_producto},\ \mathit{id\_ingrediente}}(\mathit{receta}) \div \mathit{preparadas}$ da 0 filas, y al revés da las 2 correctas.
+    \item Las columnas del resultado llevan el nombre de su relación (\texttt{producto.nombre}), y en la unión toman el de la primera, igual que \texttt{UNION} en SQL.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth, keepaspectratio]{../../evidencias/practica6-8/2.2-comprobacion.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Las 13 consultas dan las mismas filas en RelaX y en PostgreSQL}
+    \label{fig:comprobacion}
+\end{figure}
+
+\subsection{El contenedor de la Práctica 8}
+
+La Práctica~8 pedía un contenedor con la base normalizada. Lo armamos para que, desde la raíz de un clon limpio y con Docker Compose v2, un solo comando lo haga todo, sin \texttt{.env} y sin pedir nada:
+
+\begin{lstlisting}[style=codigoC, language=bash, caption={Comando único del contenedor}, label=cod:contenedor]
+docker compose -f entorno/practica6-8/compose.yaml up --exit-code-from consultas
+\end{lstlisting}
+
+El archivo \texttt{entorno/practica6-8/compose.yaml} define dos servicios (Tabla~\ref{tab:servicios}). El comando termina solo y devuelve \texttt{0} si todo salió bien; la primera vez tarda unos minutos porque carga unas 62,000 filas (en nuestra máquina, cerca de tres minutos y medio).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{1.8cm}
+            >{\RaggedRight\arraybackslash}p{4cm}
+            >{\RaggedRight\arraybackslash}X
+        }
+        \toprule
+        \textbf{Servicio} & \textbf{Contenedor} & \textbf{Qué hace} \\
+        \midrule
+        \texttt{db} & \texttt{comandas-p68-db} & PostgreSQL 16.4 en el puerto 5434. Con el volumen vacío corre el esquema, las migraciones 001 a 003 y 099, la carga de las Prácticas 4 y 5 y, al último, la migración 004 \\
+        \texttt{consultas} & \texttt{comandas-p68-consultas} & Espera a que \texttt{db} esté sana, regenera \texttt{grupo.txt} desde la base y corre las 13 consultas mostrando pregunta, expresión y resultado \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Servicios del contenedor}
+    \label{tab:servicios}
+\end{table}
+
+La migración 004 corre sobre la base ya cargada, y el script imprime \texttt{bar\_cocina} antes y después, para que se vea que las filas se movieron y no se cargaron otra vez: 45 personas y las mismas 36,906 comandas preparadas. La salida termina con \texttt{Listo: 13 consultas sin errores y grupo de RelaX regenerado} y \texttt{exited with code 0}. Resultado: el comando $\rightarrow$ \texttt{evidencias/practica6-8/4-contenedor.txt}.
+
+Como el contenedor tenía que funcionar en cualquier máquina, Samuel lo probó en un clon limpio del repositorio el 11 de diciembre de 2026 (commit \texttt{9dba7d6}): terminó con código 0, cargó 61,809 filas con 0 rechazadas, completó las 13 consultas y la migración 004 conservó a las 45 personas y las 36,906 comandas preparadas. Los datos viven en el volumen \texttt{comandas-p68\_datos}, así que un segundo \texttt{up} se salta la inicialización y solo vuelve a correr las consultas; con \texttt{down -v} se arma desde cero.
+
+\subsection{Trabajo por integrante}
+
+Cada uno hizo tres consultas más, distintas de las trece (Tabla~\ref{tab:individuales}). Las de Adrian usan la misma muestra y el mismo script de comprobación (\texttt{CONSULTAS=sql/practica6-8/integrantes/adrian \dots}): RelaX y PostgreSQL devolvieron las mismas filas en las tres, y sus capturas están en \texttt{evidencias/practica6-8/integrantes/}. Las de Samuel son preguntas sobre el cruce del catálogo del SSN con USGS ComCat; las preparó para el almacén de datos de Sismos del proyecto asignado, así que no son sobre Comandas y su SQL y evidencia están en el repositorio \texttt{Actronix09/fuentes-alternas} (rama \texttt{practica6-8}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{2.6cm}
+            >{\RaggedRight\arraybackslash}X
+            >{\RaggedRight\arraybackslash}p{3.4cm}
+            >{\RaggedRight\arraybackslash}p{1.6cm}
+        }
+        \toprule
+        \textbf{Integrante} & \textbf{Consulta} & \textbf{Operación} & \textbf{Filas} \\
+        \midrule
+        Adrian & I1. Eventos con sus comandas, incluidos los que no tienen ninguna & $\leftouterjoin$ & 19 \\
+        Adrian & I2. Cajeros que cobraron en todos los eventos de graduación & $\div$ & 1 \\
+        Adrian & I3. Productos pedidos en más de un evento & $\gamma$, $\sigma$ & 3 \\
+        Samuel & I1. Diferencia absoluta promedio de profundidad por década y rango de magnitud & $\sigma$, $\gamma$ con \texttt{HAVING} & 27 grupos \\
+        Samuel & I2. Diferencia absoluta promedio de magnitud por red y tipo & $\gamma$ con \texttt{HAVING} & 11 grupos \\
+        Samuel & I3. Sismos USGS de magnitud 6 o más y su estado en el cruce corregido & $\sigma$, $\leftouterjoin$, $\pi$ & 464 \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Consultas individuales}
+    \label{tab:individuales}
+\end{table}
+
+La I2 de Adrian es la división con un cajero por evento. El dividendo son las parejas cajero-evento de \texttt{pago} y el divisor son los eventos de graduación; después se reúne con \texttt{usuario} para mostrar el nombre:
+
+\[ \pi_{\mathit{id\_cajero},\ \mathit{nombre}}\big((\mathit{cobros} \div \mathit{graduaciones}) \bowtie_{\mathit{id\_cajero} = \mathit{id\_usuario}} \mathit{usuario}\big) \]
+
+En la muestra hay dos graduaciones, la 178 y la 180: en la 178 cobraron los cajeros 185, 193 y 196, y en la 180 el 192 y el 193, así que solo Diego Morales Pérez (193) estuvo en las dos (Figura~\ref{fig:adrian2}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth, keepaspectratio]{../../evidencias/practica6-8/integrantes/adrian-02-relax.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Consulta I2 de Adrian en RelaX}
+    \label{fig:adrian2}
+\end{figure}
