@@ -21,10 +21,10 @@
 
 **Proyecto Asignado:** 
 
-- **Visualización de Impacto de Sismos**
-- **Repositorio original:** [gabrielhuav/Seismic-Data-Visualization-System](<https://github.com/gabrielhuav/Seismic-Data-Visualization-System>)
-- **Fork del equipo:** [Actronix09/fuentes-alternas](https://github.com/Actronix09/fuentes-alternas)
-- **Identificador de la confirmación del fork:** `8569667cf4f46fab640dba3f82a7b324ca7efaf7`
+- **Fuentes alternas para tres data warehouses** (sismos, agua de la CDMX y obra pública municipal)
+- **Repositorio del proyecto asignado:** [Actronix09/fuentes-alternas](https://github.com/Actronix09/fuentes-alternas)
+- **Versión publicada:** <https://actronix09.github.io/fuentes-alternas/>
+- **Repositorios originales:** [Seismic-Data-Visualization-System](https://github.com/gabrielhuav/Seismic-Data-Visualization-System), [data_warehouse_cdmx](https://github.com/gabrielhuav/data_warehouse_cdmx), [Data_Warehouse_static](https://github.com/gabrielhuav/Data_Warehouse_static) y [PublicMunicipalWorks_DWH](https://github.com/gabrielhuav/PublicMunicipalWorks_DWH)
 
 **Cambios en el equipo:**
 
