@@ -1,0 +1,301 @@
+== 01. ¿Qué bebidas cuestan 100 pesos o más?
+
+   π nombre, precio (σ categoria = 'bebidas' ∧ precio ≥ 100 (producto))
+
+           nombre           | precio 
+----------------------------+--------
+ Cubetazo de 6 cervezas     | 180.00
+ Caguama Corona preparada   | 100.00
+ Caguama Modelo             | 100.00
+ Caguama Modelo Especial    | 100.00
+ Caguama de la marca Modelo | 100.00
+ Coca de 3 L al tiempo      | 100.00
+ Coca de 3 L fría           | 100.00
+ Refresco de 3 L            | 100.00
+ Sidral de 3 L fría         | 100.00
+ Squirt de 3 L fría         | 100.00
+(10 rows)
+
+== 02. ¿En qué turnos trabajan los meseros?
+
+   π turno_asignado (mesero)
+
+ turno_asignado 
+----------------
+ matutino
+ nocturno
+ vespertino
+(3 rows)
+
+== 03. ¿Qué ingredientes están por debajo de su stock mínimo?
+
+   π nombre, unidad_medida, stock_actual, stock_minimo (σ stock_actual < stock_minimo (ingrediente))
+
+         nombre          | unidad_medida | stock_actual | stock_minimo 
+-------------------------+---------------+--------------+--------------
+ Caguama Modelo          | pieza         |       18.690 |       37.380
+ Caguama Modelo Especial | pieza         |       11.760 |       23.520
+ Cerveza de barril       | ml            |    13533.000 |    27066.000
+ Coca de 3 L             | pieza         |       25.240 |       50.480
+ Hielo                   | g             |    12625.900 |    25251.800
+ Queso                   | g             |     4252.780 |     8505.560
+ Tortilla de maíz        | g             |     6115.080 |    12230.160
+(7 rows)
+
+== 04. ¿Quién del personal atendió o cobró en el evento 178?
+
+   meseros = ρ id_usuario←id_mesero (π id_mesero (σ numero_evento = 178 (mesa)))
+   cajeros = ρ id_usuario←id_cajero (π id_cajero (σ numero_evento = 178 (pago)))
+   π id_usuario, nombre, rol ((meseros ∪ cajeros) ⋈ usuario)
+
+ id_usuario |        nombre        |     rol      
+------------+----------------------+--------------
+         43 | Luis Jiménez Vázquez | mesero
+        185 | Luis Mendoza Ortiz   | cajero_admin
+        193 | Diego Morales Pérez  | cajero_admin
+        196 | Saúl Cruz Reyes      | cajero_admin
+(4 rows)
+
+== 05. ¿Qué productos de la muestra nunca se han pedido en una comanda?
+
+   sin_pedir = π id_producto (producto) - π id_producto (comanda)
+   π id_producto, nombre, categoria (sin_pedir ⋈ producto)
+
+ id_producto |            nombre            | categoria 
+-------------+------------------------------+-----------
+           1 | Tacos                        | alimentos
+           6 | Tacos de longaniza con queso | alimentos
+          50 | Agua de 1 L                  | bebidas
+          57 | Refresco de 600 ml           | bebidas
+          66 | Refresco de 3 L              | bebidas
+          68 | Coca de 3 L al tiempo        | bebidas
+          80 | Preparada de 1 L             | bebidas
+          81 | Tehuacán preparado de 1 L    | bebidas
+          88 | Michelada de 1 L             | bebidas
+          98 | Cerveza Modelo               | bebidas
+         101 | Caguama                      | bebidas
+         103 | Caguama Corona preparada     | bebidas
+         108 | Caguama de la marca Modelo   | bebidas
+         148 | Gorditas de res              | alimentos
+         165 | Quesadillas de pollo         | alimentos
+         189 | Agua fresca de sandía        | bebidas
+         198 | Cuba libre                   | bebidas
+(17 rows)
+
+== 06. ¿Qué ingredientes se usan a la vez en un alimento y en una bebida?
+
+   de_alimentos = π id_ingrediente (σ categoria = 'alimentos' (producto) ⋈ receta)
+   de_bebidas = π id_ingrediente (σ categoria = 'bebidas' (producto) ⋈ receta)
+   π id_ingrediente, nombre ((de_alimentos ∩ de_bebidas) ⋈ ingrediente)
+
+ id_ingrediente | nombre 
+----------------+--------
+             63 | Sal
+(1 row)
+
+== 07. ¿Qué sale de combinar cada mesa con cada mesero, sin condición?
+
+   mesa ⨯ mesero
+
+ numero_evento | numero_mesa | id_mesero | id_usuario |  rol   | turno_asignado 
+---------------+-------------+-----------+------------+--------+----------------
+           171 |           1 |        88 |          6 | mesero | matutino
+           171 |           1 |        88 |         17 | mesero | vespertino
+           171 |           1 |        88 |         40 | mesero | vespertino
+           171 |           1 |        88 |         43 | mesero | nocturno
+           171 |           1 |        88 |         65 | mesero | vespertino
+           171 |           1 |        88 |         78 | mesero | matutino
+           171 |           1 |        88 |         86 | mesero | nocturno
+           171 |           1 |        88 |         88 | mesero | nocturno
+           171 |           1 |        88 |         95 | mesero | nocturno
+           171 |           1 |        88 |         98 | mesero | nocturno
+           176 |           1 |        65 |          6 | mesero | matutino
+           176 |           1 |        65 |         17 | mesero | vespertino
+           176 |           1 |        65 |         40 | mesero | vespertino
+           176 |           1 |        65 |         43 | mesero | nocturno
+           176 |           1 |        65 |         65 | mesero | vespertino
+           176 |           1 |        65 |         78 | mesero | matutino
+           176 |           1 |        65 |         86 | mesero | nocturno
+           176 |           1 |        65 |         88 | mesero | nocturno
+           176 |           1 |        65 |         95 | mesero | nocturno
+           176 |           1 |        65 |         98 | mesero | nocturno
+           177 |           2 |        78 |          6 | mesero | matutino
+           177 |           2 |        78 |         17 | mesero | vespertino
+           177 |           2 |        78 |         40 | mesero | vespertino
+           177 |           2 |        78 |         43 | mesero | nocturno
+           177 |           2 |        78 |         65 | mesero | vespertino
+           177 |           2 |        78 |         78 | mesero | matutino
+           177 |           2 |        78 |         86 | mesero | nocturno
+           177 |           2 |        78 |         88 | mesero | nocturno
+           177 |           2 |        78 |         95 | mesero | nocturno
+           177 |           2 |        78 |         98 | mesero | nocturno
+           178 |           1 |        43 |          6 | mesero | matutino
+           178 |           1 |        43 |         17 | mesero | vespertino
+           178 |           1 |        43 |         40 | mesero | vespertino
+           178 |           1 |        43 |         43 | mesero | nocturno
+           178 |           1 |        43 |         65 | mesero | vespertino
+           178 |           1 |        43 |         78 | mesero | matutino
+           178 |           1 |        43 |         86 | mesero | nocturno
+           178 |           1 |        43 |         88 | mesero | nocturno
+           178 |           1 |        43 |         95 | mesero | nocturno
+           178 |           1 |        43 |         98 | mesero | nocturno
+           179 |           2 |        86 |          6 | mesero | matutino
+           179 |           2 |        86 |         17 | mesero | vespertino
+           179 |           2 |        86 |         40 | mesero | vespertino
+           179 |           2 |        86 |         43 | mesero | nocturno
+           179 |           2 |        86 |         65 | mesero | vespertino
+           179 |           2 |        86 |         78 | mesero | matutino
+           179 |           2 |        86 |         86 | mesero | nocturno
+           179 |           2 |        86 |         88 | mesero | nocturno
+           179 |           2 |        86 |         95 | mesero | nocturno
+           179 |           2 |        86 |         98 | mesero | nocturno
+           180 |           2 |        40 |          6 | mesero | matutino
+           180 |           2 |        40 |         17 | mesero | vespertino
+           180 |           2 |        40 |         40 | mesero | vespertino
+           180 |           2 |        40 |         43 | mesero | nocturno
+           180 |           2 |        40 |         65 | mesero | vespertino
+           180 |           2 |        40 |         78 | mesero | matutino
+           180 |           2 |        40 |         86 | mesero | nocturno
+           180 |           2 |        40 |         88 | mesero | nocturno
+           180 |           2 |        40 |         95 | mesero | nocturno
+           180 |           2 |        40 |         98 | mesero | nocturno
+           231 |           1 |        95 |          6 | mesero | matutino
+           231 |           1 |        95 |         17 | mesero | vespertino
+           231 |           1 |        95 |         40 | mesero | vespertino
+           231 |           1 |        95 |         43 | mesero | nocturno
+           231 |           1 |        95 |         65 | mesero | vespertino
+           231 |           1 |        95 |         78 | mesero | matutino
+           231 |           1 |        95 |         86 | mesero | nocturno
+           231 |           1 |        95 |         88 | mesero | nocturno
+           231 |           1 |        95 |         95 | mesero | nocturno
+           231 |           1 |        95 |         98 | mesero | nocturno
+           236 |           1 |        98 |          6 | mesero | matutino
+           236 |           1 |        98 |         17 | mesero | vespertino
+           236 |           1 |        98 |         40 | mesero | vespertino
+           236 |           1 |        98 |         43 | mesero | nocturno
+           236 |           1 |        98 |         65 | mesero | vespertino
+           236 |           1 |        98 |         78 | mesero | matutino
+           236 |           1 |        98 |         86 | mesero | nocturno
+           236 |           1 |        98 |         88 | mesero | nocturno
+           236 |           1 |        98 |         95 | mesero | nocturno
+           236 |           1 |        98 |         98 | mesero | nocturno
+           237 |           1 |        17 |          6 | mesero | matutino
+           237 |           1 |        17 |         17 | mesero | vespertino
+           237 |           1 |        17 |         40 | mesero | vespertino
+           237 |           1 |        17 |         43 | mesero | nocturno
+           237 |           1 |        17 |         65 | mesero | vespertino
+           237 |           1 |        17 |         78 | mesero | matutino
+           237 |           1 |        17 |         86 | mesero | nocturno
+           237 |           1 |        17 |         88 | mesero | nocturno
+           237 |           1 |        17 |         95 | mesero | nocturno
+           237 |           1 |        17 |         98 | mesero | nocturno
+           240 |           1 |         6 |          6 | mesero | matutino
+           240 |           1 |         6 |         17 | mesero | vespertino
+           240 |           1 |         6 |         40 | mesero | vespertino
+           240 |           1 |         6 |         43 | mesero | nocturno
+           240 |           1 |         6 |         65 | mesero | vespertino
+           240 |           1 |         6 |         78 | mesero | matutino
+           240 |           1 |         6 |         86 | mesero | nocturno
+           240 |           1 |         6 |         88 | mesero | nocturno
+           240 |           1 |         6 |         95 | mesero | nocturno
+           240 |           1 |         6 |         98 | mesero | nocturno
+(100 rows)
+
+== 08. ¿Qué mesero atiende cada cuenta?
+
+   π numero_evento, numero_mesa, id_mesero, folio, nombre (mesa ⋈ cuenta)
+
+ numero_evento | numero_mesa | id_mesero |  folio  |   nombre   
+---------------+-------------+-----------+---------+------------
+           171 |           1 |        88 | 171-1-1 | Familia
+           171 |           1 |        88 | 171-1-2 | Amigos
+           176 |           1 |        65 | 176-1-1 | Novios
+           176 |           1 |        65 | 176-1-2 | Abuelos
+           177 |           2 |        78 | 177-2-2 | Compañeros
+           177 |           2 |        78 | 177-2-3 | Primos
+           178 |           1 |        43 | 178-1-1 | Compañeros
+           178 |           1 |        43 | 178-1-2 | Vecinos
+           179 |           2 |        86 | 179-2-3 | Compañeros
+           179 |           2 |        86 | 179-2-4 | Tíos
+           180 |           2 |        40 | 180-2-2 | Vecinos
+           180 |           2 |        40 | 180-2-3 | Familia
+           231 |           1 |        95 | 231-1-1 | Vecinos
+           231 |           1 |        95 | 231-1-2 | Abuelos
+(14 rows)
+
+== 09. ¿Qué mesero recibió la propina de cada pago y en qué turno trabaja?
+
+   π numero_pago, monto_propina, id_usuario, turno_asignado (pago ⋈ id_mesero_propina = id_usuario mesero)
+
+ numero_pago | monto_propina | id_usuario | turno_asignado 
+-------------+---------------+------------+----------------
+        7110 |         72.75 |         88 | nocturno
+        7111 |         22.00 |         88 | nocturno
+        7286 |         48.50 |         65 | vespertino
+        7356 |         63.00 |         78 | matutino
+        7357 |         29.05 |         78 | matutino
+        7402 |         16.50 |         86 | nocturno
+        7431 |         26.95 |         40 | vespertino
+(7 rows)
+
+== 10. ¿Qué pagos tiene cada cuenta, incluidas las que todavía no tienen ninguno?
+
+   π folio, estado, numero_pago, monto (cuenta ⟕ pago)
+
+  folio  | estado  | numero_pago | monto  
+---------+---------+-------------+--------
+ 171-1-1 | cerrada |        7110 | 557.75
+ 171-1-2 | cerrada |        7111 | 222.00
+ 176-1-1 | cerrada |        7286 | 533.50
+ 176-1-2 | cerrada |        7287 | 175.00
+ 177-2-2 | cerrada |        7356 | 483.00
+ 177-2-3 | cerrada |        7357 | 444.05
+ 178-1-1 | cerrada |        7365 | 680.00
+ 178-1-2 | cerrada |        7366 | 106.00
+ 178-1-2 | cerrada |        7367 | 239.00
+ 179-2-3 | cerrada |        7401 | 345.00
+ 179-2-4 | cerrada |        7402 | 181.50
+ 180-2-2 | cerrada |        7431 | 411.95
+ 180-2-3 | cerrada |        7432 | 360.00
+ 231-1-1 | abierta |      (nulo) | (nulo)
+ 231-1-2 | abierta |      (nulo) | (nulo)
+(15 rows)
+
+== 11. ¿Cuántos pagos se registraron y cuánto se cobró en cada evento?
+
+   γ numero_evento; count(*)→pagos, sum(monto)→cobrado (pago)
+
+ numero_evento | pagos | cobrado 
+---------------+-------+---------
+           171 |     2 |  779.75
+           176 |     2 |  708.50
+           177 |     2 |  927.05
+           178 |     3 | 1025.00
+           179 |     2 |  526.50
+           180 |     2 |  771.95
+(6 rows)
+
+== 12. ¿Cuántos eventos hay de cada tipo, con cuántos asistentes en total y cuál fue el más grande?
+
+   γ tipo_evento; count(*)→eventos, sum(numero_asistentes)→asistentes, max(numero_asistentes)→mayor (evento)
+
+ tipo_evento | eventos | asistentes | mayor 
+-------------+---------+------------+-------
+ Posada      |       3 |        548 |   264
+ Empresarial |       2 |        332 |   281
+ Graduación  |       2 |        246 |   169
+ XV años     |       2 |        331 |   175
+ Boda        |       1 |        259 |   259
+(5 rows)
+
+== 13. ¿Qué ingredientes llevan todas las bebidas preparadas (preparadas y micheladas de 1 L)?
+
+   preparadas = π id_producto (σ id_producto_principal = 80 ∨ id_producto_principal = 88 (producto))
+   π id_ingrediente, nombre ((π id_ingrediente, id_producto (receta) ÷ preparadas) ⋈ ingrediente)
+
+ id_ingrediente |    nombre     
+----------------+---------------
+             39 | Jugo de limón
+             63 | Sal
+(2 rows)
+

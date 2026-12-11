@@ -1,0 +1,31 @@
+== Pauta 3: columnas que admiten NULL y cuántas filas lo tienen
+  tabla   |              columna              | filas | nulos 
+----------+-----------------------------------+-------+-------
+ producto | id_producto_principal             |   214 |   131
+ producto | descripcion                       |   214 |   115
+ pago     | id_mesero_propina y monto_propina |  9640 |  4817
+ comanda  | id_cajero_cancela                 | 37528 | 36390
+ comanda  | id_bar_cocina                     | 37528 |   622
+ comanda  | detalles                          | 37528 | 34555
+
+== Pauta 4: reunir por algo que no es clave produce tuplas espurias
+-- comanda y pago reunidas por la cuenta: cada comanda se repite por cada pago
+ comandas_con_pago | filas_de_la_reunion 
+-------------------+---------------------
+             37354 |               48610
+
+-- cuenta y mesa reunidas solo por numero_mesa, sin numero_evento
+ con_clave_completa | solo_numero_mesa 
+--------------------+------------------
+               7515 |          1303369
+
+== Pauta 2: el paquete contratado por un evento solo existe a través de acuerdo
+ eventos | eventos_con_paquete 
+---------+---------------------
+     240 |                 141
+
+== Dato, no dependencia: el mesero de la comanda contra el mesero de la mesa
+ comandas | mesero_distinto 
+----------+-----------------
+    37528 |               0
+

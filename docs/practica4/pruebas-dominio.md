@@ -2,7 +2,7 @@
 
 Práctica 4, ejercicio 1.5 · Sistema de Comandas
 
-Estos diez casos documentan restricciones de columna del esquema. Los resultados y mensajes corresponden a `sql/inserts-rechazados.sql` y `sql/pruebas-validas.sql`. En el caso 10 se comparan dos operaciones para distinguir el valor por omisión de un `NULL` explícito.
+Estos diez casos prueban restricciones de columna del esquema. Los mensajes vienen de `sql/inserts-rechazados.sql` y `sql/pruebas-validas.sql`. En el caso 10 comparamos dos operaciones para distinguir el valor por omisión de un `NULL` explícito.
 
 | # | Operación intentada | Resultado esperado | Respuesta del gestor | Regla protegida |
 | :--: | :-- | :-- | :-- | :-- |
@@ -19,4 +19,4 @@ Estos diez casos documentan restricciones de columna del esquema. Los resultados
 
 ## Cómo reproducirlos
 
-Desde la raíz del repositorio, `make -C sql pruebas` recrea `comandas_pruebas`, aplica el esquema y las migraciones, carga los datos de ejemplo y ejecuta los casos. El resultado esperado es que cada rechazo falle por la restricción indicada y que todos los casos válidos pasen.
+Desde la raíz del repositorio, `make -C sql pruebas` recrea `comandas_pruebas`, aplica el esquema y las migraciones, carga los datos de ejemplo y ejecuta los casos. Cada rechazo debe fallar por la restricción indicada y todos los casos válidos deben pasar.

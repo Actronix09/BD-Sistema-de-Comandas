@@ -92,3 +92,6 @@ desktop.ini
 node_modules/
 __pycache__/
 *.pyc
+
+# Grafo de graphify (se regenera con /graphify)
+graphify-out/

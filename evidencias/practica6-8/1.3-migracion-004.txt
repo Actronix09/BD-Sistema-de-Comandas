@@ -1,0 +1,65 @@
+$ CREATE DATABASE comandas_normalizada TEMPLATE comandas_carga
+
+== Antes de la 004
+-- bar_cocina guarda un estado por persona
+ estacion_asignada |   estado   | personas 
+-------------------+------------+----------
+ bar               | desocupado |       14
+ bar               | ocupado    |        6
+ cocina            | desocupado |       13
+ cocina            | ocupado    |       12
+
+ personas 
+----------
+       45
+
+-- comandas preparadas por una persona de bar_cocina
+ comandas_preparadas | sin_persona 
+---------------------+-------------
+               36906 |           0
+
+
+$ psql -d comandas_normalizada -f sql/migraciones/004-estacion.sql
+BEGIN
+CREATE TABLE
+COMMENT
+COMMENT
+COMMENT
+INSERT 0 2
+ALTER TABLE
+psql:<stdin>:75: NOTICE:  004: 45 personas en bar_cocina, 2 estaciones
+DO
+ALTER TABLE
+DO
+COMMIT
+
+== Después de la 004
+-- columnas de bar_cocina
+      columna      
+-------------------
+ id_usuario
+ rol
+ estacion_asignada
+
+-- estacion: una fila por estación
+ estacion |   estado   
+----------+------------
+ bar      | desocupado
+ cocina   | desocupado
+
+-- reunión sin pérdida: bar_cocina ⋈ estacion tiene las mismas filas que bar_cocina
+ personas | filas_de_la_reunion 
+----------+---------------------
+       45 |                  45
+
+-- personas por estación
+ estacion_asignada | personas 
+-------------------+----------
+ bar               |       20
+ cocina            |       25
+
+-- las comandas siguen apuntando a su estación
+ comandas_preparadas | sin_persona 
+---------------------+-------------
+               36906 |           0
+

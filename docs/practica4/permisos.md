@@ -1,14 +1,8 @@
 # Usuarios y Permisos del Sistema de Comandas
 
-En este documento se registran los roles de la base, los permisos de cada uno y la prueba de que funcionan: una base que siempre se usa con el usuario administrador no está protegida, porque cualquier error del programa puede borrar lo que sea.
+Prácticas 4 y 5 · Bases de Datos (3CV4)
 
----
-
-**Proyecto:** Sistema de Comandas Profesional
-
-**Contenido:** Roles y usuarios, permisos con mínimo privilegio, conexión del script de carga, pruebas con mensajes del gestor, `REVOKE` y matriz de permisos.
-
-**Archivos:** [`sql/migraciones/099-permisos.sql`](<../../sql/migraciones/099-permisos.sql>), [`sql/carga/crear_usuarios.sql`](<../../sql/carga/crear_usuarios.sql>) y [`sql/carga/probar_permisos.sh`](<../../sql/carga/probar_permisos.sh>)
+Una base que siempre se usa con el usuario administrador no está protegida: cualquier error del programa puede borrar lo que sea. Por eso creamos tres roles con el mínimo de permisos y probamos que el gestor niega lo que debe negar. Los archivos son [`sql/migraciones/099-permisos.sql`](<../../sql/migraciones/099-permisos.sql>), [`sql/carga/crear_usuarios.sql`](<../../sql/carga/crear_usuarios.sql>) y [`sql/carga/probar_permisos.sh`](<../../sql/carga/probar_permisos.sh>).
 
 ---
 
@@ -24,11 +18,9 @@ Los roles agrupan permisos y no pueden entrar a la base. Cada uno tiene un usuar
 
 La migración y los cambios de estructura siguen en manos de `pg-practica1`, el dueño de las tablas.
 
-## Contraseñas
+Las contraseñas salen de `COMANDAS_APP_CLAVE`, `COMANDAS_CONSULTA_CLAVE` y `COMANDAS_ADMIN_CLAVE`, definidas en `sql/carga/.env`, que no se sube al repositorio ([`.env.example`](<../../sql/carga/.env.example>) muestra qué variables lleva). `crear_usuarios.sql` las lee con `\getenv`.
 
-Las contraseñas salen de `COMANDAS_APP_CLAVE`, `COMANDAS_CONSULTA_CLAVE` y `COMANDAS_ADMIN_CLAVE`, que se definen en `sql/carga/.env`. Ese archivo no se sube al repositorio; [`.env.example`](<../../sql/carga/.env.example>) muestra qué variables lleva. `crear_usuarios.sql` las lee con `\getenv`.
-
-En la imagen de PostgreSQL, las conexiones locales y las de `127.0.0.1` entran sin contraseña (`trust` en `pg_hba.conf`), así que probar por ahí no demostraría nada. Por eso los scripts se conectan a la IP del contenedor, donde el gestor exige la contraseña (`scram-sha-256`).
+En la imagen de PostgreSQL, las conexiones locales y las de `127.0.0.1` entran sin contraseña (`trust` en `pg_hba.conf`), así que probar por ahí no demostraría nada. Por eso los scripts se conectan a la IP del contenedor, donde el gestor sí exige la contraseña (`scram-sha-256`).
 
 ## Decisiones de mínimo privilegio
 
@@ -43,19 +35,17 @@ En la imagen de PostgreSQL, las conexiones locales y las de `127.0.0.1` entran s
 | `comandas_app` recibe `USAGE, UPDATE` en las secuencias | La carga ajusta las secuencias con `setval` después de poner los identificadores |
 | La migración lleva el número 099 | Corre al final, para alcanzar lo que agreguen las demás migraciones |
 
-### Los disparadores corren con los permisos de quien opera
-
-Levantar una comanda dispara `tg_comanda_cuenta_abierta` (hace `FOR UPDATE` sobre `cuenta`), `tg_comanda_evento` (`FOR SHARE` sobre `evento`) y `tg_comanda_stock` (`UPDATE` sobre `ingrediente`). Con solo `SELECT` e `INSERT`, el gestor rechaza la operación:
+**Los disparadores corren con los permisos de quien opera.** Levantar una comanda dispara `tg_comanda_cuenta_abierta` (hace `FOR UPDATE` sobre `cuenta`), `tg_comanda_evento` (`FOR SHARE` sobre `evento`) y `tg_comanda_stock` (`UPDATE` sobre `ingrediente`). Con solo `SELECT` e `INSERT`, el gestor rechaza la operación:
 
 ```
 ERROR:  permission denied for table cuenta
 ```
 
-Había dos opciones: conceder esos permisos o declarar las funciones `SECURITY DEFINER`. Se concedieron, porque el rol de la aplicación ya los necesita de todos modos: es quien cierra cuentas, cambia el estado de los eventos y resurte ingredientes. `SECURITY DEFINER` habría dado a esas funciones los permisos del dueño de las tablas, sin ganar ninguna protección.
+Podíamos conceder esos permisos o declarar las funciones `SECURITY DEFINER`. Los concedimos, porque el rol de la aplicación ya los necesita: es quien cierra cuentas, cambia el estado de los eventos y resurte ingredientes. `SECURITY DEFINER` habría dado a esas funciones los permisos del dueño de las tablas sin ganar ninguna protección.
 
 ## El script de carga
 
-`poblar.sh` entra como `app_comandas`, como se ve en la salida. Crear la base, correr las migraciones y crear los usuarios sigue siendo del administrador; `ADMIN_USUARIO` solo se usa para eso.
+`poblar.sh` entra como `app_comandas`. Crear la base, correr las migraciones y crear los usuarios sigue siendo del administrador; `ADMIN_USUARIO` solo se usa para eso.
 
 ```
 ==> Creando la base comandas_carga con el esquema y las migraciones
@@ -67,7 +57,7 @@ Había dos opciones: conceder esos permisos o declarar las funciones `SECURITY D
 
 ## Pruebas
 
-`probar_permisos.sh` entra con el usuario y la contraseña reales de cada rol. Cada operación se revierte al terminar, así que no cambia ningún dato ([salida completa](<../../evidencias/practica4/permisos.txt>)).
+`probar_permisos.sh` entra con el usuario y la contraseña reales de cada rol. Cada operación se revierte al terminar y no cambia ningún dato ([salida completa](<../../evidencias/practica4/permisos.txt>)).
 
 | Usuario | Operación | Resultado | Mensaje del gestor |
 | :-- | :-- | :-- | :-- |
@@ -88,7 +78,7 @@ Había dos opciones: conceder esos permisos o declarar las funciones `SECURITY D
 
 ## `REVOKE`
 
-Se retira un permiso y la misma operación deja de funcionar. Al devolverlo, vuelve a funcionar:
+Retiramos un permiso y la misma operación deja de funcionar; al devolverlo, vuelve a funcionar:
 
 ```
   [ok] permitida Registrar un anticipo, antes del REVOKE
@@ -104,7 +94,7 @@ Se retira un permiso y la misma operación deja de funcionar. Al devolverlo, vue
 
 ## Matriz de permisos
 
-Se leyó del catálogo con `has_table_privilege`, no se escribió a mano. `S` es `SELECT`, `I` es `INSERT`, `U` es `UPDATE` y `D` es `DELETE`. El asterisco significa que solo tiene permiso en algunas columnas.
+La leímos del catálogo con `has_table_privilege`, no la escribimos a mano. `S` es `SELECT`, `I` es `INSERT`, `U` es `UPDATE` y `D` es `DELETE`. El asterisco significa permiso solo en algunas columnas.
 
 | Tabla | `comandas_app` | `comandas_consulta` | `comandas_admin` |
 | :-- | :--: | :--: | :--: |
@@ -126,8 +116,8 @@ Se leyó del catálogo con `has_table_privilege`, no se escribió a mano. `S` es
 | `receta` | SIUD | S | SIUD |
 | `usuario` | SIUD | S* | SIUD |
 
-`comandas_consulta` puede leer todo `usuario` salvo `contrasena_hash`. Los tres roles también pueden leer las vistas (`v_evento`, `v_cuenta`, `v_usuario`, `v_mesero`, `v_producto` y `v_comanda`).
+`comandas_consulta` puede leer todo `usuario` salvo `contrasena_hash`. Los tres roles también leen las vistas (`v_evento`, `v_cuenta`, `v_usuario`, `v_mesero`, `v_producto` y `v_comanda`).
 
-## Lo que queda después de esta práctica
+## Lo que queda pendiente
 
 El servidor de `Sistema-de-Comandas` todavía se conecta con el usuario administrador. Debe pasar a `app_comandas` cuando se retome su desarrollo, junto con las migraciones.

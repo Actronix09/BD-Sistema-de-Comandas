@@ -222,6 +222,22 @@ SELECT pg_temp.cargar('receta');
 SELECT pg_temp.cargar('usuario');
 SELECT pg_temp.cargar('mesero');
 SELECT pg_temp.cargar('bar_cocina');
+-- Con la migración 004 el estado ya no es de cada persona sino de la estación
+-- (tabla `estacion`), y `cargar` deja fuera la columna que ya no existe. La
+-- estación queda desocupada si al menos una persona de ella lo está.
+DO $$
+BEGIN
+    IF to_regclass('public.estacion') IS NOT NULL THEN
+        UPDATE estacion e
+           SET estado = s.estado
+          FROM (SELECT estacion_asignada,
+                       CASE WHEN bool_or(estado = 'desocupado') THEN 'desocupado' ELSE 'ocupado' END AS estado
+                  FROM st_bar_cocina
+                 GROUP BY estacion_asignada) s
+         WHERE e.estacion = s.estacion_asignada;
+    END IF;
+END;
+$$;
 SELECT pg_temp.cargar('cajero_admin');
 SELECT pg_temp.cargar('paquete');
 SELECT pg_temp.cargar('paquete_producto');

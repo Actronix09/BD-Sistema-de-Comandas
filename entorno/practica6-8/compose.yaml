@@ -1,0 +1,61 @@
+# =====================================================================
+#  Prácticas 6, 7 y 8 · Parte 4 · Bases de Datos (3CV4)
+#
+#  Desde la raíz del repositorio, un solo comando:
+#      docker compose -f entorno/practica6-8/compose.yaml up --exit-code-from consultas
+#
+#  «db» arma la base normalizada la primera vez (initdb/10-armar-base.sh) y
+#  «consultas» espera a que esté lista, regenera el grupo de RelaX y corre las
+#  consultas del 2.2. Todo funciona sin .env; las variables tienen valores de
+#  prueba por omisión (ver .env.example).
+# =====================================================================
+
+name: comandas-p68
+
+services:
+  db:
+    image: postgres:16.4-alpine
+    # Nombre y puerto distintos a practica1-postgres (5432) y a la base del
+    # sistema de comandas (5433).
+    container_name: comandas-p68-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-comandas}
+      POSTGRES_USER: ${POSTGRES_USER:-comandas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-comandas_prueba}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+      TZ: America/Mexico_City
+    ports:
+      - "${PUERTO:-5434}:5432"
+    volumes:
+      - datos:/var/lib/postgresql/data
+      - ../../sql:/comandas/sql:ro
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Mientras corre la inicialización, PostgreSQL solo escucha en el socket
+      # local; por TCP responde hasta que la base está completa.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 15m
+
+  consultas:
+    image: postgres:16.4-alpine
+    container_name: comandas-p68-consultas
+    depends_on:
+      db:
+        condition: service_healthy
+    # Corre con el usuario del anfitrión para que grupo.txt no quede de root.
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      PGHOST: db
+      PGDATABASE: ${POSTGRES_DB:-comandas}
+      PGUSER: ${POSTGRES_USER:-comandas}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-comandas_prueba}
+    volumes:
+      - ../../sql:/comandas/sql
+      - ./consultas.sh:/comandas/consultas.sh:ro
+    entrypoint: ["bash", "/comandas/consultas.sh"]
+
+volumes:
+  datos:

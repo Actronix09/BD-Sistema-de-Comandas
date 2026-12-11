@@ -1,6 +1,6 @@
 # Edición de Valores y Transacciones
 
-En este documento se registran las sentencias DML del ejercicio 2.4: inserciones, actualizaciones, borrados y transacciones, cada una a partir de una situación real del salón y comprobada con la base ya poblada.
+Aquí van las sentencias DML del ejercicio 2.4: inserciones, actualizaciones, borrados y transacciones. Cada una parte de una situación del salón y la probamos con la base ya poblada.
 
 ---
 
@@ -14,21 +14,19 @@ En este documento se registran las sentencias DML del ejercicio 2.4: inserciones
 
 ## Cómo se corre
 
-Con la base ya cargada por `poblar.sh`:
+Con la base cargada por `poblar.sh`:
 
 ```bash
 sql/practica5/edicion-de-valores.sh
 ```
 
-El script crea la copia `comandas_edicion`, corre ahí las sentencias, guarda la salida y borra la copia al terminar. Por eso se puede repetir y la base cargada no cambia. Las operaciones entran con `SET ROLE comandas_app`, el rol de la aplicación del ejercicio 1.6, salvo donde se indica otro.
-
-Los casos usan el evento 231, que está en curso, y los eventos 232 y 233, que están programados.
+El script crea la copia `comandas_edicion`, corre ahí las sentencias, guarda la salida y borra la copia, así que se puede repetir sin tocar la base cargada. Entramos con `SET ROLE comandas_app` (el rol del ejercicio 1.6), salvo donde se indica otro. Usamos el evento 231, que está en curso, y los eventos 232 y 233, que están programados.
 
 ## 1. Inserciones
 
 ### Un `INSERT` que toma sus valores de una consulta
 
-**Situación:** el evento 233 ya tenía contratado el paquete 3 y agrega el paquete 12 para sus 237 invitados. Se pacta una porción de cada producto por invitado, así que no hay que capturar renglón por renglón.
+**Situación:** el evento 233 ya tenía el paquete 3 y agrega el paquete 12 para sus 237 invitados. Es una porción de cada producto por invitado, así que no capturamos renglón por renglón.
 
 ```sql
 INSERT INTO acuerdo (numero_evento, numero_paquete, id_producto, cantidad_acordada)
@@ -42,7 +40,7 @@ WHERE e.numero_evento = 233;
 
 ### Una inserción que resuelve el caso de que el renglón ya exista
 
-**Situación:** llega el resurtido del proveedor. Si el ingrediente ya está en el inventario hay que sumarle lo recibido; si es nuevo, hay que darlo de alta.
+**Situación:** llega el resurtido del proveedor. Si el ingrediente ya existe, se suma lo recibido; si es nuevo, se da de alta.
 
 ```sql
 INSERT INTO ingrediente (nombre, unidad_medida, stock_actual, stock_minimo)
@@ -60,13 +58,13 @@ RETURNING id_ingrediente, nombre, stock_actual, stock_minimo, (xmax = 0) AS es_n
 | Aguacate | 168.500 g | 5,168.500 g | Ya existía, aunque llegó escrito `AGUACATE`: se sumó |
 | Cardamomo | No existía | 500.000 g | Se dio de alta con su mínimo de 100 g |
 
-El conflicto se revisa contra `lower(nombre)` porque el índice `ux_ingrediente_nombre_minusculas` ya prohíbe dos nombres que solo cambien en mayúsculas. `EXCLUDED` es el renglón que se intentó insertar. `xmax = 0` solo sirve para mostrar en la salida cuáles renglones son nuevos.
+El conflicto se revisa contra `lower(nombre)` porque el índice `ux_ingrediente_nombre_minusculas` ya prohíbe dos nombres que solo cambien en mayúsculas. `EXCLUDED` es el renglón que se intentó insertar, y `xmax = 0` solo marca cuáles son nuevos en la salida.
 
 ## 2. Actualizaciones
 
 ### Un `UPDATE` que depende de otra tabla
 
-**Situación:** el evento 232 es una boda programada. Para que el inventario avise a tiempo, el stock mínimo de cada ingrediente debe alcanzar al menos para lo que se acordó con ese evento.
+**Situación:** el evento 232 es una boda programada. Para que el inventario avise a tiempo, el stock mínimo de cada ingrediente debe cubrir al menos lo acordado con ese evento.
 
 ```sql
 UPDATE ingrediente i
@@ -82,11 +80,11 @@ UPDATE ingrediente i
 RETURNING i.nombre, i.stock_actual, i.stock_minimo, i.unidad_medida;
 ```
 
-**Resultado:** de los 10 ingredientes que usa el evento, 4 tenían un mínimo menor y se subieron. Los ingredientes por debajo de su mínimo pasan de 65 a 67, así que hay dos nuevos por resurtir. La condición `stock_minimo < n.necesario` evita bajarle el mínimo a un ingrediente que ya lo tenía más alto.
+**Resultado:** de los 10 ingredientes que usa el evento, 4 tenían un mínimo menor y se subieron. Los ingredientes por debajo de su mínimo pasan de 65 a 67, así que hay dos nuevos por resurtir. `stock_minimo < n.necesario` evita bajar un mínimo que ya era más alto.
 
 ### Un `UPDATE` que clasifica con `CASE`
 
-**Situación:** la columna `bar_cocina.estado` debe decir si cada estación está trabajando, y eso depende de si tiene comandas en preparación.
+**Situación:** `bar_cocina.estado` debe decir si hay trabajo, según si hay comandas en preparación.
 
 ```sql
 UPDATE bar_cocina b
@@ -98,13 +96,15 @@ UPDATE bar_cocina b
        END;
 ```
 
-**Resultado:** pasa de 18 ocupadas y 27 desocupadas a 26 ocupadas y 19 desocupadas. En los datos sintéticos este estado se generó sin revisar las comandas, y esta sentencia lo deja de acuerdo con ellas.
+**Resultado:** pasa de 18 ocupadas y 27 desocupadas a 26 ocupadas y 19 desocupadas. Los datos sintéticos generaron el estado sin revisar las comandas; la sentencia lo deja de acuerdo con ellas.
+
+> **Nota (Prácticas 6, 7 y 8).** La sentencia calcula el estado de cada **persona**, aunque la columna dice ser el de la **estación**: con 25 personas en cocina, la cocina quedaba a la vez ocupada y desocupada. Era una dependencia transitiva (`id_usuario → estacion_asignada → estado`), y la migración 004 pasó el estado a la tabla `estacion`. Ver [Normalización, ejercicio 1.3](<../practica6-8/normalizacion.md#13-formas-normales>).
 
 ## 3. Borrados
 
 ### Un `DELETE` con subconsulta
 
-**Situación:** se preparó el borrador `Paquete Navidad 2026` con dos productos, nadie lo contrató y se retira del catálogo. La regla es borrar los paquetes que ningún evento haya acordado.
+**Situación:** el borrador `Paquete Navidad 2026` tiene dos productos y nadie lo contrató. Borramos los paquetes que ningún evento haya acordado.
 
 ```sql
 DELETE FROM paquete p
@@ -118,7 +118,7 @@ RETURNING p.numero_paquete, p.detalles;
 | `paquete_producto` | 102 | 100 | `fk_paquete_producto_paquete` es `CASCADE`: su contenido no tiene sentido sin el paquete |
 | `acuerdo` | 634 | 634 | No había ninguno que apuntara al borrador |
 
-Con un paquete que sí se contrató, el gestor no lo permite, porque `fk_acuerdo_paquete` es `RESTRICT`:
+Con un paquete contratado, el gestor no lo permite porque `fk_acuerdo_paquete` es `RESTRICT`:
 
 ```text
 DELETE FROM paquete WHERE numero_paquete = 12;
@@ -128,13 +128,13 @@ DETAIL:  Key (numero_paquete)=(12) is still referenced from table "acuerdo".
 
 ### Un borrado lógico
 
-**Situación:** un cliente de la cuenta 231-1 ya no quiere sus burritos y el cajero cancela la comanda. La comanda no desaparece: cambia a `cancelada` y queda registrado quién la canceló.
+**Situación:** un cliente de la cuenta 231-1 ya no quiere sus burritos y el cajero cancela la comanda. No desaparece: cambia a `cancelada` y queda quién la canceló.
 
 ```sql
 UPDATE comanda SET estado = 'cancelada', id_cajero_cancela = 176 WHERE id_comanda = 37358;
 ```
 
-No hizo falta agregar una columna como `activo`, porque el modelo ya tiene este borrado lógico: `v_cuenta` no suma las comandas canceladas y `ck_comanda_cancelacion` exige que toda cancelación tenga cajero.
+No agregamos una columna `activo`: el modelo ya tiene el borrado lógico. `v_cuenta` no suma las canceladas y `ck_comanda_cancelacion` exige cajero en toda cancelación.
 
 | Forma de quitarla | Total de la cuenta | ¿Sigue la comanda? | ¿Se sabe quién y qué? |
 | :-- | --: | :--: | :--: |
@@ -142,14 +142,14 @@ No hizo falta agregar una columna como `activo`, porque el modelo ya tiene este 
 | Borrado lógico | 370.00 | Sí | Sí: cajero 176, 120.00 |
 | `DELETE` | 370.00 | No | No |
 
-El total queda igual en las dos formas; la diferencia es lo que se puede responder después. El `DELETE` se probó con `comandas_admin` y se revirtió, porque `comandas_app` no tiene ese permiso:
+El total es igual en las dos formas; cambia lo que se puede responder después. Probamos el `DELETE` con `comandas_admin` y lo revertimos, porque `comandas_app` no tiene ese permiso:
 
 ```text
 DELETE FROM comanda WHERE id_comanda = 37359;
 ERROR:  permission denied for table comanda
 ```
 
-### Cuándo conviene cada uno y qué se pierde al borrar de verdad
+### Cuándo conviene cada uno
 
 | | Borrado real (`DELETE`) | Borrado lógico (cambio de estado) |
 | :-- | :-- | :-- |
@@ -157,11 +157,11 @@ ERROR:  permission denied for table comanda
 | **Lo que pasa después** | El renglón se va, y con `CASCADE` también sus hijos | El renglón sigue y las consultas deben filtrar su estado |
 | **Costo** | No se puede saber qué hubo | La tabla crece y cada consulta debe recordar el filtro |
 
-Al borrar una comanda de verdad se pierde lo siguiente:
+Al borrar una comanda de verdad se pierde:
 
-- **El rastro de la cancelación:** qué se pidió, a qué precio, qué mesero la levantó y qué cajero la canceló. Ese control es la razón por la que en la entrevista los pedidos pasan por caja.
-- **La explicación del inventario:** una comanda cancelada después de prepararse ya gastó sus ingredientes y no los devuelve. Sin ella, ese descuento de stock queda sin causa.
-- **La protección de las claves foráneas:** las acciones del ejercicio 2.2 solo protegen mientras exista el hijo. `fk_comanda_cuenta`, `fk_comanda_producto` y `fk_comanda_mesero` son `RESTRICT`, así que una comanda impide borrar su cuenta, su producto y su mesero. Con el borrado lógico el renglón sigue y los protege:
+- **El rastro:** qué se pidió, a qué precio, qué mesero la levantó y qué cajero la canceló. Por eso en la entrevista los pedidos pasan por caja.
+- **La explicación del inventario:** una comanda cancelada después de prepararse ya gastó sus ingredientes. Sin ella, ese descuento queda sin causa.
+- **La protección de las claves foráneas:** `fk_comanda_cuenta`, `fk_comanda_producto` y `fk_comanda_mesero` son `RESTRICT` (ejercicio 2.2), así que una comanda impide borrar su cuenta, su producto y su mesero, pero solo mientras exista. Con el borrado lógico sigue ahí:
 
 ```text
 DELETE FROM cuenta WHERE numero_evento = 231 AND secuencial = 1;
@@ -169,13 +169,13 @@ ERROR:  update or delete on table "cuenta" violates foreign key constraint "fk_c
 DETAIL:  Key (numero_evento, secuencial)=(231, 1) is still referenced from table "comanda".
 ```
 
-El mismo razonamiento explica el paquete: se puede borrar porque ningún `acuerdo` lo usa, y su contenido se va con él porque `CASCADE` indica que ese contenido solo existe como parte del paquete.
+Lo mismo pasa con el paquete: se borra porque ningún `acuerdo` lo usa, y su contenido se va con él porque solo existe como parte del paquete.
 
 ## 4. Transacción con punto de recuperación
 
-**Situación:** en la cuenta 231-20 (mesa 11, mesero 65) quedan dos comandas por entregar y un saldo de 110.00. El cajero entrega, cobra 130.00 en efectivo con 20.00 de propina y cierra la cuenta. Toca tres tablas: `comanda`, `pago` y `cuenta`. Debe quedar entera o no quedar: una cuenta no puede cerrarse sin su pago.
+**Situación:** en la cuenta 231-20 (mesa 11, mesero 65) quedan dos comandas por entregar y un saldo de 110.00. El cajero entrega, cobra 130.00 en efectivo con 20.00 de propina y cierra la cuenta. Toca `comanda`, `pago` y `cuenta`, y debe quedar entera o no quedar: una cuenta no puede cerrarse sin su pago.
 
-Al capturar el pago, el cajero le asigna la propina al mesero 24, que no atiende esa mesa. Solo se deshace el pago; la entrega de las comandas ya estaba bien.
+Al capturar el pago, el cajero le asigna la propina al mesero 24, que no atiende esa mesa. Solo deshacemos el pago; la entrega de las comandas ya estaba bien.
 
 ```sql
 BEGIN;
@@ -206,13 +206,13 @@ COMMIT;
 | Después de `ROLLBACK TO` | 2 de 2 | 0 | abierta |
 | Después de `COMMIT` | 2 de 2 | 1 (propina del mesero 65) | cerrada |
 
-El saldo pasa de 110.00 a 0.00, porque el pago cubre 130.00 menos 20.00 de propina, que no cuenta como consumo. El orden importa: `tg_cuenta_cierre` no deja cerrar una cuenta con comandas sin terminar o con saldo.
+El saldo pasa de 110.00 a 0.00: el pago de 130.00 menos 20.00 de propina, que no cuenta como consumo. El orden importa porque `tg_cuenta_cierre` no deja cerrar una cuenta con comandas sin terminar o con saldo.
 
 ## 5. Transacción que falla a la mitad
 
-**Situación:** la cuenta 231-2 pide un café y cinco aguas minerales de 2 L, todo directo a preparación. Cada producto es una comanda y al entrar a preparación descuenta su receta. Quedan 4.575 aguas: después de la cuarta quedan 0.575 y la quinta ya no alcanza.
+**Situación:** la cuenta 231-2 pide un café y cinco aguas minerales de 2 L, directo a preparación. Cada producto es una comanda y al entrar a preparación descuenta su receta. Quedan 4.575 aguas: tras la cuarta quedan 0.575 y la quinta no alcanza.
 
-La regla es que el stock nunca quede negativo. La vigila el disparador `tg_comanda_stock`, que rechaza con el código de violación de `CHECK` (`check_violation`), y el `CHECK` `ck_ingrediente_stock` la respalda.
+El stock nunca debe quedar negativo. Lo vigila el disparador `tg_comanda_stock`, que rechaza con `check_violation`, y lo respalda el `CHECK` `ck_ingrediente_stock`.
 
 ```sql
 BEGIN;
@@ -235,14 +235,14 @@ HINT:  Resurta el ingrediente o cancele la comanda.
 CONTEXT:  PL/pgSQL function descontar_stock() line 22 at RAISE
 ```
 
-Después del error, el gestor no acepta nada más hasta que termine la transacción:
+Tras el error, el gestor no acepta nada hasta que termine la transacción:
 
 ```text
 SELECT count(*) FROM comanda;
 ERROR:  current transaction is aborted, commands ignored until end of transaction block
 ```
 
-La comprobación de que la base quedó como estaba:
+Comprobamos que la base quedó como estaba:
 
 | Momento | Comandas | Café molido (g) | Agua mineral de 2 L (piezas) |
 | :-- | --: | --: | --: |
@@ -250,4 +250,4 @@ La comprobación de que la base quedó como estaba:
 | Después del café | 37,529 | 62.500 | 4.575 |
 | Después de `ROLLBACK` | 37,528 | 72.500 | 4.575 |
 
-También se revirtieron el café, que ya se había descontado, y las aguas que sí alcanzaban: en el pedido no se entrega una parte. El script lo comprueba con `ASSERT` y termina con error si algo no coincide. Lo único que no regresa es el contador de `id_comanda`: las secuencias no se revierten, así que los números que se gastaron quedan como un hueco.
+Se revirtieron también el café, ya descontado, y las aguas que sí alcanzaban: el pedido no se entrega a medias. El script lo comprueba con `ASSERT` y termina con error si algo no coincide. Lo único que no regresa es el contador de `id_comanda`: las secuencias no se revierten y los números gastados quedan como hueco.

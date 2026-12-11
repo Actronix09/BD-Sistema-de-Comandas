@@ -36,7 +36,14 @@
 
 ---
 
-En el siguiente repositorio se presenta el trabajo de investigación y desarrollo correspondiente a las prácticas de la asignatura de *Bases de Datos*.
+En este repositorio están las prácticas de *Bases de Datos*. A lo largo de ellas diseñamos la base de un **sistema de comandas para un salón de eventos**: los meseros levantan los pedidos de cada mesa, la cocina y el bar los preparan, y el cajero cobra cada cuenta, incluidos los paquetes contratados con anticipación. Empezamos con una entrevista al cliente, pasamos por el modelo entidad-relación extendido y el modelo relacional, y terminamos con una base en PostgreSQL poblada, normalizada y consultada en álgebra relacional.
+
+Cada práctica tiene su sección abajo, con una tabla que enlaza a sus documentos, scripts y evidencias. Todo está ordenado por tipo y luego por práctica:
+
+- `docs/practicaN/`: los documentos que se califican.
+- `sql/practicaN/`: los scripts. El esquema y las migraciones están en `sql/esquema.sql` y `sql/migraciones/`.
+- `evidencias/practicaN/`: las salidas y capturas que devolvió la base.
+- `modelo/`: los diagramas.
 
 ## Índice
 
@@ -129,7 +136,6 @@ Los mismos documentos en Markdown, por sección:
   - [Reconsideración de requisitos](<docs/practica2/ModeloEntidadRelaciónExtendido.md#reconsideración-de-requisitos>)
   - [Relaciones](<docs/practica2/ModeloEntidadRelaciónExtendido.md#relaciones>)
   - [Restricciones](<docs/practica2/ModeloEntidadRelaciónExtendido.md#restricciones>)
-  - [Conceptos del modelo extendido que el caso no necesita](<docs/practica2/ModeloEntidadRelaciónExtendido.md#conceptos-del-modelo-extendido-que-el-caso-no-necesita>)
   - [Modelo en notación de Peter Chen](<docs/practica2/ModeloEntidadRelaciónExtendido.md#modelo-en-notación-de-peter-chen>)
   - [Justificación](<docs/practica2/ModeloEntidadRelaciónExtendido.md#justificación>)
 
@@ -302,18 +308,18 @@ make -C sql experimento-samy
 
 ## Prácticas 6, 7 y 8. Normalización, álgebra relacional y contenedor
 
-> **En desarrollo.** Se entregan juntas el miércoles 2 de diciembre de 2026, en la rama `practica6-8`. Esta tabla se llena conforme se terminan los ejercicios.
+> **En desarrollo** en la rama `practica6-8`.
 
 | Parte | Entregable | Estado |
 | :-- | :-- | :-- |
-| Dependencias funcionales y normalización | `normalizacion.md`: pautas informales, conjunto $F$ con su regla del negocio, cierres, claves candidatas, conjunto mínimo, formas normales y descomposiciones | Pendiente |
-| Migración de normalización | `sql/migraciones/004-…`, que mueve los renglones con `INSERT … SELECT` sobre la base poblada | Pendiente |
-| Almacén y formas normales | `almacen-y-formas-normales.md`: formas normales de las dimensiones de Sismos y cuándo conviene desnormalizar | Pendiente |
-| Datos en RelaX | `relax/exportar-grupo.*` y `relax/grupo.txt`, generados desde la base | Pendiente |
-| Consultas en álgebra relacional | `algebra.md` y `consultas/`: selección, proyección, conjuntos, producto, reuniones, agrupación y división, con su SQL y captura de RelaX | Pendiente |
-| Álgebra del proyecto asignado | Tres consultas de Sismos con su expresión y su árbol | Pendiente |
-| Contenedor | `compose.yaml` que levanta el gestor, migra y corre las consultas con un solo comando, con su README en inglés | Pendiente |
-| Trabajo por integrante | `integrantes/<Nombre>.md`: tres consultas propias y una descomposición explicada | Pendiente |
+| Normalización | [`normalizacion.md`](<docs/practica6-8/normalizacion.md>): pautas de diseño, dependencias funcionales con su regla del negocio, claves candidatas, conjunto mínimo y formas normales | 1.1 a 1.3 listos; falta comparar $F$ con otro equipo |
+| Migración de normalización | [`004-estacion.sql`](<sql/migraciones/004-estacion.sql>): saca el estado de la estación de `bar_cocina` a la tabla `estacion` ([evidencia](<evidencias/practica6-8/1.3-migracion-004.txt>)) | Lista, con el [diagrama](<modelo/diagrama-relacional.svg>) actualizado |
+| Almacén y formas normales | [`normalizacion.md`](https://github.com/Actronix09/fuentes-alternas/blob/practica6-8/sismos-usgs/practicas-6-8/normalizacion.md) en fuentes alternas: formas normales de las dimensiones de Sismos y cuándo conviene desnormalizar | Listo; falta aterrizar la desnormalización en el sistema de comandas |
+| Datos en RelaX | [`exportar-grupo.sh`](<sql/practica6-8/relax/exportar-grupo.sh>) genera [`grupo.txt`](<sql/practica6-8/relax/grupo.txt>) desde la base ([2.1](<docs/practica6-8/algebra.md#21-los-datos-en-relax>)) | Listo |
+| Consultas en álgebra | [`algebra.md`](<docs/practica6-8/algebra.md#22-consultas-en-álgebra>) y [`consultas/`](<sql/practica6-8/consultas/>): 13 consultas con su árbol de RelaX y su SQL, que devuelven las mismas filas ([evidencia](<evidencias/practica6-8/2.2-comprobacion.txt>)) | Listo |
+| Álgebra del proyecto asignado | [`consultas-sistema.md`](https://github.com/Actronix09/fuentes-alternas/blob/practica6-8/sismos-usgs/practicas-6-8/consultas-sistema.md) en fuentes alternas: tres consultas de Sismos con su expresión, su árbol y su SQL ([resultados](https://github.com/Actronix09/fuentes-alternas/blob/practica6-8/sismos-usgs/practicas-6-8/evidencia/resultados-sistema.txt)) | Listo |
+| Contenedor | [`entorno/practica6-8/`](<entorno/practica6-8/README.md>): `docker compose -f entorno/practica6-8/compose.yaml up --exit-code-from consultas` arma la base normalizada (la 004 al final, sobre la base poblada), regenera el grupo de RelaX y corre las 13 consultas ([salida](<evidencias/practica6-8/4-contenedor.txt>)) | Listo; falta la prueba de Samy en un clon limpio |
+| Trabajo por integrante | Tres consultas propias y una descomposición explicada por cada integrante | Pendiente |
 
 ## Documento de desarrollo
 

@@ -1,6 +1,6 @@
 # Esquema Relacional, DDL Ejecutado y Diccionario
 
-En este documento se presenta el resultado de la transformación del modelo EER del sistema de comandas: el esquema relacional completo, el script `esquema.sql` ejecutado sobre la base creada en la Parte 1, los `INSERT` que el gestor rechaza, el diagrama relacional y la verificación de que el significado del modelo se preservó.
+Aquí queda el resultado de transformar el modelo EER del sistema de comandas: el esquema relacional, el script `esquema.sql` ejecutado sobre la base de la Parte 1, los `INSERT` que el gestor rechaza, el diagrama relacional y la comprobación de que el modelo conserva su significado.
 
 ---
 
@@ -8,7 +8,7 @@ En este documento se presenta el resultado de la transformación del modelo EER 
 
 **Base de datos:** `comandas` en el contenedor `practica1-postgres` (PostgreSQL 16.4), ver [Entorno de la Práctica 3](<EntornoPractica3.md>)
 
-**Contenido:** 6.1 Esquema completo · 6.2 Script de definición de datos y evidencia · 6.3 Diagrama relacional · 6.4 [Diccionario de datos](<DiccionarioDeDatos.md>) · 6.5 Preservación del significado
+**Contenido:** 6.1 Esquema completo · 6.2 Script de definición de datos · 6.3 Diagrama relacional · 6.4 [Diccionario de datos](<DiccionarioDeDatos.md>) · 6.5 Preservación del significado
 
 **Archivos:**
 
@@ -24,7 +24,7 @@ En este documento se presenta el resultado de la transformación del modelo EER 
 
 ## 6.1 Esquema completo
 
-Notación: clave primaria <ins>subrayada</ins>, clave foránea en *cursiva* y ⚙ para las columnas generadas por el gestor. La regla que origina cada tabla está en [Reglas de Transformación](<ReglasDeTransformacion.md#tablas-resultantes>).
+Clave primaria <ins>subrayada</ins>, clave foránea en *cursiva* y ⚙ para las columnas que genera el gestor. La regla que origina cada tabla está en [Reglas de Transformación](<ReglasDeTransformacion.md#tablas-resultantes>).
 
 ### Tablas, columnas y tipos
 
@@ -34,7 +34,8 @@ Notación: clave primaria <ins>subrayada</ins>, clave foránea en *cursiva* y �
 | **evento_organizador** | *<ins>numero_evento</ins>* `INTEGER`, <ins>organizador</ins> `VARCHAR(120)` |
 | **usuario** | <ins>id_usuario</ins> `INTEGER`, nombre `VARCHAR(120)`, usuario `VARCHAR(40)`, fecha_nacimiento `DATE`, fecha_nacimiento_dia ⚙ `SMALLINT`, fecha_nacimiento_mes ⚙ `SMALLINT`, fecha_nacimiento_anio ⚙ `SMALLINT`, contrasena_hash `VARCHAR(255)`, rol `VARCHAR(12)` |
 | **mesero** | *<ins>id_usuario</ins>* `INTEGER`, *rol* `VARCHAR(12)`, turno_asignado `VARCHAR(12)` |
-| **bar_cocina** | *<ins>id_usuario</ins>* `INTEGER`, *rol* `VARCHAR(12)`, estado `VARCHAR(10)`, estacion_asignada `VARCHAR(6)` |
+| **bar_cocina** | *<ins>id_usuario</ins>* `INTEGER`, *rol* `VARCHAR(12)`, *estacion_asignada* `VARCHAR(6)` |
+| **estacion** | <ins>estacion</ins> `VARCHAR(6)`, estado `VARCHAR(10)` |
 | **cajero_admin** | *<ins>id_usuario</ins>* `INTEGER`, *rol* `VARCHAR(12)`, nivel_acceso `VARCHAR(13)`, caja_asignada `SMALLINT` |
 | **mesa** | *<ins>numero_evento</ins>* `INTEGER`, <ins>numero_mesa</ins> `SMALLINT`, *id_mesero* `INTEGER` |
 | **cuenta** | *<ins>numero_evento</ins>* `INTEGER`, <ins>secuencial</ins> `SMALLINT`, *numero_mesa* `SMALLINT`, nombre `VARCHAR(60)`, folio ⚙ `VARCHAR(30)`, estado `VARCHAR(8)` |
@@ -50,7 +51,7 @@ Notación: clave primaria <ins>subrayada</ins>, clave foránea en *cursiva* y �
 
 ### Claves foráneas y acciones referenciales
 
-Las 26 claves foráneas del esquema, tal como quedaron registradas en el catálogo del gestor (las 25 de la Práctica 3 y la de la migración 003):
+Son 27 claves foráneas, tal como están en el catálogo del gestor: las 25 de la Práctica 3, la de la migración 003 y la de la migración 004.
 
 | # | Restricción | Tabla | Columnas | Referencia | ON DELETE | ON UPDATE |
 | :--: | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -80,8 +81,11 @@ Las 26 claves foráneas del esquema, tal como quedaron registradas en el catálo
 | 24 | `fk_pago_mesero_propina` | pago | id_mesero_propina | mesero (id_usuario) | RESTRICT | RESTRICT |
 | 25 | `fk_anticipo_evento` | anticipo | numero_evento | evento (numero_evento) | RESTRICT | CASCADE |
 | 26 | `fk_evento_cuenta_anfitrion` | evento | numero_evento, secuencial_anfitrion | cuenta (numero_evento, secuencial) | RESTRICT | RESTRICT |
+| 27 | `fk_bar_cocina_estacion` | bar_cocina | estacion_asignada | estacion (estacion) | RESTRICT | CASCADE |
 
-La 26 la agrega la migración 003 (cobro de los paquetes): la cuenta del anfitrión es una cuenta del mismo evento, y por eso la clave foránea es compuesta. Es opcional (`secuencial_anfitrion` admite NULL), así que no hace falta para crear un evento, cuando todavía no tiene cuentas.
+La 26 la agrega la migración 003 (cobro de los paquetes): la cuenta del anfitrión es una cuenta del mismo evento, por eso la clave foránea es compuesta. Es opcional (`secuencial_anfitrion` admite NULL), así que un evento recién creado, sin cuentas, no la necesita.
+
+La 27 la agrega la migración 004 (normalización, Prácticas 6, 7 y 8): el estado de la estación salió de `bar_cocina` a la tabla `estacion`, y cada persona apunta a la estación en la que trabaja. El análisis está en [Normalización, ejercicio 1.3](<../practica6-8/normalizacion.md#13-formas-normales>).
 
 El criterio de cada acción está en [Reglas de Transformación — Acciones referenciales](<ReglasDeTransformacion.md#acciones-referenciales>).
 
@@ -108,7 +112,9 @@ El criterio de cada acción está en [Reglas de Transformación — Acciones ref
 | anticipo | 1 | 1 | 0 | 1 | 3 columnas generadas |
 | **Total** | **17** | **25** | **4** | **34** | |
 
-Además de las restricciones, el esquema incluye:
+La tabla cuenta las de la Práctica 3. Con la migración 004, `bar_cocina` queda con 2 FK y 2 CHECK (se fue `ck_bar_cocina_estado`), y se agrega `estacion` con 1 PK y 2 CHECK.
+
+Además, el esquema trae:
 
 | Objeto | Cantidad | Para qué |
 | :-- | :--: | :-- |
@@ -122,7 +128,7 @@ Además de las restricciones, el esquema incluye:
 
 ## 6.2 Script de definición de datos
 
-El archivo [`sql/esquema.sql`](<../../sql/esquema.sql>) sigue la estructura que pide la práctica: cada tabla se declara con sus columnas y tipos, y las claves y restricciones van con nombre propio (`CONSTRAINT pk_…`, `fk_…`, `uq_…`, `ck_…`) para que los mensajes de error digan exactamente qué regla se violó. Por ejemplo, la entidad débil Mesa:
+En [`sql/esquema.sql`](<../../sql/esquema.sql>) cada tabla lleva sus columnas y tipos, y las restricciones van con nombre propio (`CONSTRAINT pk_…`, `fk_…`, `uq_…`, `ck_…`) para que el mensaje de error diga qué regla se violó. Por ejemplo, la entidad débil Mesa:
 
 ```sql
 CREATE TABLE mesa (
@@ -142,11 +148,11 @@ CREATE TABLE mesa (
 );
 ```
 
-El script está organizado en ocho secciones: evento, jerarquía de usuario, entidades débiles, catálogo, operación, índices, vistas de atributos derivados y comentarios del diccionario. Todo va dentro de una transacción (`BEGIN` … `COMMIT`): si cualquier instrucción falla, no se crea nada y la base queda vacía.
+El script tiene ocho secciones: evento, jerarquía de usuario, entidades débiles, catálogo, operación, índices, vistas de atributos derivados y comentarios del diccionario. Todo va en una transacción (`BEGIN` … `COMMIT`): si algo falla, no se crea nada.
 
 ### Ejecución
 
-Se ejecutó sobre la base `comandas`, vacía, creada en la Parte 1. `ON_ERROR_STOP=1` hace que `psql` se detenga en el primer error y termine con un código distinto de cero, así que un código de salida 0 significa que no hubo ningún error:
+Lo ejecutamos sobre la base `comandas`, vacía, de la Parte 1. Con `ON_ERROR_STOP=1`, `psql` se detiene en el primer error y sale con código distinto de cero, así que el código 0 significa que no hubo errores:
 
 ```bash
 docker cp sql/esquema.sql practica1-postgres:/tmp/esquema.sql
@@ -221,11 +227,11 @@ docker exec practica1-postgres psql -U pg-practica1 -d comandas -c '\dt' -c '\dv
 
 ### Datos de ejemplo
 
-Para que los rechazos se puedan probar hacen falta filas válidas contra las cuales chocar. [`sql/datos-ejemplo.sql`](<../../sql/datos-ejemplo.sql>) carga el evento 17 (una boda de 180 invitados) con dos organizadores, tres mesas, tres cuentas, dos paquetes acordados, cinco comandas en estados distintos, un pago con propina y el inventario: ocho ingredientes con su stock y la receta de cada uno de los cuatro productos. Se ejecutó también con `ON_ERROR_STOP=1` y terminó con código 0.
+Para probar los rechazos hacen falta filas válidas contra las cuales chocar. [`sql/datos-ejemplo.sql`](<../../sql/datos-ejemplo.sql>) carga el evento 17 (una boda de 180 invitados) con dos organizadores, tres mesas, tres cuentas, dos paquetes acordados, cinco comandas en estados distintos, un pago con propina y el inventario: ocho ingredientes con su stock y la receta de cada uno de los cuatro productos. También salió con código 0 usando `ON_ERROR_STOP=1`.
 
 ![Carga de datos-ejemplo.sql: los INSERT dentro de la transacción, el COMMIT y el código de salida 0](<../../evidencias/practica3/parte6/03 - Carga de datos de ejemplo.png>)
 
-Con esos datos, las vistas calculan los atributos derivados y las columnas generadas se llenan solas:
+Con esos datos, las vistas calculan los derivados y las columnas generadas se llenan solas:
 
 | Consulta | Resultado |
 | :-- | :-- |
@@ -239,7 +245,7 @@ Con esos datos, las vistas calculan los atributos derivados y las columnas gener
 
 ### Instrucciones rechazadas por el gestor
 
-[`sql/inserts-rechazados.sql`](<../../sql/inserts-rechazados.sql>) contiene 20 instrucciones; cada una viola una restricción distinta. Se ejecuta **sin** `ON_ERROR_STOP` para que cada error se muestre y se siga con la siguiente:
+[`sql/inserts-rechazados.sql`](<../../sql/inserts-rechazados.sql>) tiene 20 instrucciones, cada una con una violación distinta. La corremos **sin** `ON_ERROR_STOP` para ver cada error y seguir con la siguiente:
 
 ```bash
 docker exec practica1-postgres psql -U pg-practica1 -d comandas -f /tmp/inserts-rechazados.sql
@@ -247,7 +253,7 @@ docker exec practica1-postgres psql -U pg-practica1 -d comandas -f /tmp/inserts-
 
 ![Ejecución de inserts-rechazados.sql con los 20 mensajes de error del gestor](<../../evidencias/practica3/parte6/04 - INSERT rechazados.png>)
 
-Las 20 fueron rechazadas. Los cuatro casos centrales del modelo:
+El gestor rechazó las 20. Estos son los cuatro casos centrales:
 
 **1. Mesa de un evento que no existe**: la entidad débil no puede existir sin su propietaria (Regla 8).
 
@@ -294,7 +300,7 @@ ERROR:  no hay stock suficiente de "Refresco de cola light 355 ml" para preparar
 HINT:  Resurta el ingrediente o cancele la comanda.
 ```
 
-Las 20 instrucciones y la restricción que las detuvo:
+Las 20 y la restricción que detuvo a cada una:
 
 | # | Instrucción | Restricción que la rechaza | Regla que protege |
 | :--: | :-- | :-- | :-- |
@@ -319,7 +325,7 @@ Las 20 instrucciones y la restricción que las detuvo:
 | 19 | Cuenta con el nombre en blanco | `ck_cuenta_nombre` | El alias de la cuenta no queda vacío |
 | 20 | Cuenta con el mismo nombre que otra abierta en la misma mesa (`novios` contra `Novios`) | `ux_cuenta_nombre_abierta` (índice único parcial) | No hay dos cuentas abiertas con el mismo nombre en una mesa, sin distinguir mayúsculas |
 
-Después de las 20 instrucciones, el conteo de filas es el mismo que dejó `datos-ejemplo.sql`: ninguna fila inválida quedó guardada.
+Después de las 20, el conteo de filas es el mismo que dejó `datos-ejemplo.sql`: no se guardó ninguna fila inválida.
 
 ```
  usuarios | meseros | mesas | cuentas | comandas | pagos | productos | acuerdos | eventos | ingredientes | recetas | stock_parmesano 
@@ -335,14 +341,15 @@ Después de las 20 instrucciones, el conteo de filas es el mismo que dejó `dato
 
 ![Diagrama relacional del sistema de comandas](<../../modelo/diagrama-relacional.svg>)
 
-El diagrama se diseñó a partir del [Diagrama Entidad-Relación Extendido](<../../modelo/diagrama-eer-chen.png>) y del [Inventario del Modelo Entidad-Relación Extendido](<InventarioModeloEER.md>): con el análisis de ambos se determinó la estructura de cada tabla, se escribió en DBML y se dibujó con el plugin *DBML ER Diagrams*.
+Partimos del [Diagrama Entidad-Relación Extendido](<../../modelo/diagrama-eer-chen.png>) y del [Inventario del Modelo Entidad-Relación Extendido](<InventarioModeloEER.md>) para definir cada tabla, la escribimos en DBML y la dibujamos con el plugin *DBML ER Diagrams*.
 
 - Cada línea une una clave foránea con la clave primaria que referencia y toma el color de la tabla a la que apunta. Las cardinalidades van en notación pata de gallo y salen del modelo EER (relaciones R1 a R17 del [Inventario del Modelo EER](<InventarioModeloEER.md>)): en cada extremo, la marca pegada a la tabla es el máximo (pata de gallo = muchos, barra = uno) y la que sigue es el mínimo (círculo = cero, barra = uno). Por ejemplo, entre `evento` y `mesa` va `||` junto a evento y `|<` junto a mesa: cada mesa es de un solo evento y todo evento tiene al menos una mesa. Algunos de esos mínimos de 1 no los hace cumplir el gestor; están en 6.5.
 - Cuando dos claves foráneas con cardinalidades distintas llegan a la misma columna (`mesero.id_usuario`, `cajero_admin.id_usuario` y `producto.id_producto`), cada una entra a una altura distinta de la fila para que sus marcas no se encimen.
 - 🔑 marca la clave primaria de una sola columna, 🔗 las claves foráneas y `NN` las columnas `NOT NULL`. Las claves primarias compuestas (`mesa`, `cuenta`, `receta`, `acuerdo`, `paquete_producto` y `evento_organizador`) no llevan 🔑 porque el plugin solo marca las de una columna; están en 6.1.
 - Las FK compuestas se dibujan desde la columna que las distingue: `numero_mesa` en `cuenta`, `secuencial` en `comanda` y `pago`, `secuencial_anfitrion` en `evento`, e `id_usuario` en los subtipos, aunque su FK sea `(id_usuario, rol)`. Las de los subtipos son uno a uno y no llevan pata de gallo; la del anfitrión es cero o uno en los dos extremos (un evento tiene a lo más una cuenta del anfitrión).
-- Los tipos son los del esquema con las migraciones: los montos usan el dominio `dinero` (`NUMERIC(10,2)`) y las existencias y porciones el dominio `cantidad` (`NUMERIC(10,3)`), los dos de la migración 001. Dos tipos no caben en el ancho fijo de las tablas: `producto.id_producto_principal` aparece como `int` (es `INTEGER`) y `evento.secuencial_anfitrion` como `int2` (es `SMALLINT`).
-- El diagrama ya incluye la migración 003 (cobro de los paquetes): `acuerdo.modo_cobro`, `comanda.tipo_cobro`, `evento.secuencial_anfitrion` y la FK 26 hacia la cuenta del anfitrión.
+- La especialización de Usuario se dibuja como en el EER de Chen: las líneas de los tres subtipos se juntan en un círculo con «d» (disjunta), un arco las cruza y abre hacia `usuario` (cada subtipo es un subconjunto de los usuarios), y la línea gruesa que llega a `usuario` dice que es total: toda persona del personal tiene un subtipo.
+- Los tipos son los del esquema con las migraciones: los montos usan el dominio `dinero` (`NUMERIC(10,2)`) y las existencias y porciones el dominio `cantidad` (`NUMERIC(10,3)`), los dos de la migración 001. Tres tipos no caben en el ancho fijo de las tablas: `producto.id_producto_principal` aparece como `int` (es `INTEGER`), `evento.secuencial_anfitrion` como `int2` (es `SMALLINT`) y `bar_cocina.estacion_asignada` como `varchar` (es `VARCHAR(6)`).
+- El diagrama incluye las migraciones 003 y 004: `acuerdo.modo_cobro`, `comanda.tipo_cobro`, `evento.secuencial_anfitrion` y la FK 26 hacia la cuenta del anfitrión, y la tabla `estacion` con la FK 27 desde `bar_cocina`, que ya no tiene la columna `estado`.
 - Las columnas generadas (los componentes de fecha y hora y `cuenta.folio`) aparecen como columnas normales; en 6.1 van marcadas con ⚙.
 - Las tablas se agrupan por área: arriba el catálogo y el inventario (ingrediente, receta, producto y paquete); a la izquierda el evento con sus organizadores, anticipos y cuentas; al centro mesa, acuerdo, comanda y pago; a la derecha la jerarquía de Usuario.
 
@@ -350,7 +357,7 @@ El diagrama se diseñó a partir del [Diagrama Entidad-Relación Extendido](<../
 
 ## 6.4 Diccionario de datos
 
-Está en un documento aparte por su tamaño: [Diccionario de Datos](<DiccionarioDeDatos.md>). Documenta las 100 columnas de las 17 tablas con tabla, columna, tipo, restricciones y descripción, más las columnas calculadas de las seis vistas. Se generó desde el catálogo, y las descripciones son los `COMMENT ON COLUMN` del propio `esquema.sql`, así que cualquiera puede consultarlas también desde el gestor:
+Va aparte por su tamaño: [Diccionario de Datos](<DiccionarioDeDatos.md>). Documenta las 101 columnas de las 18 tablas (las 17 de la Práctica 3 y `estacion`, de la migración 004) con tipo, restricciones y descripción, más las columnas calculadas de las seis vistas. Lo generamos desde el catálogo y las descripciones son los `COMMENT ON COLUMN` de `esquema.sql`, así que también se consultan desde el gestor:
 
 ```sql
 SELECT column_name, col_description('comanda'::regclass, ordinal_position)
@@ -362,7 +369,7 @@ WHERE table_name = 'comanda';
 
 ## 6.5 Preservación del significado
 
-Se revisa el esquema contra el [Inventario del Modelo EER](<InventarioModeloEER.md>), elemento por elemento.
+Revisamos el esquema contra el [Inventario del Modelo EER](<InventarioModeloEER.md>), elemento por elemento.
 
 ### Entidades
 
@@ -386,7 +393,7 @@ Las 8 entidades fuertes, las 2 débiles y los 3 subtipos tienen su tabla.
 
 ### Relaciones y cardinalidades
 
-En el modelo relacional la cardinalidad no se dibuja: se expresa con restricciones. El **máximo 1** de un lado queda en dónde vive la clave foránea (una columna guarda un solo valor), el **máximo N** en que esa columna no es `UNIQUE`, y el **mínimo** en `NOT NULL` (mínimo 1) o en que admita nulos (mínimo 0).
+En el relacional la cardinalidad se expresa con restricciones: el **máximo 1** queda en dónde vive la clave foránea, el **máximo N** en que esa columna no es `UNIQUE`, y el **mínimo** en `NOT NULL` (1) o en que admita nulos (0).
 
 | # | Relación | Cardinalidad EER | Cómo quedó en el esquema | ¿Se conserva? |
 | :--: | :-- | :-- | :-- | :--: |
@@ -408,9 +415,9 @@ En el modelo relacional la cardinalidad no se dibuja: se expresa con restriccion
 | R16 | *Acuerda* | Evento, Paquete, Producto (0,N) | Tabla `acuerdo`, PK de las tres claves, con `cantidad_acordada` | ✓ |
 | R17 | *Receta* | Producto (1,N) · Ingrediente (0,N) | Tabla `receta`, PK de las dos claves, con `cantidad_por_porcion` | ✓ \* |
 
-Las 17 relaciones están en el esquema, y las 25 claves foráneas que salen de ellas se explican completas: 2 de las relaciones identificadoras, 12 de las uno a muchos, 2 de *Incluye*, 2 de *Receta*, 3 de *Acuerda*, 1 del atributo multivaluado y 3 de los subtipos. La 26 no sale del modelo EER: la agregó la migración 003 para la cuenta del anfitrión.
+Las 17 relaciones están en el esquema y explican las 25 claves foráneas: 2 de las relaciones identificadoras, 12 de las uno a muchos, 2 de *Incluye*, 2 de *Receta*, 3 de *Acuerda*, 1 del atributo multivaluado y 3 de los subtipos. La 26 no sale del EER: es la de la migración 003 para la cuenta del anfitrión.
 
-\* En tres relaciones, el **mínimo 1 del lado uno** no se hace cumplir en el gestor: que todo evento tenga al menos una mesa, que todo paquete incluya al menos un producto y que todo producto lleve al menos un ingrediente. Las tres se dejaron fuera a propósito y la razón está en [Lo que el esquema no puede garantizar](<ReglasDeTransformacion.md#lo-que-el-esquema-no-puede-garantizar>).
+\* En tres relaciones, el **mínimo 1 del lado uno** no se hace cumplir en el gestor: que todo evento tenga al menos una mesa, que todo paquete incluya al menos un producto y que todo producto lleve al menos un ingrediente. Las dejamos fuera a propósito; la razón está en [Lo que el esquema no puede garantizar](<ReglasDeTransformacion.md#lo-que-el-esquema-no-puede-garantizar>).
 
 ### Atributos
 
@@ -455,12 +462,12 @@ Las 17 relaciones están en el esquema, y las 25 claves foráneas que salen de e
 
 ### Lo que no se preservó
 
-Solo una regla del modelo EER se pierde en el esquema: **cambiar el rol de un usuario conservando lo que registró con el rol anterior**. La disyunción declarativa lo impide (se intentó `UPDATE usuario SET rol = 'cajero_admin' WHERE id_usuario = 2` y el gestor lo rechazó por `fk_mesero_usuario`). Se aceptó esa pérdida para conservar la separación de responsabilidades, y la alternativa, una tabla de historial de roles, quedó documentada en [Reglas de Transformación](<ReglasDeTransformacion.md#lo-que-se-sacrifica-el-cambio-de-rol>).
+Solo se pierde una regla del EER: **cambiar el rol de un usuario conservando lo que registró con el rol anterior**. La disyunción declarativa lo impide: probamos `UPDATE usuario SET rol = 'cajero_admin' WHERE id_usuario = 2` y el gestor lo rechazó por `fk_mesero_usuario`. Aceptamos la pérdida para conservar la separación de responsabilidades; la alternativa, una tabla de historial de roles, está en [Reglas de Transformación](<ReglasDeTransformacion.md#lo-que-se-sacrifica-el-cambio-de-rol>).
 
 ![Intento de cambiar el rol del usuario 2 a cajero_admin, rechazado por fk_mesero_usuario](<../../evidencias/practica3/parte6/06 - Cambio de rol rechazado.png>)
 
-### Validaciones de catalogo y operacion
+### Validaciones de catálogo y operación
 
-El precio cobrado siempre se copia del catalogo, aunque el INSERT envie otro importe (prueba valida 1). Los indices `ux_usuario_usuario_minusculas` y `ux_ingrediente_nombre_minusculas` impiden duplicados sin distinguir mayusculas (rechazos 29 y 30).
+El precio cobrado siempre se copia del catálogo, aunque el `INSERT` envíe otro importe (prueba válida 1). Los índices `ux_usuario_usuario_minusculas` y `ux_ingrediente_nombre_minusculas` impiden duplicados sin distinguir mayúsculas (rechazos 29 y 30).
 
-`tg_comanda_evento` impide insertar comandas en eventos finalizados (rechazo 31). La estacion se obtiene de la categoria: bebidas en bar; alimentos y dulceria en cocina, siguiendo los datos de ejemplo. `tg_comanda_estacion` valida la asignacion al insertar y al actualizar trabajador, producto o estado (rechazos 32 a 34).
+`tg_comanda_evento` impide insertar comandas en eventos finalizados (rechazo 31). La estación sale de la categoría: bebidas en bar; alimentos y dulcería en cocina, como en los datos de ejemplo. `tg_comanda_estacion` valida la asignación al insertar y al actualizar trabajador, producto o estado (rechazos 32 a 34).
