@@ -3,11 +3,11 @@
 \section{Diseño lógico}
 \label{sec:diseno-logico}
 
-En esta sección se describe la transformación del modelo entidad-relación extendido en un esquema relacional, trabajada en la Práctica~3. Se presentan el inventario del que partió la transformación, las decisiones de tipos de dato, la forma en que se aplicó cada regla, el esquema resultante y la revisión de que este conserva el significado del modelo.
+En la Práctica~3 convertimos el modelo entidad-relación extendido en un esquema relacional. Aquí contamos de qué inventario partimos, qué tipo de dato le dimos a cada clase de atributo, cómo aplicamos cada regla de transformación, qué esquema salió y cómo comprobamos que conservaba el significado del modelo. Lo que describimos es el esquema tal como lo dejó la Práctica~3; al final de la sección anotamos lo que cambió con las migraciones posteriores.
 
 \subsection{Inventario del modelo extendido}
 
-Antes de aplicar las reglas se levantó un inventario de los elementos del modelo extendido, porque cada tipo de elemento se transforma con una regla distinta y omitir uno habría dejado una parte del negocio sin representar. La Tabla~\ref{tab:inventario} resume ese inventario.
+Antes de transformar nada levantamos un inventario de los elementos del modelo extendido, porque cada tipo se transforma con una regla distinta y olvidar uno habría dejado una parte del salón sin tabla. La Tabla~\ref{tab:inventario} lo resume.
 
 \begin{table}[H]
     \centering
@@ -35,7 +35,7 @@ Antes de aplicar las reglas se levantó un inventario de los elementos del model
 
 \subsection{Tipos de dato}
 
-Para no justificar cada columna por separado, se fijó primero el tipo que recibe cada clase de atributo, como se muestra en la Tabla~\ref{tab:tipos}. El criterio general fue elegir el tipo que valida el dato por sí mismo: un tipo de fecha rechaza el 31 de febrero y un decimal exacto evita que las sumas de dinero acumulen errores de redondeo, como ocurriría con los tipos de punto flotante.
+Para no justificar cada columna por separado, decidimos primero el tipo de cada clase de atributo (Tabla~\ref{tab:tipos}). Elegimos siempre el tipo que valida el dato por sí mismo: una fecha nativa rechaza el 31 de febrero, y un decimal exacto evita que la suma de la cuenta de una boda pierda centavos, como pasaría con punto flotante.
 
 \begin{table}[H]
     \centering
@@ -65,33 +65,33 @@ Para no justificar cada columna por separado, se fijó primero el tipo que recib
 
 \subsection{Aplicación de las reglas de transformación}
 
-La transformación siguió las nueve reglas descritas en el marco teórico \parencite[p.~289]{elmasri_navathe}. En algunos casos fue necesario interpretar la regla para no perder una propiedad del modelo; esas decisiones se explican a continuación.
+Seguimos las nueve reglas del marco teórico \parencite[p.~289]{elmasri_navathe}. En algunos casos tuvimos que interpretarlas para no perder una propiedad del modelo; esas decisiones son las que explicamos.
 
 \subsubsection{Entidades, atributos compuestos y multivaluados}
 
-Las ocho entidades fuertes produjeron ocho tablas, cada una con su identificador como clave primaria. Los cinco atributos compuestos son todos de fecha u hora, y el cliente los consulta por sus componentes; aplicar la regla al pie de la letra, guardando el día, el mes y el año como columnas sueltas, habría permitido guardar fechas imposibles. Por ello, la fecha se guarda con el tipo nativo del gestor, que la valida, y cada componente es una columna generada que el gestor calcula y que nadie puede escribir, de modo que nunca contradice a la fecha. El único atributo multivaluado, los organizadores del evento, se llevó a una tabla propia cuya clave combina el evento y el organizador.
+Las ocho entidades fuertes produjeron ocho tablas, cada una con su identificador como clave primaria. Los cinco atributos compuestos son de fecha u hora, y el cliente los consulta por sus componentes. Aplicar la regla al pie de la letra, con el día, el mes y el año como columnas sueltas, habría permitido guardar un 30 de febrero. Por eso guardamos la fecha con el tipo nativo, que la valida, y cada componente es una columna generada: el gestor la calcula y nadie puede escribirla, así que nunca contradice a la fecha. El único atributo multivaluado, los organizadores del evento, se llevó a una tabla propia cuya clave combina el evento y el organizador.
 
-Los atributos derivados no se guardan, porque una copia de un dato calculado debe mantenerse sincronizada y, si alguna vez no se actualiza, la base tiene dos versiones distintas de lo mismo. En su lugar, se calculan en vistas: el número de mesas del evento, el total acumulado y el saldo de cada cuenta, la edad de cada usuario, las propinas acumuladas de cada mesero y la disponibilidad de cada producto. El precio cobrado de una comanda, en cambio, sí se guarda, porque es el precio que tenía el producto al momento del pedido y no debe cambiar aunque el catálogo cambie después.
+Los atributos derivados no los guardamos: si una copia de un dato calculado no se actualiza, la base queda con dos versiones de lo mismo. Los calculamos en vistas: el número de mesas del evento, el total acumulado y el saldo de cada cuenta, la edad de cada usuario, las propinas acumuladas de cada mesero y la disponibilidad de cada producto. El precio cobrado de una comanda sí se guarda, porque es el que tenía el producto al pedirlo y no debe cambiar si el catálogo sube de precio a media fiesta.
 
 \subsubsection{Relaciones}
 
-Las catorce relaciones uno a muchos se representaron con una clave foránea en la tabla del lado de muchos, y su participación mínima se expresó con \texttt{NOT NULL} cuando es obligatoria. Las dos relaciones muchos a muchos, \textit{Receta} e \textit{Incluye}, produjeron las tablas \texttt{receta} y \texttt{paquete\_producto}, cuyas claves combinan las de las dos entidades y que conservan los atributos de la relación, como la cantidad por porción.
+Las catorce relaciones uno a muchos son una clave foránea en la tabla del lado de muchos, con \texttt{NOT NULL} cuando la participación mínima es obligatoria. Las dos relaciones muchos a muchos, \textit{Receta} e \textit{Incluye}, produjeron las tablas \texttt{receta} y \texttt{paquete\_producto}, cuyas claves combinan las de las dos entidades y que conservan los atributos de la relación, como la cantidad por porción.
 
-La relación ternaria \textit{Acuerda} produjo la tabla \texttt{acuerdo}, cuya clave primaria combina las claves del evento, del paquete y del producto, porque ningún par de ellas determina al tercero. Esta tabla no tiene una clave foránea hacia \texttt{paquete\_producto}: el contenido del paquete es una base y no una lista cerrada, y esa clave haría que el gestor rechazara justamente lo que el negocio permite, acordar en un evento un producto que el paquete no traía.
+La relación ternaria \textit{Acuerda} produjo la tabla \texttt{acuerdo}, cuya clave primaria combina las claves del evento, del paquete y del producto, porque ningún par de ellas determina al tercero. Decidimos que no tuviera clave foránea hacia \texttt{paquete\_producto}: el contenido del paquete es una base y no una lista cerrada, y esa clave haría que el gestor rechazara justo lo que el negocio permite, acordar en un evento un producto que el paquete no traía.
 
 \subsubsection{Entidades débiles}
 
-Mesa y Cuenta dependen del evento por identificación, así que sus tablas llevan una clave primaria compuesta por el número de evento y su clave parcial. De esta forma, la mesa tres de un evento y la de otro son filas distintas, y el gestor rechaza una segunda mesa tres en el mismo evento. Su clave foránea hacia el evento borra en cascada, porque una mesa o una cuenta no tienen sentido sin su evento; sin embargo, esa cascada se detiene si el evento ya tiene comandas, pagos o anticipos, cuyas claves impiden el borrado para conservar el historial del dinero.
+Mesa y Cuenta dependen del evento por identificación, así que sus tablas llevan una clave primaria compuesta por el número de evento y su clave parcial. Así, la mesa tres de una boda y la mesa tres de un XV años son filas distintas, y el gestor rechaza una segunda mesa tres en el mismo evento. La clave foránea hacia el evento borra en cascada, porque una mesa o una cuenta no tienen sentido sin su evento; la cascada se detiene si el evento ya tiene comandas, pagos o anticipos, cuyas claves impiden el borrado para conservar el historial del dinero.
 
 \subsubsection{Jerarquía de Usuario}
 
-Para la jerarquía se eligió la estrategia de una tabla para la superclase y una para cada subclase. Aunque las subclases tienen pocos atributos propios, lo que decidió la estrategia fueron sus relaciones: seis relaciones solo admiten a usuarios de una subclase, como la propina, que solo puede ir a un mesero, y eso exige que la clave foránea apunte a la tabla \texttt{mesero} y no a \texttt{usuario}. Con una sola tabla para toda la jerarquía, el gestor aceptaría una propina para un cocinero; y sin la tabla de la superclase, los datos comunes se repetirían en tres tablas y el nombre de acceso no podría ser único entre todas ellas.
+Para la jerarquía elegimos una tabla para la superclase y una para cada subclase. Las subclases tienen pocos atributos propios; lo que decidió fueron sus relaciones: seis relaciones solo admiten a usuarios de una subclase, como la propina, que solo puede ir a un mesero, y eso exige que la clave foránea apunte a la tabla \texttt{mesero} y no a \texttt{usuario}. Con una sola tabla para todo, el gestor aceptaría una propina para un cocinero; y sin la tabla de la superclase, los datos comunes se repetirían en tres tablas y el nombre de acceso no podría ser único entre todas.
 
-La restricción disjunta se hace cumplir de forma declarativa: la tabla \texttt{usuario} guarda un discriminador \texttt{rol}, cada subclase lo repite fijo a su valor y apunta a \texttt{usuario} con una clave foránea de dos columnas, el identificador y el rol, de modo que un usuario no puede aparecer en dos subclases. La restricción total se verifica con un disparador diferido que, al confirmar la transacción, comprueba que cada usuario tenga su fila en la subclase que corresponde a su rol.
+La disyunción la hacemos cumplir de forma declarativa: la tabla \texttt{usuario} guarda un discriminador \texttt{rol}, cada subclase lo repite fijo a su valor y apunta a \texttt{usuario} con una clave foránea de dos columnas, el identificador y el rol, de modo que un usuario no puede aparecer en dos subclases. La totalidad la verifica un disparador diferido que, al confirmar la transacción, comprueba que cada usuario tenga su fila en la subclase de su rol.
 
 \subsection{Esquema resultante}
 
-La transformación produjo diecisiete tablas y seis vistas, que se listan en la Tabla~\ref{tab:tablas} junto con el elemento del modelo del que provienen. La Figura~\ref{fig:diagrama-relacional} muestra el diagrama relacional, en el que se distinguen la clave primaria, las claves foráneas y las columnas generadas de cada tabla.
+La transformación produjo diecisiete tablas y seis vistas. La Tabla~\ref{tab:tablas} junta cada tabla con el elemento del modelo del que viene, y la Figura~\ref{fig:diagrama-relacional} muestra el diagrama relacional con las claves primarias, las foráneas y las columnas generadas.
 
 \begin{table}[H]
     \centering
@@ -131,14 +131,25 @@ La transformación produjo diecisiete tablas y seis vistas, que se listan en la 
     \label{fig:diagrama-relacional}
 \end{figure}
 
-En total, el esquema tiene noventa y siete columnas y veinticinco claves foráneas. El diccionario de datos, con el tipo, las restricciones y la descripción de cada columna, se encuentra en el \hyperref[anexo:diccionario]{Anexo~1}.
-
-La Figura~\ref{fig:diagrama-relacional} incluye además los cambios de las migraciones posteriores: los montos y las cantidades usan los dominios \texttt{dinero} y \texttt{cantidad}, y el cobro de los paquetes agregó las columnas \texttt{acuerdo.modo\_cobro}, \texttt{comanda.tipo\_cobro} y \texttt{evento.secuencial\_anfitrion}, junto con una vigesimosexta clave foránea de \texttt{evento} hacia la cuenta del anfitrión.
+En total, el esquema de la Práctica~3 tiene noventa y siete columnas y veinticinco claves foráneas. El diccionario de datos, con el tipo, las restricciones y la descripción de cada columna, está en el \hyperref[anexo:diccionario]{Anexo~1}.
 
 \subsection{Preservación del significado}
 
-Una vez ejecutado el esquema, se revisó contra el inventario, elemento por elemento, que conservara el significado del modelo extendido. Las ocho entidades fuertes, las dos débiles y las tres subclases tienen su tabla, y cada relación quedó expresada con restricciones: el máximo de uno, en la tabla donde vive la clave foránea; el máximo de muchos, en que esa columna no es única; y el mínimo, en que la columna sea obligatoria o admita nulos.
+Con el esquema ya ejecutado lo revisamos contra el inventario, elemento por elemento. Las ocho entidades fuertes, las dos débiles y las tres subclases tienen su tabla, y cada relación quedó expresada con restricciones: el máximo de uno, en la tabla donde vive la clave foránea; el máximo de muchos, en que esa columna no es única; y el mínimo, en que la columna sea obligatoria o admita nulos.
 
-Algunas reglas no se hacen cumplir en el esquema, y se dejaron documentadas para que las valide la aplicación. Que todo evento tenga al menos una mesa y todo producto al menos un ingrediente no se exige, porque el evento se registra semanas antes de montar las mesas y la receta se captura después de dar de alta el producto; el número máximo de mesas depende del acomodo del salón; y que el mesero que recibe la propina sea quien atendió la mesa no es una regla, porque un mesero puede cubrir a otro.
+Algunas reglas no las hace cumplir el esquema y las dejamos documentadas para que las valide la aplicación. Que todo evento tenga al menos una mesa y todo producto al menos un ingrediente no lo exigimos, porque el evento se registra semanas antes de montar las mesas y la receta se captura después de dar de alta el producto; el número máximo de mesas depende del acomodo del salón; y que la propina vaya al mesero que atendió la mesa tampoco es una regla, porque un mesero puede cubrir a otro.
 
-La única regla del modelo extendido que no se preservó es el cambio de rol conservando el historial. Como la clave foránea de cada subclase incluye el rol, el gestor impide cambiar el rol de un usuario que ya tiene registros, de modo que el historial queda protegido, pero el cambio de puesto requiere un procedimiento administrativo. Se aceptó esta limitación porque la disyunción es la regla que sostiene el control del dinero y el cambio de rol es un evento poco frecuente; si llegara a ser común, la solución sería separar la identidad de la persona del rol que desempeña en cada periodo.
+La única regla del modelo que no preservamos es cambiar de rol conservando el historial. Como la clave foránea de cada subclase incluye el rol, el gestor impide cambiar el rol de un usuario que ya tiene registros: el historial queda protegido, pero un mesero que pasa a cajero requiere un procedimiento administrativo. Aceptamos la limitación porque la disyunción es lo que sostiene el control del dinero y el cambio de puesto es poco frecuente; si se volviera común, habría que separar a la persona del rol que desempeña en cada periodo.
+
+\subsection{Lo que cambió después}
+
+Todo lo anterior es la Práctica~3 tal como fue. El diagrama de la Figura~\ref{fig:diagrama-relacional} ya incluye los cambios posteriores, que se aplicaron con migraciones (Tabla~\ref{tab:migraciones}):
+
+{\emergencystretch=3em
+\begin{itemize}
+    \item La migración \texttt{001-dominios.sql} pasó los importes y las cantidades a los dominios \texttt{dinero} y \texttt{cantidad} (Capítulo~\ref{sec:implementacion}).
+    \item La \texttt{003-cobro-paquetes.sql} agregó \texttt{acuerdo.modo\_cobro}, \texttt{comanda.tipo\_cobro} y \texttt{evento.secuencial\_anfitrion}, con una clave foránea compuesta de \texttt{evento} hacia la cuenta del anfitrión: la vigesimosexta.
+    \item La \texttt{004-estacion.sql}, motivada por la normalización (Capítulo~\ref{sec:normalizacion}), cambió \texttt{bar\_cocina}: su columna \texttt{estado} describía a la estación y no a la persona, así que salió a la tabla nueva \texttt{estacion} y \texttt{bar\_cocina.estacion\_asignada} pasó a ser clave foránea hacia ella, la vigesimoséptima. Con ella el esquema original suma dieciocho tablas y veintisiete claves foráneas.
+    \item Las migraciones \texttt{006-historico.sql} y \texttt{007-auditoria.sql} agregaron las tablas \texttt{comanda\_historica} y \texttt{bitacora}, y la \texttt{005-vistas.sql}, tres vistas más. No aparecen en el diagrama.
+\end{itemize}
+}
