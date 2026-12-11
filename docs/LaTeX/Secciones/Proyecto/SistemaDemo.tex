@@ -1,0 +1,224 @@
+\newpage
+
+\section{El sistema y la demo publicada}
+\label{sec:sistema-demo}
+
+En este capítulo contamos la aplicación que construimos encima de la base y cómo la publicamos para que cualquiera la pruebe. Es la parte que nos dice si las reglas de los capítulos anteriores funcionan con personas reales, y no solo con nuestros scripts de prueba.
+
+El código está en el repositorio \texttt{Sistema-de-Comandas}. La base sigue siendo la de este repositorio: la aplicación no tiene esquema propio, solo la usa.
+
+\subsection{Arquitectura}
+
+Tomamos un camino directo: el cliente solo muestra y captura, el servidor es lo único que habla con la base, y la base decide qué está permitido. El servidor está escrito en C puro, con civetweb para el WebSocket, cJSON para el JSON, libpq para PostgreSQL y libsodium para las contraseñas. El cliente está en QML (Qt) y se compila también a WebAssembly para correr en el navegador. La Figura~\ref{fig:arquitectura-demo} muestra el camino de una petición en la demo.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        caja/.style={draw, rounded corners, minimum width=2.7cm, minimum height=1.2cm, align=center, font=\small},
+        flecha/.style={-{Stealth[length=2.5mm]}, thick},
+        etiqueta/.style={font=\footnotesize, fill=white, inner sep=1.5pt, align=center}
+    ]
+        \node[caja] (cliente) {Navegador\\(app en QML)};
+        \node[caja, right=1.5cm of cliente] (funnel) {Tailscale\\Funnel};
+        \node[caja, right=1.5cm of funnel] (servidor) {Servidor\\en C};
+        \node[caja, right=1.5cm of servidor] (bd) {PostgreSQL\\16.4};
+
+        \draw[flecha] (cliente) -- node[etiqueta, above] {\texttt{wss://}} (funnel);
+        \draw[flecha] (funnel) -- node[etiqueta, above] {\texttt{ws://}} (servidor);
+        \draw[flecha] (servidor) -- node[etiqueta, above] {SQL} (bd);
+
+        \draw[dashed, rounded corners] ([xshift=-0.4cm, yshift=-0.9cm]funnel.south west) rectangle ([xshift=0.4cm, yshift=0.9cm]bd.north east);
+        \node[font=\footnotesize] at ([yshift=0.65cm]servidor.north) {lilyth (servidor de casa, Podman)};
+    \end{tikzpicture}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Camino de una petición en la demo publicada}
+    \label{fig:arquitectura-demo}
+\end{figure}
+
+En el salón real el camino es más corto: los clientes se conectan por \texttt{ws://} directo al servidor, en la red local. Es el mismo código; solo cambia quién está en medio.
+
+\subsection{El protocolo}
+
+Cliente y servidor se hablan con mensajes JSON por un solo WebSocket. Cada petición lleva un identificador, el nombre de la operación y sus datos, y la respuesta repite el identificador:
+
+\begin{lstlisting}[style=codigoC, caption={Una petición y sus dos respuestas posibles}, label=cod:protocolo]
+-> {"id": 1, "op": "OP_LOGIN", "datos": {"usuario": "cajeroDemo", ...}}
+<- {"id": 1, "ok": true,  "datos": {"rol": "cajero_admin", ...}}
+<- {"id": 1, "ok": false, "error": {"codigo": "CREDENCIALES_INVALIDAS",
+                                    "mensaje": "Usuario o contraseña incorrectos"}}
+\end{lstlisting}
+
+Sin sesión solo se permite iniciar sesión y ver el evento en curso; lo demás responde \texttt{NO\_AUTENTICADO}. La sesión se guarda en la conexión: si el WebSocket se cae, el servidor la olvida. Las contraseñas se guardan con Argon2id y la base no tiene ninguna en claro. Son 39 operaciones, y la Tabla~\ref{tab:operaciones} las agrupa por área y por quién puede usarlas.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{2.2cm}
+            >{\RaggedRight\arraybackslash}X
+            >{\RaggedRight\arraybackslash}p{3.2cm}
+        }
+        \toprule
+        \textbf{Área} & \textbf{Operaciones} & \textbf{Quién} \\
+        \midrule
+        Sesión & \texttt{OP\_LOGIN}, \texttt{OP\_LOGOUT}, \texttt{OP\_EVENTO\_EN\_CURSO} & Cualquiera \\
+        Salón & Listar productos, mesas, cuentas y pedidos; crear cuenta; \texttt{OP\_CREAR\_PEDIDO}; \texttt{OP\_CAMBIAR\_ESTADO\_PEDIDO} & Según el rol: el mesero pide y entrega, cocina y bar preparan \\
+        Caja & \texttt{OP\_LISTAR\_CUENTAS\_CAJA}, \texttt{OP\_DETALLE\_CUENTA}, \texttt{OP\_REGISTRAR\_PAGO}, \texttt{OP\_CERRAR\_CUENTA}, \texttt{OP\_ELIMINAR\_PEDIDO} (cancela comandas) & Cajero y administrador \\
+        Administración & \texttt{OP\_CANCELAR\_CUENTA}; crear, modificar y eliminar usuarios, ingredientes, productos, paquetes y eventos; \texttt{OP\_AJUSTAR\_STOCK}; \texttt{OP\_CAMBIAR\_ESTADO\_EVENTO}; \texttt{OP\_REGISTRAR\_ANTICIPO}; \texttt{OP\_LISTAR\_LOGS} & Administrador \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Operaciones del protocolo por área y rol}
+    \label{tab:operaciones}
+\end{table}
+
+El nombre que viaja en \texttt{"op"} es el mismo identificador de \texttt{comun/protocolo.h}. Hay ocho identificadores más reservados (como \texttt{OP\_RECUPERAR\_PASS}) que responden \texttt{NO\_IMPLEMENTADA}: decidimos que solo el administrador crea usuarios y cambia contraseñas, así que no hay «Crear usuario» ni «Recuperar contraseña» en el inicio de sesión.
+
+Además de responder, el servidor manda \textbf{avisos} sin que se los pidan. No llevan identificador, y así el cliente los distingue. Si la cocina pasa una comanda a \texttt{lista}, el servidor manda \texttt{\{"aviso": "comandas"\}} a todos y \texttt{orden\_lista} solo al mesero que la levantó; las pantallas vuelven a pedir su lista y la orden aparece sola, sin recargar. Hay avisos de comandas, cuentas, inventario, catálogo, eventos y usuarios.
+
+\subsection{Cómo el servidor respeta las reglas de la base}
+
+La regla que seguimos es que el servidor revise la \textit{forma} de lo que llega (que un monto sea número, que el rol sea el correcto) pero que nunca repita una regla del negocio. Si el servidor se acordara de revisar que una comanda cancelada no vuelve a prepararse, bastaría un cliente nuevo que se olvidara para romperla. Por eso esas reglas viven en los disparadores y las restricciones que vimos en los Capítulos~\ref{sec:integridad} y~\ref{sec:disparadores}, y el servidor solo las respeta de tres maneras.
+
+\paragraph{Transacción por operación.} Cada operación que escribe abre una transacción (\texttt{BEGIN}), corre todos sus pasos y termina con \texttt{COMMIT}; si cualquiera falla, se deshace completa \parencite{postgres_transactions}. Por ejemplo, «3$\times$ Cerveza» crea tres comandas, y si la tercera la rechaza un disparador, no queda ninguna. El servidor mantiene un grupo de conexiones a la base (cuatro por omisión): si una vuelve con una transacción abierta, la deshace antes de reutilizarla, y si se rompió, abre otra.
+
+\paragraph{Errores de la base en español.} Cuando la base rechaza algo, el servidor lee el \texttt{SQLSTATE} que regresa PostgreSQL y decide qué le muestra a la persona de la caja o del salón:
+
+\begin{itemize}
+    \item \textbf{Disparadores} (clase 23, \texttt{check\_violation}, sin nombre de restricción) y \textbf{\texttt{RAISE EXCEPTION}} de procedimientos (\texttt{P0001}): los mensajes ya los escribimos en español y para quien los va a leer, así que el servidor los pasa tal cual, con mayúscula inicial. Así llegan a la pantalla mensajes como «El pago excede el saldo de la cuenta» o «No hay stock suficiente de \ldots{} para preparar la comanda».
+    \item \textbf{Restricciones} (\texttt{CHECK}, \texttt{UNIQUE}, clave foránea): los mensajes de PostgreSQL vienen en inglés, así que el servidor los cambia por uno en español que nombra la restricción, por ejemplo «Ya existe un registro con ese dato (\texttt{uq\_producto\_nombre})».
+    \item \textbf{Cualquier otro error}: se registra completo en el log del servidor y a la persona le llega un mensaje genérico, para no mostrarle detalles internos.
+\end{itemize}
+
+Esto nos sirvió mucho en las pruebas: cada rechazo de las prácticas 3 a 5 que antes veíamos como una línea de \texttt{psql} ahora aparece como un aviso rojo en la pantalla correcta.
+
+\paragraph{El cobro pasa por el procedimiento.} El 11 de diciembre de 2026 cambiamos \texttt{OP\_REGISTRAR\_PAGO} para que cobre con \texttt{CALL registrar\_pago(\ldots)} (migración 008) en lugar de un \texttt{INSERT} directo en \texttt{pago}. La migración 100 le quitó a la aplicación el permiso de insertar en esa tabla, así que ya no hay otro camino. El procedimiento valida el cajero, el monto, la propina y el saldo, y cierra la cuenta si queda en cero y sin comandas pendientes; sus mensajes llegan a la caja como cualquier otro.
+
+\paragraph{Mínimo privilegio.} El servidor entra a la base con el usuario \texttt{app\_comandas}, que tiene el rol \texttt{comandas\_app} de la migración 099 \parencite{postgres_privileges}. Puede leer todo, pero no borrar eventos, mesas, cuentas ni comandas (cambian de estado o se cancelan) ni editar o borrar pagos y anticipos. Ninguna contraseña está en el código: salen de variables de entorno.
+
+\subsection{La demo publicada}
+
+Para la presentación quisimos que cualquiera pudiera probar el sistema sin instalar nada. La página la publica GitHub Pages \parencite{github_actions} y está en \url{https://actronix09.github.io/Sistema-de-Comandas/}; un flujo de GitHub Actions compila el cliente a WebAssembly en cada cambio a \texttt{main} que toque el cliente. La Figura~\ref{fig:demo-login} muestra su pantalla de inicio, con el letrero de demo y los botones de acceso rápido.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth, keepaspectratio]{Imagenes/demo-login.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Pantalla de inicio de la demo en el navegador, con los botones de las seis cuentas de prueba}
+    \label{fig:demo-login}
+\end{figure}
+
+Cada rol ve una pantalla distinta. La cocina ve las comandas de su estación en tres columnas, pendientes, en preparación y listas, y las avanza con un botón (Figura~\ref{fig:demo-cocina}); detrás, cada clic pasa por los disparadores de estado, de estación y de existencias. El mesero ve primero sus mesas y después las de los demás, y desde ahí levanta los pedidos (Figura~\ref{fig:demo-mesero}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth, keepaspectratio]{Imagenes/demo-cocina.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Pantalla de cocina en la demo, con las comandas del evento en curso por estado}
+    \label{fig:demo-cocina}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth, keepaspectratio]{Imagenes/demo-mesero.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Pantalla del mesero en la demo: sus mesas primero y después las de los demás}
+    \label{fig:demo-mesero}
+\end{figure}
+
+El servidor corre en la PC de casa, a la que llamamos \textbf{lilyth}: una máquina con Fedora CoreOS cuya configuración completa está en un repositorio privado, de modo que si el disco muere se reinstala idéntica. PostgreSQL 16.4 y el servidor en C corren como contenedores de Podman, definidos como servicios Quadlet de systemd, así que arrancan solos con la máquina. Para que la página, que vive en internet, llegue a lilyth sin abrir puertos del router, usamos Tailscale Funnel: la página se conecta a \texttt{wss://lilyth.tail2ed638.ts.net}, Funnel pone el cifrado y reenvía la conexión al servidor.
+
+\subsubsection{Los datos de la demo}
+
+La base de la demo se arma con el esquema, las migraciones 001 a 008, 099 y 100, los datos de la Práctica~4 (Capítulo~\ref{sec:poblacion}) y una capa de demo que los recorta a algo que se pueda recorrer en una exposición:
+
+\begin{itemize}
+    \item Doce eventos chicos (el que está en curso, los seis finalizados más recientes y los cinco programados más próximos), con cuatro mesas por evento.
+    \item Un menú de unos 40 productos, los de los cuatro paquetes más usados.
+    \item Todas las fechas se recorren para que el evento en curso sea \textbf{hoy}: el mesero que entra ve su salón activo.
+    \item El personal son solo las seis cuentas de los botones: \texttt{meseroDemo1}, \texttt{meseroDemo2}, \texttt{cocinaDemo1} (cocina), \texttt{cocinaDemo2} (bar), \texttt{cajeroDemo} y \texttt{adminDemo}.
+\end{itemize}
+
+\subsubsection{Salvaguardas}
+
+Dejar una base abierta a cualquiera da miedo, así que le pusimos cuatro seguros (Tabla~\ref{tab:salvaguardas}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{3.4cm}
+            >{\RaggedRight\arraybackslash}X
+        }
+        \toprule
+        \textbf{Seguro} & \textbf{Qué evita} \\
+        \midrule
+        Origen permitido & El servidor solo acepta conexiones de páginas web de \texttt{https://actronix09.github.io}; otra página no puede usar el navegador de alguien para hablar con él \\
+        Modo demo (\texttt{COMANDAS\_DEMO=1}) & No deja borrar usuarios ni cambiar contraseñas o nombres de acceso, para que nadie nos deje sin cuentas de prueba \\
+        Reinicio nocturno & Cada noche a las 3:30, el temporizador \texttt{comandas-reiniciar-demo.timer} vuelve a crear la base desde cero; lo que alguien rompa se arregla solo \\
+        Base sin exposición & PostgreSQL escucha solo en \texttt{127.0.0.1:5433} de lilyth. Internet solo llega al servidor en C, y este solo hace lo que el protocolo permite, con el rol de mínimo privilegio \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Salvaguardas de la demo publicada}
+    \label{tab:salvaguardas}
+\end{table}
+
+El origen se revisa al abrir la conexión. Las aplicaciones de escritorio y de Android no mandan origen y pasan, pero igual tienen que iniciar sesión. En la demo no hay nada sensible que cuidar, y aun así quisimos tratarla como si lo hubiera.
+
+\subsubsection{Cómo comprobamos que la base responde}
+
+La prueba que más nos importaba era la más simple: que alguien haga un cambio desde la página y nosotros lo veamos en la base. Funciona así. Una persona entra como administrador y cambia el precio de un producto. Nosotros nos conectamos a lilyth por SSH (solo con llave) y consultamos la bitácora de la migración 007, que el disparador \texttt{tg\_producto\_auditoria} llena con el valor anterior y el nuevo:
+
+\begin{lstlisting}[style=codigoC, language=SQL, caption={Consulta en lilyth para ver un cambio hecho desde la demo}, label=cod:ssh-bitacora]
+SELECT fecha_hora, usuario_bd, operacion, clave,
+       antes->>'precio' AS precio_antes,
+       despues->>'precio' AS precio_despues
+  FROM bitacora
+ WHERE tabla = 'producto'
+ ORDER BY fecha_hora DESC
+ LIMIT 5;
+\end{lstlisting}
+
+La consulta se corre con \texttt{psql} dentro del contenedor de la base, que no se expone fuera de lilyth. Si la fila aparece con \texttt{usuario\_bd} igual a \texttt{app\_comandas}, quedó demostrado todo el camino: la página, el cifrado, Funnel, el servidor, el rol de mínimo privilegio y el disparador de auditoría. Como la base se reinicia cada noche, ese cambio desaparece solo.
+
+\subsection{Qué muestra la demo de cada práctica}
+
+Lo que más nos sirvió de la demo es que cada regla de la base tiene una acción en pantalla que la dispara. La Tabla~\ref{tab:demo-practicas} las junta; los nombres de disparadores son los de la Tabla~\ref{tab:disparadores}.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{3.6cm}
+            >{\RaggedRight\arraybackslash}X
+            >{\RaggedRight\arraybackslash}p{2.5cm}
+        }
+        \toprule
+        \textbf{Qué se hace en la demo} & \textbf{Qué regla de la base responde} & \textbf{Práctica} \\
+        \midrule
+        Cancelar una comanda (cajero) o intentar avanzar una cancelada & Disparador \texttt{tg\_comanda\_estado}: la máquina de estados no deja pasar de un estado a otro fuera del orden, y una cancelada no vuelve a avanzar; el \texttt{CHECK} del estado limita los valores & 3 a 5 \\
+        Pasar una comanda a «en preparación» & \texttt{tg\_comanda\_stock} descuenta de las existencias los ingredientes de su receta, y rechaza si no alcanzan & 3 a 5 \\
+        Levantar un pedido de una bebida & \texttt{tg\_comanda\_precio} fija el precio cobrado (0 si entra en el paquete), y \texttt{tg\_comanda\_estacion} la manda a cocina o bar según su categoría & 3 a 5 \\
+        Cobrar una cuenta (caja) & Procedimiento \texttt{registrar\_pago}: valida monto, propina y saldo, y cierra la cuenta cuando queda en cero; \texttt{tg\_pago\_saldo} y \texttt{tg\_cuenta\_cierre} siguen detrás & 3 a 5, 11 \\
+        Cerrar una cuenta con saldo pendiente & \texttt{tg\_cuenta\_cierre} la rechaza, y el mensaje llega a la caja tal cual & 3 a 5 \\
+        Cambiar un precio (administrador) & \texttt{tg\_producto\_auditoria} deja en \texttt{bitacora} el precio antes y después & 11 \\
+        Dar de alta un producto con un nombre repetido & La restricción \texttt{UNIQUE} \texttt{uq\_producto\_nombre}, traducida a un mensaje en español & 3 y 4 \\
+        Entrar como cajero y como administrador, con pantallas distintas & Roles y permisos de las migraciones 099 y 100 & 4, 11 \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Qué regla de la base dispara cada acción de la demo}
+    \label{tab:demo-practicas}
+\end{table}
+
+Aquí la base no es un trabajo de la clase aparte de la aplicación: lo que se ve en el salón, como el aviso de «orden lista» o el saldo que baja al cobrar, es la consecuencia directa de un disparador o un procedimiento que escribimos y probamos antes.
+
+\subsection{Lo que todavía falta}
+
+Para usar el sistema en el salón real faltan cosas que no tocan la base: un APK de Android con WebSockets (el que está publicado es anterior a la conexión con el servidor y usa datos simulados), una pantalla para elegir el servidor desde la app, una carga de datos limpia para producción y cifrar la red local, porque hoy en la WiFi del salón viajaría \texttt{ws://} sin cifrar.
+
+Resultado: código del sistema (\texttt{Sistema-de-Comandas}) $\rightarrow$ demo publicada en \url{https://actronix09.github.io/Sistema-de-Comandas/}.
