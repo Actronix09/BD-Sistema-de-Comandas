@@ -1,0 +1,213 @@
+Pager usage is off.
+Timing is off.
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+
+#####  A. tg_pago_saldo (BEFORE INSERT en pago): el pago no puede pasar del saldo
+--- Cuenta elegida (evento, secuencial, saldo)
+ numero_evento | secuencial | saldo  
+---------------+------------+--------
+           231 |         28 | 560.00
+(1 row)
+
+--- A1. Debe actuar: un pago de saldo + 1 se rechaza y no deja ninguna fila
+                          resultado                           
+--------------------------------------------------------------
+ ok  rechazada: el pago excede el saldo de la cuenta (560.00)
+(1 row)
+
+                 resultado                  
+--------------------------------------------
+ ok  el pago rechazado no dejó ninguna fila
+(1 row)
+
+--- A2. No debe actuar: un pago de la mitad del saldo se acepta y baja el saldo
+INSERT 0 1
+ numero_evento | secuencial | total_pagado | saldo  
+---------------+------------+--------------+--------
+           231 |         28 |       280.00 | 280.00
+(1 row)
+
+                          resultado                          
+-------------------------------------------------------------
+ ok  el pago válido se aceptó y el saldo bajó lo que se pagó
+(1 row)
+
+
+#####  B. tg_producto_auditoria (AFTER ... en producto): quién cambió qué y cuándo
+--- B1. Debe actuar: cambiar el precio de un producto, declarando el usuario de la aplicación
+SET
+UPDATE 1
+RESET
+ operacion |  tabla   |       clave        |       antes       |      despues      | usuario_app | usuario_bd_es_la_conexion 
+-----------+----------+--------------------+-------------------+-------------------+-------------+---------------------------
+ UPDATE    | producto | {"id_producto": 1} | {"precio": 30.00} | {"precio": 40.00} | adminDemo   | t
+(1 row)
+
+                            resultado                            
+-----------------------------------------------------------------
+ ok  la bitácora guardó quién, qué y los valores antes y después
+(1 row)
+
+--- B2. No debe actuar: un UPDATE que deja los mismos valores no escribe en la bitácora
+UPDATE 1
+ bitacora_igual 
+----------------
+ t
+(1 row)
+
+--- B3. No debe actuar: cambiar otra tabla (un ingrediente) no escribe en la bitácora
+UPDATE 1
+ bitacora_igual 
+----------------
+ t
+(1 row)
+
+                    resultado                    
+-------------------------------------------------
+ ok  sin cambios reales, la bitácora no se mueve
+(1 row)
+
+--- B4. Alta y baja: el INSERT guarda la fila completa en "despues", el DELETE en "antes"
+INSERT 0 1
+DELETE 1
+ operacion |          clave          |   nombre_despues    |    nombre_antes     
+-----------+-------------------------+---------------------+---------------------
+ INSERT    | {"id_producto": 900001} | Prueba de auditoría | 
+ DELETE    | {"id_producto": 900001} |                     | Prueba de auditoría
+(2 rows)
+
+                  resultado                  
+---------------------------------------------
+ ok  el alta y la baja dejaron dos renglones
+(1 row)
+
+--- B5. Sin SET app.usuario el campo usuario_app queda nulo
+UPDATE 1
+                    resultado                    
+-------------------------------------------------
+ ok  sin SET app.usuario, usuario_app queda nulo
+(1 row)
+
+
+#####  C. tg_comanda_stock (AFTER ... en comanda): ingrediente.stock_actual se mantiene al preparar
+UPDATE 1
+--- Comanda a preparar, porción de la receta y stock del ingrediente antes
+ id_comanda | porcion_receta | stock_antes 
+------------+----------------+-------------
+      37369 |          1.000 |    1126.420
+(1 row)
+
+--- C1. Debe actuar: la comanda pasa de pendiente a en_preparacion y se descuenta una porción
+UPDATE 1
+ stock_despues 
+---------------
+      1125.420
+(1 row)
+
+                 resultado                 
+-------------------------------------------
+ ok  el stock bajó exactamente una porción
+(1 row)
+
+--- C2. No debe actuar: pasar la misma comanda a lista (ya consumió) no vuelve a descontar
+UPDATE 1
+           resultado           
+-------------------------------
+ ok  no se descuenta dos veces
+(1 row)
+
+--- C3. No debe actuar: cancelar una comanda pendiente no toca ningún ingrediente
+UPDATE 1
+                  resultado                   
+----------------------------------------------
+ ok  cancelar una pendiente no mueve el stock
+(1 row)
+
+--- C4. El stock no queda negativo: con el ingrediente casi agotado, preparar otra se rechaza
+UPDATE 1
+INSERT 0 1
+                                                           resultado                                                           
+-------------------------------------------------------------------------------------------------------------------------------
+ ok  rechazada: no hay stock suficiente de "Sidral de 3 L" para preparar la comanda (quedan 0.000 pieza, la receta pide 1.000)
+(1 row)
+
+
+#####  Cien mil activaciones (informativo: los tiempos dependen de la máquina)
+Timing is on.
+--- D1. Auditoría: 100000 filas insertadas sin el disparador
+CREATE TABLE
+Time: 2.042 ms
+INSERT 0 100000
+Time: 82.652 ms
+TRUNCATE TABLE
+Time: 1.112 ms
+--- D1. Auditoría por fila: las mismas 100000 filas, con auditar() FOR EACH ROW
+Time: 0.241 ms
+CREATE TRIGGER
+Time: 0.481 ms
+INSERT 0 100000
+Time: 2236.011 ms (00:02.236)
+ renglones_nuevos_en_bitacora 
+------------------------------
+                       100000
+(1 row)
+
+Time: 6.446 ms
+--- D1. Auditoría por sentencia: un solo INSERT ... SELECT desde la tabla de transición
+DROP TRIGGER
+Time: 0.641 ms
+TRUNCATE TABLE
+Time: 0.842 ms
+Time: 4.226 ms
+CREATE FUNCTION
+Time: 0.266 ms
+CREATE TRIGGER
+Time: 0.160 ms
+INSERT 0 100000
+Time: 807.996 ms
+ renglones_nuevos_en_bitacora 
+------------------------------
+                       100000
+(1 row)
+
+Time: 24.174 ms
+--- D2. tg_pago_saldo: 100000 pagos de un centavo, sin y con el disparador
+CREATE TABLE
+Time: 1.760 ms
+INSERT 0 100000
+Time: 90.443 ms
+TRUNCATE TABLE
+Time: 0.961 ms
+CREATE TRIGGER
+Time: 0.164 ms
+INSERT 0 100000
+Time: 7033.268 ms (00:07.033)
+--- D3. tg_comanda_stock: 10000 comandas en preparación del mismo producto, sin y con el disparador
+UPDATE 1
+Time: 0.218 ms
+CREATE TABLE
+Time: 1.172 ms
+INSERT 0 10000
+Time: 7.768 ms
+TRUNCATE TABLE
+Time: 0.254 ms
+CREATE TRIGGER
+Time: 0.169 ms
+INSERT 0 10000
+Time: 3757.764 ms (00:03.758)
+Timing is off.
+                     resultado                      
+----------------------------------------------------
+ ok  las 10000 comandas descontaron 10000 porciones
+(1 row)
+
+ROLLBACK
+
+=== Después del ROLLBACK la bitácora y los pagos quedan como estaban
+ renglones_bitacora | pagos 
+--------------------+-------
+                  0 |  9640
+(1 row)
+
