@@ -10,7 +10,7 @@ tags:
 > **Materia:** [[Bases de Datos]]
 > **Proyecto:** Segundo parcial: registro desde la web, proyecto asignado montado con álgebra relacional, y artículo con mejoras
 > **Fecha de exposición:** ~~la asigna el docente; hay que estar listos desde la primera sesión~~ **No exponemos en el segundo parcial.** Exponemos en la **exposición 3 (final)**, después de que hayan pasado todos los demás equipos.
-> **Contenido:** Qué se muestra en cada parte de los 13 minutos, qué falta construir para poder mostrarlo y qué debe quedar al inicio del README.
+> **Contenido:** Lo que falta de las prácticas (correcciones de la 1 a la 5.1, lo de las 6 a 8 y lo del proyecto asignado en las 9 a 12), qué se muestra en cada parte de los 13 minutos, qué falta construir para poder mostrarlo y qué debe quedar al inicio del README.
 > **Relacionadas:** [[Desarrollo Prácticas 6, 7 y 8]], [[Proyecto Parcial 1]], [[Análisis Técnico de los Tres Papers]], [[Propuestas de Mejora del Proyecto Asignado]]
 
 > [!warning] Cambio de fecha (23-Noviembre-2026)
@@ -48,6 +48,80 @@ tags:
 > 	- Tablas: `records`, `catalogs` y `exact_membership`. La **reunión** para la consulta 2.3 puede ser `records ⋈ catalogs` por el catálogo. `records` usa `catalogue_id`; el nombre de la columna en `catalogs` hay que verificarlo en «Explore the data schema».
 > 	- El editor respeta los filtros activos del mapa, así que antes de comparar resultados con RelaX hay que fijar la misma selección.
 > - El único 404 en los tres sitios es el `favicon.ico`, que no afecta en nada.
+
+---
+
+## Pendientes de las prácticas
+
+> [!info] Estado al 10-Diciembre-2026
+> Antes estaban en la Parte 0 de [[Desarrollo Prácticas 6, 7 y 8]]. Desde el 10-Diciembre, el proyecto asignado se trabaja en [`Actronix09/fuentes-alternas`](https://github.com/Actronix09/fuentes-alternas), carpeta `sismos-usgs/`, y ya no en `Samuel-Hdzx07/Proyecto-Asig-Sismos`. En GitHub no es un fork: conserva el modelo original del artículo (`sismos-usgs/original`) y le agrega la fuente del USGS.
+
+> [!todo]+ Práctica 1 · PDF de investigación → Adrian
+> - [x] Los tres PDF en `docs/practica1/` y enlazados en el índice del README (PR #47).
+> - [ ] Regenerarlos con `docs/LaTeX/Practica1/construir.sh` cuando se fusionen los PR #47 y #48.
+
+> [!todo]+ Práctica 2 · Obra pública (individual) → Adrian
+> - [ ] El **PDF de la exposición**.
+> - [x] Asignarte los issues #12, #13 y #14.
+> - [ ] Comentar en el #14 que el cambio individual se hizo en Sismos, con el enlace al issue de la P04. En el #12 y el #13 basta una línea que mande al #14.
+> - [ ] Revisión o aprobación de Samy en el PR #11 (*Integración de propuesta de mejora*). Hoy no tiene ninguna.
+
+> [!todo]+ Práctica 3 · Cambio de esquema individual (P04 de Sismos) → Adrian
+> - [x] Issue publicado y asignado: [Samuel-Hdzx07/Proyecto-Asig-Sismos#6](https://github.com/Samuel-Hdzx07/Proyecto-Asig-Sismos/issues/6), *Identidad territorial consistente*. Se queda en el fork viejo.
+> - [x] Copia de la base: `sismos_p3_adrian` en `fa-sismos-db` (`docker exec -it fa-sismos-db psql -U sismos -d sismos_p3_adrian`, o `localhost:5441`). La original no se toca.
+> - [x] Borrador de `cambio-Actronix09.sql` (sin versionar, en `Proyecto-Asig-Sismos/cambios/`).
+> - [ ] Correrlo sobre la copia y guardar la captura de la ejecución.
+> - [ ] La consulta que solo funciona después del cambio, con su resultado.
+> - [ ] La nota de media cuartilla: la regla de transformación, por qué esa estrategia y qué pasa con los datos que ya existen.
+> - [ ] Comentar todo en el #6, igual que Samy en su issue #1.
+
+> [!todo]+ Práctica 3.1 · Enlace al repositorio asignado → Samy
+> - [x] `web/index.html` ya enlaza el proyecto asignado (PR #47), pero al fork viejo.
+> - [ ] Cambiar los enlaces a `fuentes-alternas` en `web/index.html` (líneas 277, 280 y 384), `README.md` (línea 26) y la sección **Enlaces** de esta nota. Llamarlo «repositorio del proyecto asignado», porque en GitHub no es un fork. Serían los primeros commits de Samy en el repo del equipo.
+
+> [!todo]+ Prácticas 4 y 5 · Sismos → Samy
+> El profesor pidió completar en Sismos **la carga, las pruebas de dominio y la revisión de integridad del almacén**.
+>
+> | Ejercicio | Estado | Qué hay en `fuentes-alternas` |
+> | :-- | :--: | :-- |
+> | 1.7.1 Cargar el catálogo del SSN con un script repetible, todo o nada, con conteos y `COPY` | ◐ | La carga existe en `main` (los dumps de `datos/ssn/` y el ETL), pero no hay documento que la justifique contra el 1.4 |
+> | 1.7.2 Comparar lo cargado contra el artículo | ◐ | El README trae el hallazgo de las 74,927 fechas con un día de menos, pero no está escrito como entregable |
+> | 1.7.3 Tres restricciones de dominio nuevas, probadas en una copia | ✘ | |
+> | 2.3.4 Auditorías que deben salir vacías (huérfanas, duplicados, nulos) | ✘ | |
+> | 2.5.1 Hechos, dimensiones y granularidad | ◐ | El esquema extendido (`dw.*`) dice el grano en comentarios; el DW original no tiene análisis |
+> | 2.5.2 y 2.5.3 Claves foráneas entre hechos y dimensiones, búsqueda de huérfanos y agregarlas en una copia | ✘ | El esquema `dw` nuevo sí las declara; el original no se revisó |
+> | `integridad-almacen.md` | ✘ | |
+
+> [!todo]+ Práctica 5.1 (laboratorio, individual) → Adrian · Calificación 90/100
+> **Nota del profesor:** «Demostraste con conteos cómo RESTRICT bloquea el borrado de CS301 y cuándo se aplica CASCADE. En el PDF se repite la captura del estudiante en las preguntas sobre tutorías, colaboradores y autorías. Sustitúyela por la consulta y el resultado de cada caso.»
+> - [ ] Las preguntas **8, 9 y 10** (páginas 6, 7 y 8 de `Practica5.1_Respuestas.pdf`) traen la captura de la 7. Hay que tomar una captura propia de cada una con sus comandos, con el prompt `\set PROMPT1 '2023630785 %/%R%# '`, y reemplazar solo esas tres imágenes en el PDF. El LaTeX original se perdió.
+> - La base `universidad_avanzada` solo vive en el contenedor `practica51-postgres`; ya hay un dump en `sql/practica9-12/universidad/` (rama `practica9-12`). No borrar ese contenedor.
+
+> [!todo]+ Prácticas 6, 7 y 8 · Antes de fusionar los PR #47 y #48
+> - [ ] Commits de Samy **en días distintos** en `BD-Sistema-de-Comandas`. Hoy tiene 0 de los 46 del #48 y 0 de los 4 del #47. Sus commits del 6 y el 7 de diciembre están en `fuentes-alternas`.
+> - [ ] Aprobación de Samy en el #47 y el #48. Hoy no tienen ninguna revisión.
+
+> [!todo]+ Prácticas 6, 7 y 8 · Proyecto asignado → Samy (rama `practica6-8` de `fuentes-alternas`)
+> | Ejercicio | Estado | Qué hay |
+> | :-- | :--: | :-- |
+> | 1.4 Formas normales de cada dimensión y dependencias transitivas | ✔ | `normalizacion.md` |
+> | 1.4 Párrafo de cuándo desnormalizar y qué vigilar **en el sistema de comandas** | ◐ | Habla de desnormalizar en general, sin aterrizarlo en Comandas |
+> | 2.3 Tres consultas del sistema en álgebra, con árbol y operador pesado | ✔ | `consultas-sistema.md` (S1 a S3, con 4, 6 y 15 filas): selección, proyección y reunión |
+> | Contenedor de Sismos con un solo comando | ✔ | `docker compose up -d --build` en `sismos-usgs/` |
+> | Prueba en un clon limpio hecha por el otro integrante, con fecha y commit en el README | ✘ | |
+> | Individual: tres consultas, una con división o reunión externa, con RelaX | ◐ | `consultas-individuales.md` (I1 a I3, la I3 con ⟕) y sus capturas. Falta pasarlo a `integrantes/<Nombre>.md` firmado |
+> | Individual: explicar una descomposición de la Parte 2 | ✘ | |
+
+> [!todo]+ Prácticas 9 a 12 · Proyecto asignado → Samy (rama `practica9-12` de `fuentes-alternas`)
+> - [ ] **3.4** Tres consultas analíticas sobre el almacén de Sismos, agrupadas por dimensión y con al menos una función de ventana (un acumulado o una clasificación), comparadas con lo que reporta el artículo o el tablero. Es **lo único de las 9 a 12 que se pide sobre el proyecto asignado**.
+> - ⚠️ Las cinco consultas en cálculo de tuplas que ya escribió sobre Sismos **no cuentan para el 1.1**, que las pide del proyecto propio (Comandas). Podría aprovecharlas en su trabajo individual, pero hay que confirmar si se aceptan consultas de otro dominio.
+> - ⚠️ Los disparadores y procedimientos de Sismos que tiene planeados **tampoco cuentan para la Parte 4**, que también se pide sobre el proyecto propio. Lo único de esa parte con otra base es el 4.1 (`universidad_avanzada`).
+> - El proyecto propio de las 9 a 12 va en la rama `practica9-12` de este repo (Adrian).
+
+> [!warning] Para hablar con Samy
+> - **El idioma.** `README.md`, `consultas-sistema.md` y `consultas-individuales.md` están en inglés («Practice 7», «Expected high-cost operator»). Solo el README del contenedor tiene que ir en inglés; lo demás del equipo va en español.
+> - **Sus commits siguen fuera del repo del equipo.** Sus primeros commits en `BD-Sistema-de-Comandas` pueden ser el cambio de enlaces de la 3.1 y una sección que enlace su trabajo de Sismos.
+> - **El artículo.** En `fuentes-alternas`, Sismos sigue siendo el modelo del artículo viejo (*Cuando México tiembla*), y el enunciado pide el repositorio de la versión actual (`Seismic_Data_Geosciences`). Hay que preguntarle al docente si así está bien.
 
 ---
 
