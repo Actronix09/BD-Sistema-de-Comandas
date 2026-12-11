@@ -1,0 +1,116 @@
+=== ANTES de aplicar 100-permisos-procedimientos.sql
+ app_puede_insertar_en_pago 
+----------------------------
+ t
+(1 row)
+
+BEGIN
+ pagos_antes 
+-------------
+        9640
+(1 row)
+
+SET
+INSERT 0 1
+RESET
+ pagos_despues 
+---------------
+          9641
+(1 row)
+
+ROLLBACK
+
+=== DESPUÉS de aplicar 100-permisos-procedimientos.sql: prueba 44-permisos.sql
+Pager usage is off.
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+
+=== Permisos de comandas_app según el catálogo
+ select_pago | insert_pago | update_pago | delete_pago | execute_registrar_pago 
+-------------+-------------+-------------+-------------+------------------------
+ t           | f           | f           | f           | t
+(1 row)
+
+ procedimiento  | security_definer |             ajustes             
+----------------+------------------+---------------------------------
+ cerrar_evento  | f                | 
+ registrar_pago | t                | {"search_path=public, pg_temp"}
+(2 rows)
+
+                                       resultado                                        
+----------------------------------------------------------------------------------------
+ ok  comandas_app no inserta en pago, ejecuta registrar_pago y este es SECURITY DEFINER
+(1 row)
+
+
+=== 1. Como comandas_app: escribir directo en pago falla
+                  resultado                   
+----------------------------------------------
+ ok  negada: permission denied for table pago
+(1 row)
+
+                  resultado                   
+----------------------------------------------
+ ok  negada: permission denied for table pago
+(1 row)
+
+                  resultado                   
+----------------------------------------------
+ ok  negada: permission denied for table pago
+(1 row)
+
+                resultado                 
+------------------------------------------
+ ok  ninguna escritura directa dejó filas
+(1 row)
+
+
+=== 2. Como comandas_app: llamar al procedimiento funciona
+SET
+ rol_que_llama 
+---------------
+ comandas_app
+(1 row)
+
+CALL
+NOTICE:  pago registrado; saldo pendiente de la cuenta: 245.00
+RESET
+ pagos_despues 
+---------------
+          9641
+(1 row)
+
+               resultado                
+----------------------------------------
+ ok  el pago entró por el procedimiento
+(1 row)
+
+
+=== 3. Como comandas_app: el procedimiento sigue validando (pago mayor que el saldo)
+                                    resultado                                     
+----------------------------------------------------------------------------------
+ ok  rechazada: el pago de consumo (590.00) excede el saldo de la cuenta (245.00)
+(1 row)
+
+                  resultado                   
+----------------------------------------------
+ ok  la llamada rechazada no dejó ningún pago
+(1 row)
+
+
+=== 4. Un rol sin permiso no puede llamar al procedimiento (PUBLIC ya no tiene EXECUTE)
+                       resultado                        
+--------------------------------------------------------
+ ok  comandas_consulta no puede ejecutar registrar_pago
+(1 row)
+
+ROLLBACK
+
+=== Después del ROLLBACK
+ pagos 
+-------
+  9640
+(1 row)
+

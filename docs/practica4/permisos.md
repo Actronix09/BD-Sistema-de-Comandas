@@ -109,12 +109,14 @@ La leímos del catálogo con `has_table_privilege`, no la escribimos a mano. `S`
 | `ingrediente` | SIUD | S | SIUD |
 | `mesa` | SIU | S | SIUD |
 | `mesero` | SIUD | S | SIUD |
-| `pago` | SI | S | SIUD |
+| `pago` | S (antes SI; ver nota) | S | SIUD |
 | `paquete` | SIUD | S | SIUD |
 | `paquete_producto` | SIUD | S | SIUD |
 | `producto` | SIUD | S | SIUD |
 | `receta` | SIUD | S | SIUD |
 | `usuario` | SIUD | S* | SIUD |
+
+**Cambio de las Prácticas 9 a 12 (ejercicio 4.4).** `comandas_app` ya no tiene `INSERT` directo en `pago`: la migración [`100-permisos-procedimientos.sql`](<../../sql/migraciones/100-permisos-procedimientos.sql>) se lo quitó y le dio `EXECUTE` sobre el procedimiento `registrar_pago`, declarado `SECURITY DEFINER` con `search_path` fijo. Así un pago solo entra validado por el procedimiento. `cerrar_evento` también es ejecutable por `comandas_app` y `comandas_admin`. Los demás renglones de la matriz no cambian. Detalles y pruebas en [`procedimientos.md`](<../practica9-12/procedimientos.md>).
 
 `comandas_consulta` puede leer todo `usuario` salvo `contrasena_hash`. Los tres roles también leen las vistas (`v_evento`, `v_cuenta`, `v_usuario`, `v_mesero`, `v_producto` y `v_comanda`).
 

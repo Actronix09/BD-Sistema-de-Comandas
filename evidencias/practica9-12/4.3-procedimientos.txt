@@ -1,0 +1,201 @@
+Pager usage is off.
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE VIEW
+SAVEPOINT
+
+=== Cuenta elegida: evento 231, secuencial :sec
+  folio   | estado  | total_acumulado | total_pagado | saldo  
+----------+---------+-----------------+--------------+--------
+ 231-8-12 | abierta |          160.00 |         0.00 | 160.00
+(1 row)
+
+
+##### registrar_pago
+--- Conteos antes
+ pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+-------+-------------------+------------------+------------------+------------------
+  9640 |                 0 |               29 |             7486 |                1
+(1 row)
+
+--- 1. Rechazada: un pago mayor que el saldo (saldo + 1)
+                                    resultado                                     
+----------------------------------------------------------------------------------
+ ok  rechazada: el pago de consumo (161.00) excede el saldo de la cuenta (160.00)
+(1 row)
+
+ pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+-------+-------------------+------------------+------------------+------------------
+  9640 |                 0 |               29 |             7486 |                1
+(1 row)
+
+--- 2. Rechazada: forma de pago que no existe
+                                         resultado                                         
+-------------------------------------------------------------------------------------------
+ ok  rechazada: la forma de pago "cheque" no existe; use efectivo, tarjeta o transferencia
+(1 row)
+
+--- 3. Rechazada: una cuenta que no existe
+                       resultado                        
+--------------------------------------------------------
+ ok  rechazada: la cuenta 9999 del evento 231 no existe
+(1 row)
+
+--- 4. Rechazada: propina a medias (mesero sin monto)
+                                         resultado                                         
+-------------------------------------------------------------------------------------------
+ ok  rechazada: la propina va completa: indique el mesero y el monto, o ninguno de los dos
+(1 row)
+
+--- Conteos después de los cuatro rechazos: no cambió nada
+ pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+-------+-------------------+------------------+------------------+------------------
+  9640 |                 0 |               29 |             7486 |                1
+(1 row)
+
+--- 5. Exitosa: pago parcial (la mitad del saldo); la cuenta sigue abierta
+CALL
+NOTICE:  pago registrado; saldo pendiente de la cuenta: 80.00
+ pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+-------+-------------------+------------------+------------------+------------------
+  9641 |             80.00 |               29 |             7486 |                1
+(1 row)
+
+                 resultado                 
+-------------------------------------------
+ ok  un pago más y la cuenta sigue abierta
+(1 row)
+
+--- 6. Exitosa: se paga el resto con propina; el saldo queda en 0
+NOTICE:  pago registrado; la cuenta quedó sin saldo pero sigue abierta: tiene 2 comandas sin terminar
+CALL
+  folio   | estado  | total_pagado | saldo 
+----------+---------+--------------+-------
+ 231-8-12 | abierta |       160.00 |  0.00
+(1 row)
+
+ pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+-------+-------------------+------------------+------------------+------------------
+  9642 |            160.00 |               29 |             7486 |                1
+(1 row)
+
+                                resultado                                
+-------------------------------------------------------------------------
+ ok  saldo en 0 con dos pagos nuevos (la propina no cuenta como consumo)
+(1 row)
+
+    (la cuenta sigue abierta porque tiene comandas sin terminar: cerrarla ahora haría fallar a tg_cuenta_cierre)
+--- 7. Exitosa y con cierre: otra cuenta, sin comandas pendientes, se liquida y se cierra sola
+UPDATE 5
+  folio  | estado  | total_acumulado | total_pagado | saldo  
+---------+---------+-----------------+--------------+--------
+ 231-1-1 | abierta |          100.00 |         0.00 | 100.00
+(1 row)
+
+ pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+-------+-------------------+------------------+------------------+------------------
+  9642 |            160.00 |               29 |             7486 |                1
+(1 row)
+
+CALL
+NOTICE:  pago registrado; la cuenta 1 del evento 231 quedó sin saldo y se cerró
+  folio  | estado  | total_pagado | saldo 
+---------+---------+--------------+-------
+ 231-1-1 | cerrada |       100.00 |  0.00
+(1 row)
+
+ pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+-------+-------------------+------------------+------------------+------------------
+  9643 |            260.00 |               28 |             7487 |                1
+(1 row)
+
+                   resultado                    
+------------------------------------------------
+ ok  la cuenta quedó cerrada: una abierta menos
+(1 row)
+
+--- 8. Rechazada: pagar una cuenta que ya está cerrada
+                                resultado                                 
+--------------------------------------------------------------------------
+ ok  rechazada: la cuenta 1 del evento 231 está cerrada y no recibe pagos
+(1 row)
+
+
+##### cerrar_evento
+--- Conteos antes (el evento 231 sigue en curso y sus cuentas deben dinero)
+ pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+-------+-------------------+------------------+------------------+------------------
+  9643 |            260.00 |               28 |             7487 |                1
+(1 row)
+
+--- 9. Rechazada: el evento tiene cuentas con adeudo; no se cierra ninguna
+                                                                                        resultado                                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ ok  rechazada: no se puede cerrar el evento 231: 28 cuentas con problemas (231-1-2 debe 300.00; 231-1-3 debe 495.00; 231-2-4 debe 355.00; 231-2-5 debe 260.00; 231-3-6 debe 345.00; ...)
+(1 row)
+
+ pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+-------+-------------------+------------------+------------------+------------------
+  9643 |            260.00 |               28 |             7487 |                1
+(1 row)
+
+--- 10. Rechazada: un evento que ya terminó
+                                       resultado                                       
+---------------------------------------------------------------------------------------
+ ok  rechazada: el evento 1 está "finalizado": solo se puede cerrar un evento en curso
+(1 row)
+
+ROLLBACK
+--- 11. Exitosa: se cancelan las comandas pendientes, se cobra todo y se cierra el evento
+UPDATE 135
+NOTICE:  pago registrado; la cuenta 1 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 3 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 6 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 7 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 8 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 9 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 10 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 12 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 13 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 14 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 16 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 17 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 18 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 22 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 24 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 25 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 26 del evento 231 quedó sin saldo y se cerró
+NOTICE:  pago registrado; la cuenta 27 del evento 231 quedó sin saldo y se cerró
+DO
+NOTICE:  pago registrado; la cuenta 28 del evento 231 quedó sin saldo y se cerró
+ pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+-------+-------------------+------------------+------------------+------------------
+  9659 |           2060.00 |               10 |             7505 |                1
+(1 row)
+
+CALL
+NOTICE:  evento 231 finalizado; se cerraron 10 cuentas
+ pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+-------+-------------------+------------------+------------------+------------------
+  9659 |           2060.00 |                0 |             7515 |                0
+(1 row)
+
+ numero_evento |   estado   
+---------------+------------
+           231 | finalizado
+(1 row)
+
+                       resultado                       
+-------------------------------------------------------
+ ok  el evento quedó finalizado y sin cuentas abiertas
+(1 row)
+
+ROLLBACK
+
+=== Después del ROLLBACK todo queda como estaba
+ pagos | cuentas_abiertas | eventos_en_curso 
+-------+------------------+------------------
+  9640 |               29 |                1
+(1 row)
+
