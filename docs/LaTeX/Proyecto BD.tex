@@ -7,6 +7,9 @@
 \input{Configuracion.tex}
 \usepackage{longtable}
 
+% Reunión externa izquierda del álgebra relacional (pdflatex no trae el carácter ⟕)
+\newcommand{\leftouterjoin}{\mathbin{\rule[.47ex]{.25em}{.4pt}\llap{\rule[1.03ex]{.25em}{.4pt}}\!\bowtie}}
+
 % Configuracion.tex trae los datos del PDF de otro documento
 \hypersetup{
     pdftitle={Proyecto Bases de Datos: Sistema de Comandas Profesional},

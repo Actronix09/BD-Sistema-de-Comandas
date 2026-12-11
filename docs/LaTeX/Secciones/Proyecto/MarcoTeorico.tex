@@ -3,17 +3,17 @@
 \section{Marco teórico}
 \label{sec:marco-teorico}
 
-En esta sección se reúnen los conceptos que sustentan el diseño y la implementación de la base de datos: la noción de base de datos y de sistema gestor, las etapas de su ciclo de vida, los modelos con los que se representó el caso de estudio y los mecanismos del lenguaje SQL con los que el gestor hace cumplir las reglas del negocio.
+Aquí juntamos los conceptos en los que nos apoyamos durante todo el proyecto: qué es una base de datos y un gestor, las etapas por las que pasa una base, los modelos con los que representamos el salón, la normalización, los lenguajes formales de consulta y las herramientas de SQL con las que el gestor hace cumplir las reglas del negocio.
 
 \subsection{Dato, información y base de datos}
 
-Un dato es un hecho que puede ser registrado y que tiene un significado implícito \parencite[p.~4]{elmasri_navathe}; por sí solo no tiene un significado más allá de su propia existencia \parencite[p.~1]{bellinger_dikw}. La información surge cuando los datos se relacionan entre sí y adquieren significado a través de esa conexión \parencite[p.~1]{bellinger_dikw}. Por ejemplo, el número de una mesa no dice nada aislado, pero ligado a un evento, a un mesero y a una cuenta permite saber quién atendió a qué grupo de invitados y cuánto consumió.
+Un dato es un hecho que se puede registrar y que tiene un significado implícito \parencite[p.~4]{elmasri_navathe}; por sí solo no dice más que su propia existencia \parencite[p.~1]{bellinger_dikw}. La información aparece cuando los datos se relacionan y esa conexión les da significado \parencite[p.~1]{bellinger_dikw}. El número de una mesa, aislado, no dice nada; ligado a un evento, a un mesero y a una cuenta, ya nos dice quién atendió a qué grupo de invitados y cuánto consumieron.
 
-Una base de datos es, en consecuencia, una colección de datos relacionados de manera lógica y coherente, que representa algún aspecto del mundo real y que se diseña y se puebla con un propósito específico \parencite[p.~5]{elmasri_navathe}. Para \textcite{date_intro_bd}, es un sistema computarizado cuyo objetivo es llevar el registro de la información y permitir que los usuarios la consulten y la actualicen (p.~2).
+Una base de datos es una colección de datos relacionados de forma lógica y coherente, que representa algo del mundo real y que se diseña y se llena con un propósito \parencite[p.~5]{elmasri_navathe}. Para \textcite{date_intro_bd} es un sistema computarizado cuyo objetivo es llevar el registro de la información y dejar que los usuarios la consulten y la actualicen (p.~2).
 
 \subsection{Sistema gestor de bases de datos}
 
-Un sistema gestor de bases de datos (SGBD) es el conjunto de programas que facilita los procesos de definir, construir, manipular y compartir bases de datos entre diversos usuarios y aplicaciones \parencite[p.~6]{elmasri_navathe}. Su función es mediar entre los archivos físicos y quienes usan la información, de manera que las aplicaciones no dependan de la forma en que los datos se almacenan. Frente a los sistemas de archivos tradicionales, en los que cada programa define y mantiene sus propios archivos, un SGBD concentra la definición de los datos en un catálogo y ofrece las características que se resumen en la Tabla~\ref{tab:caracteristicas-sgbd}.
+Un sistema gestor de bases de datos (SGBD) es el conjunto de programas que permite definir, construir, manipular y compartir bases de datos entre varios usuarios y aplicaciones \parencite[p.~6]{elmasri_navathe}. Media entre los archivos físicos y quienes usan la información, así que las aplicaciones no dependen de cómo se guardan los datos. Justo eso le faltaba a nuestro sistema anterior: cada programa en C leía y escribía sus propios archivos de texto, y nada revisaba que estuvieran bien. La Tabla~\ref{tab:caracteristicas-sgbd} resume lo que gana uno al usar un gestor.
 
 \begin{table}[H]
     \centering
@@ -26,14 +26,14 @@ Un sistema gestor de bases de datos (SGBD) es el conjunto de programas que facil
         \toprule
         \textbf{Característica} & \textbf{Descripción} \\
         \midrule
-        Integración & Los datos se concentran en un solo repositorio en lugar de archivos independientes e inconexos. \\
+        Integración & Los datos están en un solo lugar, no en archivos sueltos. \\
         Persistencia & Los datos sobreviven a los programas que los crearon y solo cambian por una petición al gestor. \\
-        Redundancia controlada & La duplicación se evita mediante la normalización y, cuando existe a propósito, el gestor mantiene las copias sincronizadas. \\
-        Integridad & Los datos cumplen las restricciones declaradas en el catálogo, que el gestor valida en cada actualización. \\
-        Independencia de datos & El esquema físico o lógico puede cambiar sin modificar los programas que acceden a los datos. \\
-        Seguridad & Solo los usuarios autorizados pueden leer o modificar cada objeto, según los privilegios que se les otorgan. \\
-        Concurrencia & Varios usuarios operan al mismo tiempo sin producir lecturas sucias ni actualizaciones perdidas. \\
-        Recuperación & Tras una falla, la base regresa a un estado consistente que conserva las transacciones confirmadas. \\
+        Redundancia controlada & La duplicación se evita normalizando, y cuando existe a propósito el gestor mantiene las copias al día. \\
+        Integridad & Los datos cumplen las restricciones declaradas, y el gestor las revisa en cada cambio. \\
+        Independencia de datos & El esquema puede cambiar sin tocar los programas que usan los datos. \\
+        Seguridad & Cada usuario solo puede leer o modificar lo que se le permitió. \\
+        Concurrencia & Varios usuarios trabajan a la vez sin lecturas sucias ni actualizaciones perdidas. \\
+        Recuperación & Después de una falla, la base regresa a un estado consistente con lo que ya se confirmó. \\
         \bottomrule
     \end{tabularx}
     \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
@@ -41,62 +41,127 @@ Un sistema gestor de bases de datos (SGBD) es el conjunto de programas que facil
     \label{tab:caracteristicas-sgbd}
 \end{table}
 
-Estas características se ejercen mediante cuatro sublenguajes que, en los gestores basados en SQL, conviven en una misma interfaz \parencites[pp.~38--41]{elmasri_navathe}[pp.~42--44]{silberschatz_dbconcepts}: el lenguaje de definición de datos (DDL), con el que se crean tablas, dominios y restricciones; el lenguaje de manipulación de datos (DML), con el que se insertan, modifican, borran y consultan los datos; el lenguaje de control de datos (DCL), que administra los privilegios de los usuarios; y el lenguaje de control de transacciones (TCL), que delimita las unidades de trabajo que se confirman o se descartan por completo.
+En los gestores basados en SQL estas características se usan con cuatro sublenguajes que conviven en la misma interfaz \parencites[pp.~38--41]{elmasri_navathe}[pp.~42--44]{silberschatz_dbconcepts}: el de definición de datos (DDL), para crear tablas, dominios y restricciones; el de manipulación (DML), para insertar, modificar, borrar y consultar; el de control (DCL), para los privilegios; y el de control de transacciones (TCL), para delimitar el trabajo que se confirma o se descarta completo.
 
-Para separar las aplicaciones de los detalles de almacenamiento, los gestores siguen la arquitectura de tres niveles propuesta por el comité ANSI/SPARC \parencite[pp.~36--37]{elmasri_navathe}: el nivel interno describe cómo se almacenan los datos, el nivel conceptual describe la estructura lógica de toda la base y el nivel externo ofrece vistas con la porción de datos que interesa a cada grupo de usuarios. Gracias a esta separación, un cambio en un nivel no obliga a modificar el nivel superior ni los programas de aplicación \parencite[pp.~37--38]{elmasri_navathe}.
+Para separar las aplicaciones de los detalles de almacenamiento, los gestores siguen la arquitectura de tres niveles del comité ANSI/SPARC \parencite[pp.~36--37]{elmasri_navathe}: el nivel interno dice cómo se guardan los datos, el conceptual describe la estructura lógica de toda la base y el externo ofrece vistas con lo que le interesa a cada grupo de usuarios. Así, un cambio en un nivel no obliga a cambiar el de arriba ni los programas \parencite[pp.~37--38]{elmasri_navathe}.
 
 \subsection{Ciclo de vida de una base de datos}
 
-Una base de datos real tiene un ciclo de vida de muchos años, durante el cual debe evolucionar conforme cambian los requerimientos \parencite[p.~8]{elmasri_navathe}. Su desarrollo se divide en etapas que van de la idea del negocio a la operación, y cada una produce un entregable que sirve de entrada a la siguiente. Este proyecto siguió esas etapas, que se describen a continuación junto con la práctica en que se trabajó cada una.
+Una base real vive muchos años y tiene que cambiar conforme cambian los requerimientos \parencite[p.~8]{elmasri_navathe}. Su desarrollo pasa por etapas, y cada una entrega algo que usa la siguiente. Nosotros seguimos esas etapas, como se ve en la Tabla~\ref{tab:ciclo-de-vida}.
 
-\begin{enumerate}[label=\arabic*.]
-    \item \textbf{Recolección y análisis de requerimientos.} Se documenta qué información necesita la organización y qué operaciones realiza sobre ella \parencite[p.~8]{elmasri_navathe}. En el proyecto corresponde a la entrevista con el cliente de la Práctica~1.
-    \item \textbf{Diseño conceptual.} Los requerimientos se expresan en un modelo semántico independiente del gestor, como el modelo entidad-relación \parencite[pp.~9--10]{chen_er_model}. Se realizó en las prácticas~1 y~2.
-    \item \textbf{Diseño lógico.} El esquema conceptual se traduce al modelo del gestor elegido, por lo general el relacional, mediante reglas de transformación \parencite[p.~289]{elmasri_navathe}. Corresponde a la Práctica~3.
-    \item \textbf{Diseño físico e implementación.} El esquema lógico se escribe en sentencias DDL, se ejecuta en el gestor y la base se puebla con los datos iniciales \parencites[p.~41]{date_intro_bd}[p.~31]{elmasri_navathe}. Se realizó en las prácticas~3 y~4.
-    \item \textbf{Pruebas y operación.} Se comprueba que la base proteja sus reglas y se pone en uso mediante las aplicaciones \parencite[pp.~43--45]{elmasri_navathe}. Las pruebas corresponden a las prácticas~4 y~5.
-\end{enumerate}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{3.6cm} >{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}p{2.2cm}}
+        \toprule
+        \textbf{Etapa} & \textbf{Qué se hace} & \textbf{Prácticas} \\
+        \midrule
+        Requerimientos & Se documenta qué información necesita el negocio y qué hace con ella \parencite[p.~8]{elmasri_navathe} & 1 \\
+        Diseño conceptual & Los requerimientos pasan a un modelo independiente del gestor, como el entidad-relación \parencite[pp.~9--10]{chen_er_model} & 1 y 2 \\
+        Diseño lógico & El modelo conceptual se traduce al relacional con reglas de transformación \parencite[p.~289]{elmasri_navathe} y se normaliza & 3 y 6 \\
+        Diseño físico e implementación & El esquema se escribe en DDL, se ejecuta en el gestor y se llena con los datos iniciales \parencites[p.~41]{date_intro_bd}[p.~31]{elmasri_navathe} & 3 y 4 \\
+        Pruebas y operación & Se comprueba que la base proteja sus reglas y se pone en uso con las aplicaciones \parencite[pp.~43--45]{elmasri_navathe} & 4, 5 y 7 a 12 \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Etapas del ciclo de vida y en qué práctica las trabajamos}
+    \label{tab:ciclo-de-vida}
+\end{table}
 
 \subsection{Modelo entidad-relación y su extensión}
 
-El modelo entidad-relación, propuesto por \textcite{chen_er_model}, representa el mundo real mediante entidades, que son los objetos de interés; atributos, que son sus propiedades; y relaciones, que son las asociaciones entre entidades. Un atributo puede ser simple o compuesto, monovaluado o multivaluado, y almacenado o derivado, cuando su valor se calcula a partir de otros datos \parencite{elmasri_navathe}. Cada relación tiene un grado, que es el número de entidades que participan en ella, y restricciones estructurales que se expresan con la notación $(\mathit{min}, \mathit{max})$: el mínimo indica si la participación de una entidad es obligatoria y el máximo, con cuántas instancias de la otra entidad puede asociarse \parencite{elmasri_navathe}.
+El modelo entidad-relación, propuesto por \textcite{chen_er_model}, representa el mundo real con entidades, que son los objetos que nos interesan; atributos, que son sus propiedades; y relaciones, que son las asociaciones entre entidades. Un atributo puede ser simple o compuesto, monovaluado o multivaluado, y almacenado o derivado, cuando su valor se calcula de otros datos \parencite{elmasri_navathe}. Cada relación tiene un grado, el número de entidades que participan, y restricciones estructurales que escribimos como $(\mathit{min}, \mathit{max})$: el mínimo dice si la participación es obligatoria y el máximo, con cuántas instancias de la otra entidad se puede asociar \parencite{elmasri_navathe}.
 
-Una entidad débil es aquella que no tiene una clave propia suficiente para identificarse y depende de una entidad propietaria a través de una relación identificadora; su clave se forma con la clave de la propietaria y una clave parcial \parencite{elmasri_navathe}. Por ejemplo, la mesa número tres solo se distingue si se sabe a qué evento pertenece.
+Una entidad débil no tiene una clave propia suficiente y depende de una entidad propietaria a través de una relación identificadora; su clave se forma con la de la propietaria y una clave parcial \parencite{elmasri_navathe}. La mesa número tres, por ejemplo, solo se distingue si sabemos de qué evento es.
 
-El modelo entidad-relación extendido (EER) añade los conceptos de especialización y generalización, con los que una entidad general, o superclase, se divide en subclases que heredan sus atributos y agregan los propios \parencite{elmasri_navathe}. Una especialización está sujeta a dos restricciones: de disyunción, que indica si una instancia puede pertenecer a una sola subclase (disjunta) o a varias (solapada), y de completitud, que indica si toda instancia de la superclase debe pertenecer a alguna subclase (total) o no (parcial). El modelo extendido también contempla relaciones de grado superior, como las ternarias, que se justifican cuando ningún par de las entidades participantes determina a la tercera.
+El modelo entidad-relación extendido (EER) agrega la especialización y la generalización: una entidad general, o superclase, se divide en subclases que heredan sus atributos y agregan los suyos \parencite{elmasri_navathe}. Una especialización tiene dos restricciones: de disyunción, si una instancia puede estar en una sola subclase (disjunta) o en varias (solapada), y de completitud, si toda instancia de la superclase debe estar en alguna subclase (total) o no (parcial). El modelo extendido también admite relaciones de grado mayor, como las ternarias, que se justifican cuando ningún par de entidades determina a la tercera.
 
 \subsection{Modelo relacional}
 
-El modelo relacional representa la base de datos como una colección de relaciones, o tablas, en las que cada fila es una tupla y cada columna es un atributo cuyo valor pertenece a un dominio, es decir, a un conjunto de valores atómicos permitidos \parencite{elmasri_navathe}. Una clave candidata es un conjunto mínimo de atributos que identifica de forma única a cada tupla; la clave primaria es la candidata que se elige para ese fin, y una clave foránea es un conjunto de atributos que hace referencia a la clave primaria de otra relación.
+El modelo relacional representa la base como una colección de relaciones, o tablas, donde cada fila es una tupla y cada columna es un atributo cuyo valor pertenece a un dominio, un conjunto de valores atómicos permitidos \parencite{elmasri_navathe}. Una clave candidata es un conjunto mínimo de atributos que identifica a cada tupla; la clave primaria es la candidata que elegimos para eso, y una clave foránea es un conjunto de atributos que apunta a la clave primaria de otra relación.
 
-Sobre estas estructuras se definen las restricciones de integridad del modelo \parencite{elmasri_navathe}: la restricción de dominio exige que cada valor pertenezca al dominio de su atributo; la de clave, que no existan dos tuplas con la misma clave; la de integridad de entidad, que la clave primaria nunca sea nula; y la de integridad referencial, que toda clave foránea haga referencia a una tupla que exista.
+Sobre estas estructuras se definen las restricciones de integridad \parencite{elmasri_navathe}: la de dominio exige que cada valor pertenezca al dominio de su atributo; la de clave, que no haya dos tuplas con la misma clave; la de integridad de entidad, que la clave primaria nunca sea nula; y la de integridad referencial, que toda clave foránea apunte a una tupla que exista.
 
-El paso del modelo extendido al relacional se realiza con un conjunto de reglas de transformación \parencite[p.~289]{elmasri_navathe}. Las reglas que se aplicaron en el proyecto convierten cada entidad fuerte en una tabla; descomponen los atributos compuestos en sus componentes; llevan cada atributo multivaluado a una tabla propia; transforman las relaciones uno a muchos en una clave foránea del lado de muchos, las de muchos a muchos en una tabla intermedia y las de uno a uno en una clave foránea única; convierten las relaciones de grado superior en una tabla cuya clave combina las claves de las entidades participantes; forman la clave de cada entidad débil con la de su propietaria; y representan las jerarquías con una de varias estrategias, como una tabla por superclase y una por subclase.
+El paso del modelo extendido al relacional se hace con reglas de transformación \parencite[p.~289]{elmasri_navathe}. Las que usamos convierten cada entidad fuerte en una tabla; separan los atributos compuestos en sus partes; llevan cada atributo multivaluado a su propia tabla; vuelven las relaciones uno a muchos una clave foránea del lado de muchos, las de muchos a muchos una tabla intermedia y las de uno a uno una clave foránea única; convierten las relaciones de grado mayor en una tabla cuya clave junta las claves de las participantes; forman la clave de cada entidad débil con la de su propietaria; y representan las jerarquías con una tabla para la superclase y una para cada subclase.
+
+\subsection{Dependencias funcionales y normalización}
+
+Una dependencia funcional $X \rightarrow Y$ dice que dos filas que coinciden en $X$ coinciden también en $Y$ \parencite[cap.~14]{elmasri_navathe}. Tiene que valer para cualquier estado válido de la tabla, no solo para los datos de hoy, así que sale de una regla del negocio y no de mirar los datos. El cierre $X^{+}$ es todo lo que $X$ determina, y un conjunto mínimo de dependencias es uno sin atributos ni dependencias de sobra. Dos conjuntos son equivalentes si cada dependencia de uno se deduce del otro \parencite[cap.~15]{elmasri_navathe}.
+
+La normalización revisa una tabla contra una serie de formas normales para quitarle las redundancias que provocan anomalías al insertar, borrar o actualizar \parencite[cap.~14]{elmasri_navathe}. Usamos estas:
+
+\begin{itemize}
+    \item \textbf{1FN:} valores atómicos, un solo tipo por columna, nombres de columna únicos, y el orden de las filas no importa.
+    \item \textbf{2FN:} ningún atributo no primo depende de una parte de una clave.
+    \item \textbf{3FN:} en toda dependencia $X \rightarrow A$ no trivial, $X$ es superclave o $A$ es primo, es decir, no hay dependencias transitivas.
+    \item \textbf{FNBC:} en toda dependencia $X \rightarrow A$ no trivial, $X$ es superclave.
+\end{itemize}
+
+Cuando una tabla no cumple, se descompone en dos o más. Una buena descomposición no pierde información, porque al reunir las tablas regresa exactamente la original, y conserva las dependencias, porque cada una se puede revisar dentro de una sola tabla \parencite[cap.~15]{elmasri_navathe}.
+
+\subsection{Álgebra y cálculo relacional}
+
+El álgebra relacional es un lenguaje formal de consultas que define operaciones sobre relaciones y que es la base teórica de SQL \parencite[cap.~8]{elmasri_navathe}. Sus operaciones toman relaciones y devuelven una relación, así que se pueden encadenar. La Tabla~\ref{tab:algebra} resume las que usamos.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{3.8cm} >{\centering\arraybackslash}p{1.2cm} >{\RaggedRight\arraybackslash}X}
+        \toprule
+        \textbf{Operación} & \textbf{Símbolo} & \textbf{Qué hace} \\
+        \midrule
+        Selección & $\sigma$ & Deja las filas que cumplen una condición \\
+        Proyección & $\pi$ & Deja ciertas columnas y quita las filas repetidas \\
+        Renombrar & $\rho$ & Cambia el nombre de una relación o de sus atributos \\
+        Unión, intersección y diferencia & $\cup\ \cap\ -$ & Operaciones de conjuntos entre relaciones compatibles \\
+        Producto cartesiano & $\times$ & Combina cada fila de una relación con cada fila de la otra \\
+        Reunión natural y theta & $\bowtie$ & Combina las filas que coinciden en los atributos comunes o en una condición \\
+        Reunión externa izquierda & $\leftouterjoin$ & Como la reunión, pero conserva las filas de la izquierda sin pareja, con nulos \\
+        División & $\div$ & Responde preguntas con «todos»: las filas que se combinan con cada fila del divisor \\
+        Agrupación & $\gamma$ & Agrupa y calcula funciones como \texttt{count}, \texttt{sum} o \texttt{max} \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Operaciones del álgebra relacional que usamos}
+    \label{tab:algebra}
+\end{table}
+
+El álgebra dice \emph{cómo} obtener el resultado, paso por paso. El cálculo relacional, en cambio, solo dice \emph{qué} se quiere: describe con una fórmula lógica las tuplas del resultado, con cuantificadores como «existe» ($\exists$) y «para todo» ($\forall$), y deja al gestor decidir cómo obtenerlas \parencite[cap.~8]{elmasri_navathe}. Los dos tienen el mismo poder expresivo, y SQL toma ideas de ambos. Para ejecutar el álgebra usamos RelaX, una calculadora en el navegador que dibuja el árbol de cada consulta \parencite{relax}.
 
 \subsection{Implementación en un gestor relacional}
 
-Los conceptos anteriores se hacen cumplir en el gestor mediante las sentencias de SQL. En esta sección se describen los mecanismos de PostgreSQL que se utilizaron en el proyecto.
+Los conceptos anteriores se vuelven reales con las sentencias de SQL. Estos son los mecanismos de PostgreSQL que usamos.
 
 \subsubsection{Restricciones de dominio}
 
-Al definir una tabla, cada columna recibe un tipo de dato y, opcionalmente, restricciones que acotan sus valores \parencite{postgres_constraints}: \texttt{NOT NULL} impide que la columna quede vacía; \texttt{DEFAULT} asigna un valor inicial cuando no se especifica uno; \texttt{UNIQUE} impide que dos filas repitan el mismo valor o combinación de valores; y \texttt{CHECK} exige que cada fila cumpla una condición, ya sea un rango, una lista de valores permitidos, un formato o una comparación entre columnas. Cuando un mismo tipo y una misma precisión se repiten en varias tablas, la sentencia \texttt{CREATE DOMAIN} permite definirlos una sola vez con un nombre propio y reutilizarlos \parencite{postgres_createdomain}.
+Al definir una tabla, cada columna recibe un tipo y, si hace falta, restricciones que acotan sus valores \parencite{postgres_constraints}: \texttt{NOT NULL} impide que quede vacía; \texttt{DEFAULT} le da un valor cuando no se especifica; \texttt{UNIQUE} impide que dos filas repitan el mismo valor; y \texttt{CHECK} exige que cada fila cumpla una condición, como un rango, una lista de valores, un formato o una comparación entre columnas. Cuando el mismo tipo se repite en varias tablas, \texttt{CREATE DOMAIN} lo define una sola vez con nombre propio \parencite{postgres_createdomain}.
 
 \subsubsection{Integridad referencial}
 
-Una clave foránea se declara con \texttt{FOREIGN KEY} y hace que el gestor rechace cualquier fila que apunte a un renglón inexistente \parencite{postgres_constraints}. La declaración incluye además una acción referencial, que determina qué ocurre con las filas hijas cuando se borra o se actualiza la fila padre: \texttt{RESTRICT} impide la operación mientras existan hijas; \texttt{CASCADE} la propaga a las hijas; \texttt{SET NULL} deja la referencia en nulo; y \texttt{SET DEFAULT} la reemplaza por un valor por omisión. La elección depende de la regla del negocio: \texttt{CASCADE} corresponde cuando la hija no tiene sentido sin su padre, como una entidad débil, y \texttt{RESTRICT} cuando el padre no debe desaparecer mientras algo dependa de él.
+Una clave foránea se declara con \texttt{FOREIGN KEY}, y el gestor rechaza cualquier fila que apunte a un renglón que no existe \parencite{postgres_constraints}. La declaración incluye una acción referencial, que dice qué pasa con las filas hijas cuando se borra o se actualiza la fila padre: \texttt{RESTRICT} lo impide mientras haya hijas; \texttt{CASCADE} lo propaga; \texttt{SET NULL} deja la referencia en nulo; y \texttt{SET DEFAULT} la cambia por un valor por omisión. \texttt{CASCADE} conviene cuando la hija no tiene sentido sin su padre, como una entidad débil, y \texttt{RESTRICT} cuando el padre no debe desaparecer mientras algo dependa de él.
 
-\subsubsection{Disparadores y vistas}
+\subsubsection{Vistas, disparadores y procedimientos}
 
-Algunas reglas del negocio relacionan varias filas o varias tablas y no pueden expresarse con una restricción de columna. Para ellas se emplean disparadores, que son funciones que el gestor ejecuta automáticamente antes o después de una inserción, actualización o borrado, y que pueden rechazar la operación o modificar los datos \parencite{postgres_triggers}. Por su parte, una vista es una consulta almacenada con un nombre, que se consulta como si fuera una tabla \parencite{postgres_createview}; se utiliza para calcular atributos derivados sin guardarlos, de modo que su valor nunca queda desactualizado, y para ofrecer a cada grupo de usuarios solo la porción de datos que necesita.
+Una vista es una consulta guardada con nombre que se consulta como si fuera una tabla \parencite{postgres_createview}. Sirve para calcular atributos derivados sin guardarlos, así que nunca se desactualizan, y para darle a cada grupo de usuarios solo la parte de los datos que necesita.
+
+Algunas reglas del negocio involucran varias filas o varias tablas y no caben en una restricción de columna. Para ellas están los disparadores: funciones que el gestor corre solo, antes o después de un \texttt{INSERT}, \texttt{UPDATE} o \texttt{DELETE}, y que pueden rechazar la operación o cambiar los datos \parencite{postgres_triggers}.
+
+Un procedimiento almacenado es un programa guardado en la base que se llama con \texttt{CALL} \parencite{postgres_createprocedure}. Agrupa varias operaciones que deben hacerse completas, como registrar un pago y cerrar la cuenta, y valida todo antes de tocar los datos. Si se declara \texttt{SECURITY DEFINER}, corre con los permisos de su dueño, así que podemos quitarle a la aplicación el permiso directo sobre una tabla y dejarle solo el de llamar al procedimiento.
 
 \subsubsection{Transacciones}
 
-Una transacción es una unidad de trabajo que agrupa varias operaciones y que debe ejecutarse completa o no ejecutarse \parencite{postgres_transactions}. Las transacciones cumplen las propiedades conocidas como ACID: atomicidad, porque sus operaciones se aplican todas o ninguna; consistencia, porque llevan la base de un estado válido a otro; aislamiento, porque su ejecución no se ve afectada por otras transacciones concurrentes; y durabilidad, porque sus cambios confirmados persisten aun ante fallas \parencite{elmasri_navathe}. En SQL, una transacción inicia con \texttt{BEGIN}, se confirma con \texttt{COMMIT} y se descarta con \texttt{ROLLBACK}. Dentro de ella, \texttt{SAVEPOINT} marca un punto de recuperación al que es posible regresar con \texttt{ROLLBACK TO} sin descartar el trabajo anterior \parencite{postgres_savepoint}.
+Una transacción es una unidad de trabajo que se hace completa o no se hace \parencite{postgres_transactions}. Cumple las propiedades ACID: atomicidad, porque sus operaciones se aplican todas o ninguna; consistencia, porque lleva la base de un estado válido a otro; aislamiento, porque otras transacciones al mismo tiempo no la afectan; y durabilidad, porque lo confirmado sobrevive a una falla \parencite{elmasri_navathe}. En SQL empieza con \texttt{BEGIN}, se confirma con \texttt{COMMIT} y se descarta con \texttt{ROLLBACK}. Dentro de ella, \texttt{SAVEPOINT} marca un punto al que se puede regresar con \texttt{ROLLBACK TO} sin perder lo anterior \parencite{postgres_savepoint}.
 
 \subsubsection{Control de acceso}
 
-El acceso a la base se administra mediante roles, que pueden representar a un usuario o a un grupo de usuarios \parencite{postgres_roles}. Con \texttt{GRANT} se otorgan privilegios sobre cada objeto, como leer, insertar, modificar o borrar en una tabla, y con \texttt{REVOKE} se retiran \parencite{postgres_privileges}. El principio de mínimo privilegio consiste en conceder a cada rol únicamente los permisos que su función requiere, de modo que un error en una aplicación o un acceso indebido no pueda afectar más datos de los necesarios.
+El acceso se administra con roles, que pueden ser un usuario o un grupo \parencite{postgres_roles}. Con \texttt{GRANT} se dan privilegios sobre cada objeto, como leer, insertar, modificar o borrar en una tabla, o ejecutar un procedimiento, y con \texttt{REVOKE} se quitan \parencite{postgres_privileges}. El principio de mínimo privilegio consiste en dar a cada rol solo lo que su función necesita, para que un error en la aplicación o un acceso indebido no alcance más datos de los necesarios.
 
 \subsubsection{Carga masiva de datos}
 
-Para poblar una base con volúmenes grandes de datos, insertar cada fila con una sentencia \texttt{INSERT} resulta lento, porque cada sentencia se procesa por separado. La sentencia \texttt{COPY} de PostgreSQL, y su variante \texttt{\textbackslash copy} del cliente \texttt{psql}, transfiere el contenido completo de un archivo a una tabla en una sola operación \parencite{postgres_copy}, por lo que es el mecanismo recomendado para la carga inicial de una base de datos.
+Para llenar una base con muchos datos, un \texttt{INSERT} por fila es lento porque cada sentencia se procesa por separado. \texttt{COPY}, y su variante \texttt{\textbackslash copy} de \texttt{psql}, pasa un archivo completo a una tabla en una sola operación \parencite{postgres_copy}, así que es lo recomendado para la carga inicial.
+
+\subsection{Contenedores e integración continua}
+
+Un contenedor empaqueta un programa con todo lo que necesita para correr, aislado del resto del sistema \parencite{docker_what_is_container}. Con Docker Compose describimos en un archivo varios contenedores que trabajan juntos, como la base y el programa que corre las consultas, y los levantamos con un solo comando \parencite{docker_compose}. Así cualquiera que clone el repositorio obtiene la misma base, sin instalar PostgreSQL.
+
+La integración continua consiste en que cada cambio que se propone al repositorio se pruebe solo antes de fusionarlo. Con GitHub Actions, cada solicitud de extracción dispara un flujo de trabajo que arma la base desde cero y corre las pruebas; si algo falla, la solicitud queda marcada en rojo \parencite{github_actions}.
