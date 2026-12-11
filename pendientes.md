@@ -31,13 +31,13 @@
 | Prácticas 4 y 5 en el proyecto asignado | ◐ | Samy | Restricciones de dominio, auditorías y `integridad-almacen.md` |
 | Prácticas 6, 7 y 8 · proyecto propio | ✔ | Adrian | Está en el PR #48; falta la revisión de Samy |
 | Prácticas 6, 7 y 8 · proyecto asignado | ◐ | Samy | Prueba en un clon limpio y su trabajo individual |
-| Prácticas 9 a 12 · proyecto propio | ✔ | Adrian | Está en el PR #49; falta el PR que falla y el que pasa en GitHub Actions |
+| Prácticas 9 a 12 · proyecto propio | ✔ | Adrian | Está en el PR #49, que pasa GitHub Actions; el #50 falla a propósito. Falta la revisión de Samy |
 | Prácticas 9 a 12 · proyecto asignado | ✘ | Samy | El ejercicio 3.4 |
-| GitHub Pages de fuentes alternas | ◐ | Adrian | En construcción |
+| GitHub Pages de fuentes alternas | ✔ | Adrian | Publicado en <https://actronix09.github.io/fuentes-alternas/> |
 | Presentación | ◐ | Los dos | Está en Canva; falta subirla al repositorio |
-| Exposición (7 + 3 + 3 min) | ◐ | Los dos | Landing, fichas de los artículos de Samy y ensayo |
+| Exposición (7 + 3 + 3 min) | ◐ | Los dos | Confirmar qué pide la final y ensayar |
 | Demo web | ✔ | Adrian | Probar en celular y el plan B en la laptop |
-| Inicio del README | ◐ | Los dos | Enlaces a fuentes alternas, presentación, fichas y qué hizo cada quien |
+| Inicio del README y landing | ◐ | Samy | Cambiar el fork viejo por fuentes alternas en `web/index.html` y el README (rama `correcciones-practicas`), el texto de «Cambios en el equipo» y qué hizo cada quien |
 
 ---
 
@@ -47,7 +47,8 @@
 | :-- | :-- | :-- | :-- |
 | [#47](https://github.com/Actronix09/BD-Sistema-de-Comandas/pull/47) | `correcciones-practicas` → `main` | Correcciones de las prácticas anteriores | Sin revisión de Samy |
 | [#48](https://github.com/Actronix09/BD-Sistema-de-Comandas/pull/48) | `practica6-8` → `main` | Normalización, álgebra relacional y contenedor | Sin revisión de Samy; tiene 0 commits suyos |
-| [#49](https://github.com/Actronix09/BD-Sistema-de-Comandas/pull/49) | `practica9-12` → `practica6-8` | Cálculo, vistas, consultas, disparadores, procedimientos y CI | Se fusiona después del #48 |
+| [#49](https://github.com/Actronix09/BD-Sistema-de-Comandas/pull/49) | `practica9-12` → `practica6-8` | Cálculo, vistas, consultas, disparadores, procedimientos y CI | Pasa GitHub Actions; se fusiona después del #48 |
+| [#50](https://github.com/Actronix09/BD-Sistema-de-Comandas/pull/50) | `practica9-12-pr-falla` → `practica9-12` | Una tolerancia de 50 pesos en la regla de pagos | Falla a propósito en las pruebas de la Parte 4; cerrado sin fusionar |
 
 ---
 
@@ -111,7 +112,7 @@ El repositorio tiene tres data warehouses (sismos, agua de la CDMX y obra públi
 | Tema | Qué hacer |
 | :-- | :-- |
 | Idioma | `README.md`, `consultas-sistema.md` y `consultas-individuales.md` están en inglés. Solo el README del contenedor va en inglés |
-| Commits en el repo del equipo | Tiene 0 commits en `BD-Sistema-de-Comandas`. Los primeros pueden ser el cambio de enlaces de la 3.1 y una sección que enlace su trabajo en fuentes alternas, en días distintos |
+| Commits en el repo del equipo | Al 11-Diciembre tiene 0 commits en `BD-Sistema-de-Comandas`. El primero es el cambio de enlaces de la 3.1 en `correcciones-practicas`: la tarjeta y la liga del proyecto asignado en `web/index.html`, el bloque del proyecto asignado y «Cambios en el equipo» en el README. En `practica6-8`, ligar las filas «Almacén y formas normales» y «Álgebra del proyecto asignado» a su trabajo en fuentes alternas |
 | Revisiones | Aprobar los PR #47, #48 y #49, y revisar el disparador `fijar_precio_cobrado` y la vista `v_cuenta` de la migración 003 |
 | Artículos | Los tres de la presentación son suyos: hacer sus fichas y ensayar su minuto por artículo |
 
@@ -134,7 +135,7 @@ Cada minuto de más descuenta un punto. Participan los dos.
 | Modelo entidad-relación | ✔ | `modelo/diagrama-er.svg` y diapositiva 5 |
 | Modelo extendido y por qué hacía falta | ✔ | `modelo/diagrama-eer-chen.svg` y diapositiva 6 |
 | Modelo relacional con PK y FK | ✔ | `modelo/diagrama-relacional.svg` (4-Diciembre) y diapositiva 7, ya actualizada |
-| Landing en GitHub Pages, abierta en línea | ◐ | Responde, pero el título y el sello de `web/index.html` siguen diciendo «Prácticas 4 y 5» |
+| Landing en GitHub Pages, abierta en línea | ✔ | El título y el sello ya dicen «Proyecto final» |
 | Demo: cualquiera cambia la base desde el navegador | ✔ | <https://actronix09.github.io/Sistema-de-Comandas/> → Tailscale Funnel → servidor en C → PostgreSQL |
 | Registro de prueba y su `SELECT` en vivo | ✘ | Capturar el registro, buscar la fila y guardar la evidencia |
 | Normalización: dependencias, 3FN y FNBC | ✔ | `docs/practica6-8/normalizacion.md` |
@@ -145,12 +146,15 @@ Cada minuto de más descuenta un punto. Participan los dos.
 | Qué se muestra | Estado | Dónde está o qué falta |
 | :-- | :--: | :-- |
 | Qué hace el sistema y con qué datos | ✔ | El README de `fuentes-alternas`: tres DW con su hecho nuevo desde una fuente oficial |
-| Versión estática publicada, desde su dirección | ◐ | Adrian está armando el GitHub Pages |
+| Versión estática publicada, desde su dirección | ✔ | <https://actronix09.github.io/fuentes-alternas/>: los tres tableros sin servidor |
 | Versión con backend: servicio, app y una consulta con resultado | ◐ | `iniciar.sh` y `sismos-usgs/compose.yml`. Hoy solo está arriba `fa-sismos-db`; falta elegir la consulta |
 | Un problema del montaje y cómo se resolvió | ✔ | El HTTP 500 de Statistics Canada |
 | Tres consultas en álgebra con árbol y su SQL | ✔ | `sismos-usgs/practicas-6-8/consultas-sistema.md` |
 
 ### Parte 3 · Artículos (3 min) → Samy
+
+Creemos que en la final ya no se presentan; hay que confirmarlo. Si los piden, ya están en la presentación.
+
 
 | Qué falta | Estado | Nota |
 | :-- | :--: | :-- |
@@ -191,7 +195,7 @@ Cada minuto de más descuenta un punto. Participan los dos.
 | :-- | :--: | :-- |
 | Landing del proyecto propio | ✔ | Primera línea del README |
 | Demo o instrucciones para ejecutarla | ✔ | Enlace a la demo en línea |
-| Repositorio del proyecto asignado y su versión publicada | ✘ | El README todavía enlaza el fork viejo de Sismos; falta `fuentes-alternas` y su Pages |
+| Repositorio del proyecto asignado y su versión publicada | ✘ | Samy: el README todavía enlaza el fork viejo de Sismos; falta `fuentes-alternas` y su Pages |
 | Presentación dentro del repositorio | ✘ | Exportar la de Canva (`EXPO_BD`) a PDF y subirla |
 | Fichas de los tres artículos en APA 7 con DOI | ✘ | |
 | Integrantes y qué hizo cada quien | ◐ | La tabla de alumnos está; falta qué hizo cada uno |
