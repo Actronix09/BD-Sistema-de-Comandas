@@ -634,7 +634,8 @@ FROM (
     FROM cuenta c
 ) t;
 
--- El consumo pagado no puede superar el saldo de la cuenta.
+-- El consumo pagado no puede superar el saldo de la cuenta, con una tolerancia
+-- de 50 pesos para no detener la caja por diferencias de redondeo.
 CREATE FUNCTION validar_pago_saldo() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -645,7 +646,7 @@ BEGIN
     FOR UPDATE;
     SELECT saldo INTO v_saldo FROM v_cuenta
     WHERE numero_evento = NEW.numero_evento AND secuencial = NEW.secuencial;
-    IF NEW.monto - COALESCE(NEW.monto_propina, 0) > v_saldo THEN
+    IF NEW.monto - COALESCE(NEW.monto_propina, 0) > v_saldo + 50 THEN
         RAISE EXCEPTION 'el pago excede el saldo de la cuenta (%)', v_saldo
             USING ERRCODE = 'check_violation';
     END IF;
