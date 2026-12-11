@@ -1,19 +1,25 @@
----
-tags:
-  - bases-de-datos
-  - proyecto
-  - exposicion
----
 # Pendientes del proyecto
 
-> [!info]+ En qué punto vamos (actualizado el 11-Diciembre-2026)
-> **Materia:** [[Bases de Datos]] · **Equipo:** Adrian (@Actronix09) y Samy (@Samuel-Hdzx07)
-> **Proyecto propio:** Sistema de Comandas Profesional
-> **Proyecto asignado:** [`Actronix09/fuentes-alternas`](https://github.com/Actronix09/fuentes-alternas). Ya no trabajamos con el fork viejo de Sismos (`Samuel-Hdzx07/Proyecto-Asig-Sismos`) ni con el repositorio del artículo (`Seismic_Data_Geosciences`).
-> **Exposición:** no exponemos en el segundo parcial; pasamos a la **exposición 3 (final)**, después de los demás equipos.
-> **Relacionadas:** [[Desarrollo Prácticas 6, 7 y 8]], [[Proyecto Parcial 1]], [[Análisis Técnico de los Tres Papers]]
->
-> **Estados:** ✔ listo · ◐ a medias · ✘ sin empezar
+**Actualizado:** 11-Diciembre-2026
+
+| | |
+| :-- | :-- |
+| **Equipo** | Adrian ([@Actronix09](https://github.com/Actronix09)) y Samy ([@Samuel-Hdzx07](https://github.com/Samuel-Hdzx07)) |
+| **Proyecto propio** | Sistema de Comandas Profesional |
+| **Proyecto asignado** | [`Actronix09/fuentes-alternas`](https://github.com/Actronix09/fuentes-alternas). El profesor aceptó que usemos este repositorio, que hicimos nosotros, siempre que cumpla con lo que piden las prácticas. Ya no usamos el fork viejo de Sismos ni el repositorio del artículo (`Seismic_Data_Geosciences`) |
+| **Exposición** | No exponemos en el segundo parcial; pasamos a la **exposición 3 (final)**, después de los demás equipos |
+
+**Estados:** ✔ listo · ◐ a medias · ✘ sin empezar
+
+## Índice
+
+1. [Resumen](#resumen)
+2. [Pull Requests abiertos](#pull-requests-abiertos)
+3. [Prácticas 1 a 5.1](#prácticas-1-a-51)
+4. [Proyecto asignado: fuentes alternas](#proyecto-asignado-fuentes-alternas)
+5. [Exposición](#exposición)
+6. [Demo web](#demo-web)
+7. [Qué se entrega al inicio del README](#qué-se-entrega-al-inicio-del-readme)
 
 ---
 
@@ -27,8 +33,9 @@ tags:
 | Prácticas 6, 7 y 8 · proyecto asignado | ◐ | Samy | Prueba en un clon limpio y su trabajo individual |
 | Prácticas 9 a 12 · proyecto propio | ✔ | Adrian | Está en el PR #49; falta el PR que falla y el que pasa en GitHub Actions |
 | Prácticas 9 a 12 · proyecto asignado | ✘ | Samy | El ejercicio 3.4 |
+| GitHub Pages de fuentes alternas | ◐ | Adrian | En construcción |
 | Presentación | ◐ | Los dos | Está en Canva; falta subirla al repositorio |
-| Exposición del primer parcial (7 + 3 + 3 min) | ◐ | Los dos | Landing, versión publicada de fuentes alternas, fichas de artículos y ensayo |
+| Exposición (7 + 3 + 3 min) | ◐ | Los dos | Landing, fichas de los artículos de Samy y ensayo |
 | Demo web | ✔ | Adrian | Probar en celular y el plan B en la laptop |
 | Inicio del README | ◐ | Los dos | Enlaces a fuentes alternas, presentación, fichas y qué hizo cada quien |
 
@@ -40,7 +47,7 @@ tags:
 | :-- | :-- | :-- | :-- |
 | [#47](https://github.com/Actronix09/BD-Sistema-de-Comandas/pull/47) | `correcciones-practicas` → `main` | Correcciones de las prácticas anteriores | Sin revisión de Samy |
 | [#48](https://github.com/Actronix09/BD-Sistema-de-Comandas/pull/48) | `practica6-8` → `main` | Normalización, álgebra relacional y contenedor | Sin revisión de Samy; tiene 0 commits suyos |
-| [#49](https://github.com/Actronix09/BD-Sistema-de-Comandas/pull/49) | `practica9-12` → `practica6-8` | Cálculo, vistas, consultas, disparadores, procedimientos y CI | Abierto el 11-Diciembre; el flujo de CI está corriendo. Se fusiona después del #48 |
+| [#49](https://github.com/Actronix09/BD-Sistema-de-Comandas/pull/49) | `practica9-12` → `practica6-8` | Cálculo, vistas, consultas, disparadores, procedimientos y CI | Se fusiona después del #48 |
 
 ---
 
@@ -59,14 +66,13 @@ tags:
 | 3.1 | Cambiar los enlaces del proyecto asignado a `fuentes-alternas` en `web/index.html` y el `README.md`, y llamarlo «repositorio del proyecto asignado» (en GitHub no es un fork) | Samy | ✘ |
 | 5.1 | Las preguntas 8, 9 y 10 del PDF traen la captura de la 7: tomar una captura de cada una con el prompt `\set PROMPT1 '2023630785 %/%R%# '` y reemplazar solo esas tres imágenes | Adrian | ✘ |
 
-> [!note] Base de la 5.1
-> `universidad_avanzada` solo vive en el contenedor `practica51-postgres`; no hay que borrarlo. Ya hay un respaldo en `sql/practica9-12/universidad/` (PR #49).
+`universidad_avanzada` solo vive en el contenedor `practica51-postgres`; no hay que borrarlo. Ya hay un respaldo en `sql/practica9-12/universidad/` (PR #49).
 
 ---
 
 ## Proyecto asignado: fuentes alternas
 
-El repositorio tiene tres data warehouses (sismos, agua de la CDMX y obra pública), cada uno con el modelo original del artículo y un hecho nuevo cargado desde una fuente pública. El trabajo de las prácticas está en la carpeta `sismos-usgs/`, en las ramas `practica6-8` y `practica9-12`. El último commit de Samy es del 7-Diciembre.
+El repositorio tiene tres data warehouses (sismos, agua de la CDMX y obra pública), cada uno con el modelo original del artículo y un hecho nuevo cargado desde una fuente pública. El trabajo de las prácticas está en la carpeta `sismos-usgs/`, en las ramas `practica6-8` y `practica9-12`. El último commit de Samy es del 7-Diciembre. Lo que importa es que cumpla con lo que pide cada práctica.
 
 ### Prácticas 4 y 5 (lo que pidió el profesor: carga, dominio e integridad del almacén)
 
@@ -107,17 +113,18 @@ El repositorio tiene tres data warehouses (sismos, agua de la CDMX y obra públi
 | Idioma | `README.md`, `consultas-sistema.md` y `consultas-individuales.md` están en inglés. Solo el README del contenedor va en inglés |
 | Commits en el repo del equipo | Tiene 0 commits en `BD-Sistema-de-Comandas`. Los primeros pueden ser el cambio de enlaces de la 3.1 y una sección que enlace su trabajo en fuentes alternas, en días distintos |
 | Revisiones | Aprobar los PR #47, #48 y #49, y revisar el disparador `fijar_precio_cobrado` y la vista `v_cuenta` de la migración 003 |
-| Versión publicada | `fuentes-alternas` no tiene GitHub Pages (404). Hay que publicarla para la Parte 2 de la exposición |
+| Artículos | Los tres de la presentación son suyos: hacer sus fichas y ensayar su minuto por artículo |
 
 ---
 
 ## Exposición
 
-> [!warning] Antes de seguir
-> - [ ] Confirmar con el docente si la exposición final pide lo mismo que la del primer parcial (13 minutos: 7 + 3 + 3) o si cambia.
-> - [ ] Ver las exposiciones de los demás equipos para saber qué pregunta y qué observa el docente.
->
-> Cada minuto de más descuenta un punto. Participan los dos.
+Antes de seguir:
+
+- [ ] Confirmar con el docente si la exposición final pide lo mismo que la del primer parcial (13 minutos: 7 + 3 + 3) o si cambia.
+- [ ] Ver las exposiciones de los demás equipos para saber qué pregunta y qué observa el docente.
+
+Cada minuto de más descuenta un punto. Participan los dos.
 
 ### Parte 1 · Proyecto propio (7 min) → Adrian
 
@@ -138,18 +145,18 @@ El repositorio tiene tres data warehouses (sismos, agua de la CDMX y obra públi
 | Qué se muestra | Estado | Dónde está o qué falta |
 | :-- | :--: | :-- |
 | Qué hace el sistema y con qué datos | ✔ | El README de `fuentes-alternas`: tres DW con su hecho nuevo desde una fuente oficial |
-| Versión estática publicada, desde su dirección | ✘ | No tiene Pages |
+| Versión estática publicada, desde su dirección | ◐ | Adrian está armando el GitHub Pages |
 | Versión con backend: servicio, app y una consulta con resultado | ◐ | `iniciar.sh` y `sismos-usgs/compose.yml`. Hoy solo está arriba `fa-sismos-db`; falta elegir la consulta |
 | Un problema del montaje y cómo se resolvió | ✔ | El HTTP 500 de Statistics Canada |
 | Tres consultas en álgebra con árbol y su SQL | ✔ | `sismos-usgs/practicas-6-8/consultas-sistema.md` |
 
-### Parte 3 · Artículos (3 min) → Los dos
+### Parte 3 · Artículos (3 min) → Samy
 
 | Qué falta | Estado | Nota |
 | :-- | :--: | :-- |
-| Los tres artículos en la presentación | ✔ | Kraska et al. (2018), Neo (2019) y Bao (2021), con cita en APA 7, DOI, problema, resultado y aporte (diapositivas 14 a 17) |
-| Confirmar quién leyó cada uno en la Práctica 1 | ✘ | Cada artículo lo presenta quien lo leyó. En el repo solo están los de Adrian: Aguilar Vera (2023), Machuca y Braul (2022) y Taipalus (2024) |
+| Los tres artículos en la presentación | ✔ | Kraska et al. (2018), Neo (2019) y Bao (2021), de la Práctica 1 de Samy, con cita en APA 7, DOI, problema, resultado y aporte (diapositivas 14 a 17) |
 | Fichas de los tres artículos en el README | ✘ | |
+| Ensayo: un minuto por artículo | ✘ | |
 
 ### Cómo exponer
 
@@ -178,7 +185,7 @@ El repositorio tiene tres data warehouses (sismos, agua de la CDMX y obra públi
 
 ---
 
-## Qué se entrega: visible al inicio del README
+## Qué se entrega al inicio del README
 
 | Punto | Estado | Qué hay o qué falta |
 | :-- | :--: | :-- |
@@ -189,7 +196,3 @@ El repositorio tiene tres data warehouses (sismos, agua de la CDMX y obra públi
 | Fichas de los tres artículos en APA 7 con DOI | ✘ | |
 | Integrantes y qué hizo cada quien | ◐ | La tabla de alumnos está; falta qué hizo cada uno |
 | Archivos de la práctica integrada: normalización, álgebra y grupo de RelaX | ◐ | Están en el PR #48 |
-
----
-
-[[Bases de Datos|← Índice]] | [[Desarrollo Prácticas 6, 7 y 8|← Prácticas 6, 7 y 8]]
