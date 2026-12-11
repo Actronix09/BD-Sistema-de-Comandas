@@ -1,0 +1,52 @@
+BEGIN
+== 1. Reporte: la vista reúne cinco tablas y da lo mismo que la consulta larga
+DO
+NOTICE:  ok: ambas suman 2261185.00
+ numero_evento |         mesero         | comandas | total_vendido 
+---------------+------------------------+----------+---------------
+             1 | Hugo Flores Aguilar    |        8 |        490.00
+             1 | Saúl García García     |       14 |        930.00
+             1 | Julia Aguilar González |       14 |        770.00
+
+
+== 2. Seguridad: comandas_consulta no lee la tabla usuario, pero sí la vista
+SET
+NOTICE:  ok: SELECT sobre usuario -> permission denied for table usuario
+NOTICE:  ok: SELECT nombre FROM usuario -> permission denied for table usuario
+NOTICE:  ok: SELECT sobre v_usuario -> permission denied for view v_usuario
+NOTICE:  ok: la vista no tiene contrasena_hash -> column "contrasena_hash" does not exist
+NOTICE:  ok: la vista no tiene fecha_nacimiento -> column "fecha_nacimiento" does not exist
+DO
+NOTICE:  ok: comandas_consulta lee 200 usuarios por la vista
+DO
+ id_usuario |       nombre        | usuario  |  rol   
+------------+---------------------+----------+--------
+          1 | Hugo Flores Aguilar | hflores1 | mesero
+          2 | Saúl García García  | sgarcia2 | mesero
+          3 | José Gómez Vázquez  | jgomez3  | mesero
+
+DO
+NOTICE:  ok: UPDATE de comandas_consulta sobre v_bebida -> permission denied for view v_bebida
+RESET
+
+== 3. Actualizable: v_bebida acepta UPDATE; la de reporte no
+ is_updatable |      table_name       
+--------------+-----------------------
+ YES          | v_bebida
+ YES          | v_usuario_consulta
+ NO           | v_venta_evento_mesero
+
+SET
+DO
+NOTICE:  ok: bebida 50 pasó de 30.00 a 35.00 por la vista y la tabla producto cambió igual
+NOTICE:  ok: cambiar categoria con comandas_app -> permission denied for view v_bebida
+RESET
+DO
+NOTICE:  ok: UPDATE de v_venta_evento_mesero -> cannot update view "v_venta_evento_mesero"
+SET
+NOTICE:  ok: cambiar categoria por v_bebida -> new row violates check option for view "v_bebida"
+DO
+RESET
+
+== Todo correcto; se revierte para no dejar cambios
+ROLLBACK
