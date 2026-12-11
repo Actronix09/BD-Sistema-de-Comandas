@@ -1,0 +1,47 @@
+SET
+BEGIN
+SELECT 1
+SELECT 7515
+== Antes
+ vivas | historicas | archivados | por_mover 
+-------+------------+------------+-----------
+ 37528 |          0 |          0 |     33230
+
+INSERT 0 33230
+UPDATE 201
+DELETE 33230
+
+== Después
+ vivas | historicas | archivados 
+-------+------------+------------
+  4298 |      33230 |        201
+
+NOTICE:  ok: 33230 comandas pasaron al histórico; vivas 4298 + históricas 33230 = 37528
+NOTICE:  ok: el importe total no cambió (2331190.00)
+NOTICE:  ok: ninguna clave está en las dos tablas ni repetida
+NOTICE:  ok: solo se movieron comandas de eventos finalizados con más de 6 meses
+DO
+
+== Repetir el archivado no mueve nada (el NOT EXISTS evita duplicar)
+NOTICE:  ok: el saldo de las 7515 cuentas no cambió al archivar
+INSERT 0 0
+
+== La clave primaria rechaza una comanda ya archivada
+DO
+
+== Permisos: la aplicación y la consulta leen el histórico, pero no lo escriben
+RESET
+SET
+NOTICE:  ok: segunda copia de la comanda 1 -> duplicate key value violates unique constraint "pk_comanda_historica"
+DO
+RESET
+NOTICE:  ok: DELETE de comandas_app sobre comanda_historica -> permission denied for table comanda_historica
+NOTICE:  ok: DELETE de comandas_app sobre comanda -> permission denied for table comanda
+SET
+NOTICE:  ok: comandas_consulta lee el histórico
+DO
+RESET
+
+== Todo correcto; se revierte para no dejar cambios
+ROLLBACK
+RESET

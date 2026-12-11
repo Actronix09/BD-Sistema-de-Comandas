@@ -1,0 +1,72 @@
+##### Primera corrida (confirma)
+SET
+BEGIN
+== Se archivan las comandas de eventos finalizados hace más de 12 meses
+SELECT 1
+
+-- Antes
+ en_comanda | en_historico | total | por_mover 
+------------+--------------+-------+-----------
+      37528 |            0 | 37528 |     28498
+
+INSERT 0 28498
+UPDATE 172
+DELETE 28498
+
+-- Después
+ en_comanda | en_historico | total | eventos_archivados 
+------------+--------------+-------+--------------------
+       9030 |        28498 | 37528 |                172
+
+
+-- Comprobaciones (cada una debe dar t)
+                    comprobacion                    | cuadra 
+----------------------------------------------------+--------
+ ninguna se perdió: vivas + históricas = original   | t
+ el importe tampoco cambió                          | t
+ se movieron exactamente las que tocaban            | t
+ ninguna quedó en las dos tablas                    | t
+ ninguna clave repetida entre las dos               | t
+ los eventos archivados ya no tienen comandas vivas | t
+
+DO
+COMMIT
+
+== Confirmado
+RESET
+##### Segunda corrida (ya no hay qué mover)
+SET
+BEGIN
+== Se archivan las comandas de eventos finalizados hace más de 12 meses
+SELECT 1
+
+-- Antes
+ en_comanda | en_historico | total | por_mover 
+------------+--------------+-------+-----------
+       9030 |        28498 | 37528 |         0
+
+INSERT 0 0
+UPDATE 0
+DELETE 0
+
+-- Después
+ en_comanda | en_historico | total | eventos_archivados 
+------------+--------------+-------+--------------------
+       9030 |        28498 | 37528 |                172
+
+
+-- Comprobaciones (cada una debe dar t)
+                    comprobacion                    | cuadra 
+----------------------------------------------------+--------
+ ninguna se perdió: vivas + históricas = original   | t
+ el importe tampoco cambió                          | t
+ se movieron exactamente las que tocaban            | t
+ ninguna quedó en las dos tablas                    | t
+ ninguna clave repetida entre las dos               | t
+ los eventos archivados ya no tienen comandas vivas | t
+
+DO
+COMMIT
+
+== Confirmado
+RESET
