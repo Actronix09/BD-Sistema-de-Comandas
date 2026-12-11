@@ -1,0 +1,88 @@
+name: practica9-12
+
+# Prácticas 9, 10, 11 y 12 · Parte 5. En cada Pull Request: levanta PostgreSQL,
+# reconstruye la base de comandas desde los scripts versionados (esquema,
+# migraciones y carga), carga la universidad, corre las consultas y las pruebas.
+# Si una prueba falla, el trabajo falla.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  base-y-pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:16.4-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+
+    steps:
+      - name: Clonar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Cliente de PostgreSQL
+        run: |
+          if ! command -v psql > /dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql-client
+          fi
+          psql --version
+
+      - name: Reconstruir la base de comandas desde cero (esquema, migraciones y carga)
+        run: |
+          BASE=comandas_ci PSQL="psql -X -q -v ON_ERROR_STOP=1" \
+            sql/practica9-12/2.1-base-desde-cero.sh
+
+      - name: Cargar universidad_avanzada
+        run: |
+          psql -X -q -v ON_ERROR_STOP=1 -d postgres -c "CREATE DATABASE universidad_avanzada ENCODING 'UTF8'"
+          psql -X -q -v ON_ERROR_STOP=1 -d universidad_avanzada \
+            -f sql/practica9-12/universidad/universidad_avanzada.sql > /dev/null
+
+      - name: Verificar los datos cargados (cifras esperadas)
+        run: |
+          comprobar() {   # comprobar "descripción" "consulta" esperado
+            obtenido="$(psql -X -At -v ON_ERROR_STOP=1 -d comandas_ci -c "$2")"
+            echo "$1: $obtenido (esperado $3)"
+            [ "$obtenido" = "$3" ]
+          }
+          comprobar "pagos" "SELECT count(*) FROM pago" 9640
+          comprobar "comandas" "SELECT count(*) FROM comanda" 37528
+          comprobar "cuentas" "SELECT count(*) FROM cuenta" 7515
+          comprobar "bitácora vacía tras la carga" "SELECT count(*) FROM bitacora" 0
+          comprobar "usuarios en la vista de seguridad" "SELECT count(*) FROM v_usuario_consulta" 200
+
+      - name: Consultas del 3.1
+        env:
+          PGDATABASE: comandas_ci
+        run: sql/practica9-12/consultas/correr.sh
+
+      - name: Cuestionario 21-40
+        run: psql -X -q -v ON_ERROR_STOP=1 -d universidad_avanzada -f sql/practica9-12/cuestionario-21-40.sql
+
+      - name: Pruebas de la Parte 4
+        env:
+          PGDATABASE: comandas_ci
+          UNIVERSIDAD: universidad_avanzada
+        run: sql/practica9-12/pruebas/correr.sh

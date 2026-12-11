@@ -1,0 +1,64 @@
+# =====================================================================
+#  Prácticas 9, 10, 11 y 12 · Parte 5 · Bases de Datos (3CV4)
+#
+#  Desde la raíz del repositorio, un solo comando:
+#      docker compose -f entorno/practica9-12/compose.yaml up --build \
+#          --abort-on-container-exit --exit-code-from consultas
+#
+#  «db» arma la base de comandas (con vistas, histórico, auditoría y
+#  procedimientos) y la de universidad la primera vez (initdb/). «consultas»
+#  espera a que estén listas y corre, en orden, el cálculo relacional, las
+#  consultas y las pruebas (correr-todo.sh). Todo funciona sin .env; las
+#  variables tienen valores de prueba por omisión (ver .env.example).
+# =====================================================================
+
+name: comandas-p912
+
+services:
+  db:
+    image: postgres:16.4-alpine
+    # Nombre y puerto distintos a practica1-postgres (5432), a la base del
+    # sistema de comandas (5433) y al contenedor de las Prácticas 6 a 8 (5434).
+    container_name: comandas-p912-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-comandas}
+      POSTGRES_USER: ${POSTGRES_USER:-comandas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-comandas_prueba}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+      TZ: America/Mexico_City
+    ports:
+      - "${PUERTO:-5435}:5432"
+    volumes:
+      - datos:/var/lib/postgresql/data
+      - ../../sql:/comandas/sql:ro
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Mientras corre la inicialización, PostgreSQL solo escucha en el socket
+      # local; por TCP responde hasta que las bases están completas.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 15m
+
+  consultas:
+    image: postgres:16.4-alpine
+    container_name: comandas-p912-consultas
+    depends_on:
+      db:
+        condition: service_healthy
+    # Corre con el usuario del anfitrión por si algo se escribe en una carpeta montada.
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      PGHOST: db
+      PGDATABASE: ${POSTGRES_DB:-comandas}
+      PGUSER: ${POSTGRES_USER:-comandas}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-comandas_prueba}
+      UNIVERSIDAD: universidad_avanzada
+    volumes:
+      - ../../sql:/comandas/sql:ro
+      - ./correr-todo.sh:/comandas/correr-todo.sh:ro
+    entrypoint: ["bash", "/comandas/correr-todo.sh"]
+
+volumes:
+  datos:

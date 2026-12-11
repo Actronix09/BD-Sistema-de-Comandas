@@ -51,6 +51,7 @@ Cada práctica tiene su sección abajo, con una tabla que enlaza a sus documento
 - [Práctica 3. Transformación al modelo relacional](#práctica-3-transformación-al-modelo-relacional)
 - [Prácticas 4 y 5. Dominios, carga, permisos e integridad referencial](#prácticas-4-y-5-dominios-carga-permisos-e-integridad-referencial)
 - [Prácticas 6, 7 y 8. Normalización, álgebra relacional y contenedor](#prácticas-6-7-y-8-normalización-álgebra-relacional-y-contenedor) (en desarrollo)
+- [Prácticas 9, 10, 11 y 12. Cálculo, vistas, consultas, pruebas y flujo de integración](#prácticas-9-10-11-y-12-cálculo-vistas-consultas-pruebas-y-flujo-de-integración)
 - [Documento de desarrollo](#documento-de-desarrollo)
 - [Diagramas](#diagramas)
 - [Datos](#datos)
@@ -314,6 +315,36 @@ make -C sql experimento-samy
 | Álgebra del proyecto asignado | Tres consultas de Sismos con su expresión y su árbol | Pendiente |
 | Contenedor | [`entorno/practica6-8/`](<entorno/practica6-8/README.md>): `docker compose -f entorno/practica6-8/compose.yaml up --exit-code-from consultas` arma la base normalizada (la 004 al final, sobre la base poblada), regenera el grupo de RelaX y corre las 13 consultas ([salida](<evidencias/practica6-8/4-contenedor.txt>)) | Listo; falta la prueba de Samy en un clon limpio |
 | Trabajo por integrante | Tres consultas propias y una descomposición explicada por cada integrante | Pendiente |
+
+## Prácticas 9, 10, 11 y 12. Cálculo, vistas, consultas, pruebas y flujo de integración
+
+![CI](https://github.com/Actronix09/BD-Sistema-de-Comandas/actions/workflows/practica9-12.yml/badge.svg)
+
+Un solo comando, desde la raíz del repositorio, arma la base con sus vistas, el histórico, la auditoría y los procedimientos, corre cada consulta mostrando su pregunta y su resultado, y termina con las pruebas (sale con error si alguna falla):
+
+```bash
+docker compose -f entorno/practica9-12/compose.yaml up --exit-code-from consultas
+```
+
+Los detalles están en el [README del contenedor](<entorno/practica9-12/README.md>). En cada Pull Request, el flujo [`practica9-12.yml`](<.github/workflows/practica9-12.yml>) reconstruye la base desde los scripts, carga los datos, corre las consultas y las pruebas.
+
+| Parte | Documento | Scripts | Evidencia |
+| :-- | :-- | :-- | :-- |
+| 1. Cálculo relacional | [`calculo.md`](<docs/practica9-12/calculo.md>) | [`calculo/`](<sql/practica9-12/calculo/>) | [`1-calculo.txt`](<evidencias/practica9-12/1-calculo.txt>) |
+| 2.1 La base desde cero | [`base-desde-cero.md`](<docs/practica9-12/base-desde-cero.md>) | [`2.1-base-desde-cero.sh`](<sql/practica9-12/2.1-base-desde-cero.sh>) | [`2.1-segunda-corrida.txt`](<evidencias/practica9-12/2.1-segunda-corrida.txt>) |
+| 2.2 Vistas | [`vistas.md`](<docs/practica9-12/vistas.md>) | [`005-vistas.sql`](<sql/migraciones/005-vistas.sql>) | [`2.2-vistas.txt`](<evidencias/practica9-12/2.2-vistas.txt>) |
+| 2.3 Portabilidad (SQLite) | [`portabilidad.md`](<docs/practica9-12/portabilidad.md>) | [`portabilidad/`](<sql/practica9-12/portabilidad/>) | [`2.3-portabilidad.txt`](<evidencias/practica9-12/2.3-portabilidad.txt>) |
+| 2.4 Edición en lote | [`edicion-en-lote.md`](<docs/practica9-12/edicion-en-lote.md>) | [`006-historico.sql`](<sql/migraciones/006-historico.sql>) y [`2.4-archivar.sql`](<sql/practica9-12/2.4-archivar.sql>) | [`2.4-archivar.txt`](<evidencias/practica9-12/2.4-archivar.txt>) y [`2.4-pruebas.txt`](<evidencias/practica9-12/2.4-pruebas.txt>) |
+| 3.1 Consultas del proyecto | [`consultas.md`](<docs/practica9-12/consultas.md>) | [`consultas/`](<sql/practica9-12/consultas/>) | [`3.1-consultas.txt`](<evidencias/practica9-12/3.1-consultas.txt>) |
+| 3.2 Cuestionario 21-40 | [`cuestionario-21-40.md`](<docs/practica9-12/cuestionario-21-40.md>) | [`cuestionario-21-40.sql`](<sql/practica9-12/cuestionario-21-40.sql>) | [`3.2-cuestionario.txt`](<evidencias/practica9-12/3.2-cuestionario.txt>) |
+| 3.3 Rendimiento | [`rendimiento.md`](<docs/practica9-12/rendimiento.md>) | [`3.3-rendimiento.sql`](<sql/practica9-12/rendimiento/3.3-rendimiento.sql>) | [`3.3-rendimiento.txt`](<evidencias/practica9-12/3.3-rendimiento.txt>) |
+| 4.1 y 4.2 Disparadores | [`disparadores.md`](<docs/practica9-12/disparadores.md>) | [`universidad/`](<sql/practica9-12/universidad/>), [`007-auditoria.sql`](<sql/migraciones/007-auditoria.sql>) y [`pruebas/`](<sql/practica9-12/pruebas/>) | [`4.1-inscritos.txt`](<evidencias/practica9-12/4.1-inscritos.txt>) y [`4.2-disparadores.txt`](<evidencias/practica9-12/4.2-disparadores.txt>) |
+| 4.3 y 4.4 Procedimientos y permisos | [`procedimientos.md`](<docs/practica9-12/procedimientos.md>) | [`008-procedimientos.sql`](<sql/migraciones/008-procedimientos.sql>) y [`100-permisos-procedimientos.sql`](<sql/migraciones/100-permisos-procedimientos.sql>) | [`4.3-procedimientos.txt`](<evidencias/practica9-12/4.3-procedimientos.txt>) y [`4.4-permisos.txt`](<evidencias/practica9-12/4.4-permisos.txt>) |
+| 5. Contenedor y GitHub Actions | [README del contenedor](<entorno/practica9-12/README.md>) | [`compose.yaml`](<entorno/practica9-12/compose.yaml>) y [`practica9-12.yml`](<.github/workflows/practica9-12.yml>) | Pendiente: Pull Request que falla y otro que pasa |
+
+### Uso de IA generativa
+
+Usamos Claude (Anthropic), a través de Claude Code, como asistente de redacción y de programación en las Prácticas 6 a 12: redactó borradores de scripts, pruebas y documentos, los ejecutó y revisó su salida. Revisamos cada cambio antes de confirmarlo y las decisiones de diseño son nuestras. El detalle de cada contenedor está en su README ([6, 7 y 8](<entorno/practica6-8/README.md#use-of-generative-ai>) y [9 a 12](<entorno/practica9-12/README.md#use-of-generative-ai>)).
 
 ## Documento de desarrollo
 
