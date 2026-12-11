@@ -23,7 +23,7 @@
 
 - **Visualización de Impacto de Sismos**
 - **Repositorio original:** [gabrielhuav/Seismic-Data-Visualization-System](<https://github.com/gabrielhuav/Seismic-Data-Visualization-System>)
-- **Fork del equipo:** [Samuel-Hdzx07/Proyecto-Asig-Sismos](<https://github.com/Samuel-Hdzx07/Proyecto-Asig-Sismos>)
+- **Fork del equipo:** [Actronix09/fuentes-alternas](https://github.com/Actronix09/fuentes-alternas)
 - **Identificador de la confirmación del fork:** `8569667cf4f46fab640dba3f82a7b324ca7efaf7`
 
 **Cambios en el equipo:**
@@ -31,6 +31,7 @@
 - **Práctica 2 (4-Octubre-2026):** cada integrante analizó un proyecto por su cuenta. Adrian trabajó el de obra pública y registró sus tres propuestas en los issues [#12](https://github.com/Actronix09/BD-Sistema-de-Comandas/issues/12), [#13](https://github.com/Actronix09/BD-Sistema-de-Comandas/issues/13) y [#14](https://github.com/Actronix09/BD-Sistema-de-Comandas/issues/14).
 - **14-Octubre-2026:** se integraron al equipo Esparza Ramón Fernando Adán y Ramos Padrón Jesús Emmanuel, y el equipo tomó como proyecto asignado *Visualización de Impacto de Sismos*. Con el visto bueno del profesor, Adrian dejó obra pública y pasó a Sismos, tanto en el proyecto asignado como en las [fuentes alternas](#trabajo-extra-fuentes-alternas).
 - **3-Noviembre-2026:** Fernando y Jesús dejaron el equipo. Desde las Prácticas 4 y 5 el equipo son Adrian y Samuel.
+- **9-Diciembre-2026:** el proyecto asignado pasó del fork de Sismos a [fuentes alternas](https://github.com/Actronix09/fuentes-alternas), un repositorio que hicimos los dos a partir de los tres proyectos que se dieron al inicio del semestre: sismos, consumo de agua en la Ciudad de México y obra pública municipal. A cada uno le conservamos el modelo original de su artículo y le agregamos un hecho nuevo cargado desde una fuente oficial (USGS ComCat, SACMEX y SHCP), con su ETL, su API y su tablero. Lo cambiamos porque ahí ya estábamos haciendo el trabajo de las Prácticas 6 a 12, y el profesor nos dio el visto bueno siempre que cumpla con lo que pide cada práctica. El fork anterior ([Samuel-Hdzx07/Proyecto-Asig-Sismos](https://github.com/Samuel-Hdzx07/Proyecto-Asig-Sismos)) se queda como registro del primer parcial. La versión publicada está en <https://actronix09.github.io/fuentes-alternas/>.
 
 ---
 
