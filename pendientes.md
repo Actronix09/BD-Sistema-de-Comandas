@@ -107,6 +107,7 @@ Las ramas `practica6-8` y `practica9-12` de fuentes alternas todavía no están 
 | Exportar la presentación de Canva a PDF y subirla al repositorio | Adrian | ✔ |
 | Dejar abiertos la landing, la demo, el Pages de fuentes alternas y los diagramas | Los dos | ✘ |
 | Si piden la versión con backend: `./iniciar.sh` en fuentes alternas antes de pasar | Samy | ✘ |
+| Demo de lilyth al día hasta la Práctica 12: migraciones 001 a 100, servidor que cobra con `CALL registrar_pago` (Sistema-de-Comandas `98ea7b4`) y comandas de hoy desde las 18:30 | Adrian | ✔ |
 | Registro de prueba en la demo y su `SELECT` en vivo | Adrian | ✘ |
 | Artículos (Kraska, Neo y Bao): creemos que ya no se presentan; si los piden, están en las diapositivas 15 y 16 | Samy | — |
 | Ensayo con reloj | Los dos | ✘ |
