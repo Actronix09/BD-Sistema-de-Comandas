@@ -25,8 +25,8 @@
 | Prácticas 4 y 5 en el proyecto asignado | ◐ | Samy | Restricciones de dominio, auditorías y `integridad-almacen.md` |
 | Prácticas 6, 7 y 8 · proyecto asignado | ◐ | Samy | Prueba en un clon limpio, su trabajo individual y la desnormalización aterrizada en Comandas |
 | Prácticas 9 a 12 · proyecto asignado | ✘ | Samy | El ejercicio 3.4 |
-| Trabajo por integrante de las 6-8 | ◐ | Samy | Su archivo individual está listo y enlazado en el README; falta el de Adrian |
-| Presentación | ◐ | Los dos | Está en Canva; falta exportarla a PDF y subirla al repositorio |
+| Trabajo por integrante de las 6-8 | ✔ | Los dos | Los dos archivos están en `docs/practica6-8/integrantes/` y enlazados en el README |
+| Presentación | ✔ | Los dos | En [`docs/exposicion/Exposicion-final.pdf`](docs/exposicion/Exposicion-final.pdf) |
 | Exposición | ◐ | Los dos | Confirmar qué pide la final y ensayar |
 
 ---
@@ -42,7 +42,7 @@
 | Filas del proyecto asignado de las 6-8 ligadas al trabajo de Samy | `README.md`, tabla de las Prácticas 6, 7 y 8 |
 | Trabajo individual de Samy y prueba limpia del contenedor de Comandas | [`docs/practica6-8/integrantes/Hernandez_Barrios_Samuel_Rodrigo.md`](<docs/practica6-8/integrantes/Hernandez_Barrios_Samuel_Rodrigo.md>) y [`entorno/practica6-8/README.md`](<entorno/practica6-8/README.md#verification-on-a-clean-clone>) |
 | Versión estática de los tres tableros, con su README y la sección de prácticas | [fuentes alternas](https://github.com/Actronix09/fuentes-alternas) |
-| Presentación con los diagramas al día, los artículos con DOI y sin notas | Canva, `EXPO_BD` |
+| Presentación final: diagramas al día, normalización, arquitectura, demo, fuentes alternas y artículos | [`docs/exposicion/Exposicion-final.pdf`](docs/exposicion/Exposicion-final.pdf) y Canva, `EXPO_BD` |
 
 ---
 
@@ -102,11 +102,11 @@ Las ramas `practica6-8` y `practica9-12` de fuentes alternas todavía no están 
 | Pendiente | Quién | Estado |
 | :-- | :-- | :--: |
 | Confirmar con el profesor qué pide la exposición final | Los dos | ✘ |
-| Exportar la presentación de Canva a PDF y subirla al repositorio | Adrian | ✘ |
+| Exportar la presentación de Canva a PDF y subirla al repositorio | Adrian | ✔ |
 | Dejar abiertos la landing, la demo, el Pages de fuentes alternas y los diagramas | Los dos | ✘ |
 | Si piden la versión con backend: `./iniciar.sh` en fuentes alternas antes de pasar | Samy | ✘ |
 | Registro de prueba en la demo y su `SELECT` en vivo | Adrian | ✘ |
-| Artículos (Kraska, Neo y Bao): creemos que ya no se presentan; si los piden, están en las diapositivas 14 a 17 | Samy | — |
+| Artículos (Kraska, Neo y Bao): creemos que ya no se presentan; si los piden, están en las diapositivas 15 y 16 | Samy | — |
 | Ensayo con reloj | Los dos | ✘ |
 
 ## Demo web
