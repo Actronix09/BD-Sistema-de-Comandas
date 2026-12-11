@@ -57,7 +57,7 @@ SELECT e.numero_evento, e.tipo_evento
 
 El $\exists p$ pasa tal cual a `EXISTS`: el evento entra si hay un solo pago que cumpla. Es el caso más directo, `evento e` en el `FROM` es el `evento(e)` de la expresión.
 
-Captura: `evidencias/practica9-12/relax/1.1-c1.png`
+![Consulta 1 en la pestaña TRC de RelaX](<../../evidencias/practica9-12/relax/1.1-c1.png>)
 
 ### 2. Cuentas sin ningún pago
 
@@ -88,7 +88,7 @@ SELECT c.folio, c.nombre, c.estado
 
 La llave de `cuenta` es compuesta (evento y secuencial), así que el pago se une con las dos columnas. Son las dos cuentas abiertas del evento en curso, las mismas que en 6-8 se perdían con una reunión natural y se conservaban con la externa.
 
-Captura: `evidencias/practica9-12/relax/1.1-c2.png`
+![Consulta 2 en la pestaña TRC de RelaX](<../../evidencias/practica9-12/relax/1.1-c2.png>)
 
 ### 3. Productos que llevan jugo de limón
 
@@ -122,7 +122,7 @@ SELECT p.id_producto, p.nombre
 
 Esta pasa por tres relaciones: el producto, su renglón de receta y el ingrediente. En álgebra serían dos reuniones; aquí son dos $\exists$ uno dentro de otro, y en SQL dos `EXISTS` anidados. Es la que usamos en el 1.2.
 
-Captura: `evidencias/practica9-12/relax/1.1-c3.png`
+![Consulta 3 en la pestaña TRC de RelaX](<../../evidencias/practica9-12/relax/1.1-c3.png>)
 
 ### 4. Meseros con una propina de más de 50 pesos
 
@@ -154,7 +154,7 @@ SELECT u.id_usuario, u.nombre
 
 Aquí la condición sobre la variable libre (`rol = 'mesero'`) va fuera del $\exists$ y la comparación `>` dentro. La 88 cumple con 72.75 (pago 7110) y la 78 con 63.00 (pago 7356). La 65 se queda fuera por poco, con 48.50 en el pago 7286.
 
-Captura: `evidencias/practica9-12/relax/1.1-c4.png`
+![Consulta 4 en la pestaña TRC de RelaX](<../../evidencias/practica9-12/relax/1.1-c4.png>)
 
 ### 5. Eventos con comandas y todas entregadas
 
@@ -192,13 +192,13 @@ SELECT e.numero_evento, e.tipo_evento
 
 Faltan cuatro de los diez eventos, por dos motivos distintos. El 231 está en curso y tiene una comanda pendiente (la 89), así que sí existe una que no está entregada. Los eventos 236, 237 y 240 todavía no tienen comandas: sin el primer $\exists$ pasarían «por vacuidad», porque no existe ninguna comanda que no esté entregada. Ese $\exists$ es el que convierte «todas» en «todas, y hay al menos una».
 
-Captura: `evidencias/practica9-12/relax/1.1-c5.png`
+![Consulta 5 en la pestaña TRC de RelaX](<../../evidencias/practica9-12/relax/1.1-c5.png>)
 
 ### Comprobación
 
 Las cinco corren sin errores en PostgreSQL y la tabla de cada una es lo que devolvió. Las comprobamos a mano contra la muestra: los pagos por transferencia son el 7367, el 7402 y el 7432 (eventos 178, 179 y 180); las cuentas sin pago son las dos del 231; el jugo de limón está en la receta de los productos 81 y 89; y la comanda pendiente es la única que deja fuera al 231.
 
-Pendiente de la captura: al pegar cada expresión en la pestaña TRC, RelaX tiene que mostrar las mismas filas de la tabla. No pudimos evaluar el cálculo de tuplas sin navegador: el script [`comprobar-consultas.js`](<../../sql/practica6-8/relax/comprobar-consultas.js>) de 6-8 solo maneja la pestaña de álgebra y necesita Playwright, que no está instalado aquí.
+Además, las seis expresiones se corrieron en la pestaña TRC de RelaX con el mismo grupo. Lo hicimos con [`capturar-relax.js`](<../../sql/practica9-12/calculo/capturar-relax.js>), que es el script de 6-8 cambiado a esa pestaña: pega cada expresión, guarda la captura y compara las filas de RelaX con las de PostgreSQL. Las seis dieron las mismas filas ([comprobación](<../../evidencias/practica9-12/1-relax-comprobacion.txt>)). En cada captura se ve también cómo RelaX traduce el cálculo a álgebra: el $\exists$ queda como semirreunión ($\ltimes$) y el $\neg\exists$ como una diferencia.
 
 ---
 
@@ -243,7 +243,7 @@ Para RelaX:
 { i.id_ingrediente, i.nombre | ingrediente(i) and exists r (receta(r) and r.id_ingrediente = i.id_ingrediente) and not exists p (producto(p) and (p.id_producto_principal = 80 or p.id_producto_principal = 88) and not exists s (receta(s) and s.id_producto = p.id_producto and s.id_ingrediente = i.id_ingrediente)) }
 ```
 
-Captura: `evidencias/practica9-12/relax/1.3-tuplas.png`
+![La división en cálculo de tuplas en la pestaña TRC de RelaX](<../../evidencias/practica9-12/relax/1.3-tuplas.png>)
 
 **SQL**
 
@@ -282,6 +282,6 @@ Las dos versiones declarativas se traducen casi palabra por palabra: `ingredient
 | 39 | Jugo de limón |
 | 63 | Sal |
 
-Las preparadas de la muestra son el producto 81 (Tehuacán preparado de 1 L) y el 89 (Michelada de 1 L con Clamato), y los dos ingredientes que comparten sus recetas son el jugo de limón y la sal. Además, en 6-8 la expresión de álgebra se corrió en RelaX y dio esas mismas dos filas ([comprobación](<../../evidencias/practica6-8/2.2-comprobacion.txt>)). La versión de tuplas queda pendiente de su captura en la pestaña TRC.
+Las preparadas de la muestra son el producto 81 (Tehuacán preparado de 1 L) y el 89 (Michelada de 1 L con Clamato), y los dos ingredientes que comparten sus recetas son el jugo de limón y la sal. Además, en 6-8 la expresión de álgebra se corrió en RelaX y dio esas mismas dos filas ([comprobación](<../../evidencias/practica6-8/2.2-comprobacion.txt>)). La versión de tuplas también da esas dos filas en la pestaña TRC (captura de arriba).
 
 Hay un detalle que hay que cuidar al pasar de álgebra a cálculo. La división solo considera ingredientes que aparecen en `receta`, y en el cálculo eso no sale solo: sin el primer $\exists r$, un ingrediente que no está en ninguna receta cumpliría el «no existe una preparada sin él» por vacuidad y se colaría en el resultado. En esta muestra todos los ingredientes tienen receta y no se nota, pero la consulta no debería depender de eso. Es el mismo caso que el del evento sin comandas de la consulta 5.

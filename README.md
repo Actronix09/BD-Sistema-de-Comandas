@@ -330,7 +330,7 @@ Los detalles están en el [README del contenedor](<entorno/practica9-12/README.m
 
 | Parte | Documento | Scripts | Evidencia |
 | :-- | :-- | :-- | :-- |
-| 1. Cálculo relacional | [`calculo.md`](<docs/practica9-12/calculo.md>) | [`calculo/`](<sql/practica9-12/calculo/>) | [`1-calculo.txt`](<evidencias/practica9-12/1-calculo.txt>) |
+| 1. Cálculo relacional | [`calculo.md`](<docs/practica9-12/calculo.md>) | [`calculo/`](<sql/practica9-12/calculo/>) | [`1-calculo.txt`](<evidencias/practica9-12/1-calculo.txt>), [comprobación en RelaX](<evidencias/practica9-12/1-relax-comprobacion.txt>) y [capturas](<evidencias/practica9-12/relax/>) |
 | 2.1 La base desde cero | [`base-desde-cero.md`](<docs/practica9-12/base-desde-cero.md>) | [`2.1-base-desde-cero.sh`](<sql/practica9-12/2.1-base-desde-cero.sh>) | [`2.1-segunda-corrida.txt`](<evidencias/practica9-12/2.1-segunda-corrida.txt>) |
 | 2.2 Vistas | [`vistas.md`](<docs/practica9-12/vistas.md>) | [`005-vistas.sql`](<sql/migraciones/005-vistas.sql>) | [`2.2-vistas.txt`](<evidencias/practica9-12/2.2-vistas.txt>) |
 | 2.3 Portabilidad (SQLite) | [`portabilidad.md`](<docs/practica9-12/portabilidad.md>) | [`portabilidad/`](<sql/practica9-12/portabilidad/>) | [`2.3-portabilidad.txt`](<evidencias/practica9-12/2.3-portabilidad.txt>) |
