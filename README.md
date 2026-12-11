@@ -55,6 +55,7 @@ Cada práctica tiene su sección abajo, con una tabla que enlaza a sus documento
 - [Prácticas 6, 7 y 8. Normalización, álgebra relacional y contenedor](#prácticas-6-7-y-8-normalización-álgebra-relacional-y-contenedor) (en desarrollo)
 - [Prácticas 9, 10, 11 y 12. Cálculo, vistas, consultas, pruebas y flujo de integración](#prácticas-9-10-11-y-12-cálculo-vistas-consultas-pruebas-y-flujo-de-integración)
 - [Documento de desarrollo](#documento-de-desarrollo)
+- [Exposición final](#exposición-final)
 - [Diagramas](#diagramas)
 - [Datos](#datos)
 
@@ -373,6 +374,10 @@ Recopila de manera formal el desarrollo de las prácticas 1 a 5. Los documentos 
 - Referencias
 - Anexo 1. Diccionario de datos
 - Anexo 2. Matriz de permisos
+
+## Exposición final
+
+La presentación de la exposición final (12 de diciembre) está en **[Exposicion-final.pdf](<docs/exposicion/Exposicion-final.pdf>)**. Son 16 diapositivas: el problema y la entrevista, la propuesta, los diagramas ER, EER y relacional, la normalización de `bar_cocina`, la landing, la arquitectura, la demo en línea, el proyecto asignado (fuentes alternas) y los artículos de cada integrante.
 
 ## Diagramas
 
