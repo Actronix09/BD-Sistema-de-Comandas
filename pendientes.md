@@ -1,6 +1,6 @@
 # Pendientes del proyecto
 
-**Actualizado:** 11-Diciembre-2026, después de agregar el trabajo individual de Adrian de las prácticas 6–8 y corregir las capturas de la 5.1
+**Actualizado:** 11-Diciembre-2026, en la tarde: rama `practica6-8` al día, cambio de la Práctica 3 subido y dos versiones del trabajo individual de Adrian
 
 | | |
 | :-- | :-- |
@@ -19,13 +19,14 @@
 | :-- | :--: | :-- | :-- |
 | Prácticas 6, 7 y 8 · proyecto propio | ✔ | Adrian | Fusionado en `main` (#48) |
 | Prácticas 9 a 12 · proyecto propio | ✔ | Adrian | Fusionado en `main` (#49); el #50 es el PR que falla a propósito |
-| Correcciones de las prácticas anteriores | ◐ | Adrian | Fusionado lo de #47; faltan los PDF de la Práctica 1, subir y comentar el cambio individual de la 3 y entregar la 5.1 corregida |
+| Correcciones de las prácticas anteriores | ◐ | Adrian | Fusionado lo de #47; faltan los PDF de la Práctica 1, los comentarios de los issues #6, #12, #13 y #14, y entregar la 5.1 corregida |
 | Proyecto asignado en el README y la landing | ✔ | Samy | Ya apuntan a fuentes alternas y su versión publicada |
 | GitHub Pages de fuentes alternas | ✔ | Adrian | Publicado |
 | Prácticas 4 y 5 en el proyecto asignado | ◐ | Samy | Restricciones de dominio, auditorías y `integridad-almacen.md` |
 | Prácticas 6, 7 y 8 · proyecto asignado | ◐ | Samy | Prueba en un clon limpio, su trabajo individual y la desnormalización aterrizada en Comandas |
 | Prácticas 9 a 12 · proyecto asignado | ✘ | Samy | El ejercicio 3.4 |
-| Trabajo por integrante de las 6-8 | ✔ | Los dos | Los dos archivos están en `docs/practica6-8/integrantes/` y enlazados en el README |
+| Trabajo por integrante de las 6-8 | ◐ | Los dos | El de Samy está listo. El de Adrian tiene dos versiones: una en el PR #51 (`practica6-8-integrantes`) y otra en `practica6-8`. Hay que quedarse con una |
+| PR de `practica6-8` | ✘ | Adrian | La rama tiene el trabajo de Samy, la prueba del contenedor, la comparación de F con otro equipo y la exposición del primer parcial, pero no tiene PR abierto |
 | Presentación | ✔ | Los dos | En [`docs/exposicion/Exposicion-final.pdf`](docs/exposicion/Exposicion-final.pdf) |
 | Exposición | ◐ | Los dos | Confirmar qué pide la final y ensayar |
 
@@ -54,7 +55,7 @@
 | 1 | Regenerar los PDF con `docs/LaTeX/Practica1/construir.sh`, ahora que ya se fusionaron el #47 y el #48 | ✘ |
 | 2 | El PDF de la exposición: [`docs/exposicion/Exposicion-primer-parcial.pdf`](docs/exposicion/Exposicion-primer-parcial.pdf), enlazado en el README | ✔ |
 | 2 | Comentar en el issue #14 que el cambio individual se hizo en el proyecto asignado; en el #12 y el #13 una línea que mande al #14 (los tres están cerrados y sin comentarios) | ✘ |
-| 3 | Cambio individual: `cambio-Actronix09.sql` ya corrió sobre la copia `sismos_p3_adrian` (11-Diciembre), con su consulta, sus capturas y la nota, en la rama `cambio-actronix09` del fork viejo; falta subir la rama | ◐ |
+| 3 | Cambio individual: `cambio-Actronix09.sql` ya corrió sobre la copia `sismos_p3_adrian` (11-Diciembre), con su consulta, sus capturas y la nota, en la rama [`cambio-actronix09`](https://github.com/Samuel-Hdzx07/Proyecto-Asig-Sismos/tree/cambio-actronix09) del fork viejo | ✔ |
 | 3 | Comentar todo en el issue [#6](https://github.com/Samuel-Hdzx07/Proyecto-Asig-Sismos/issues/6) del fork viejo (sigue abierto y sin comentarios) | ✘ |
 | 5.1 | Las preguntas 8, 9 y 10 ya tienen su propia captura con el prompt `2023630785 %/%R%# ` (`Practica5.1_Respuestas-corregida.pdf`); falta entregarla | ◐ |
 
