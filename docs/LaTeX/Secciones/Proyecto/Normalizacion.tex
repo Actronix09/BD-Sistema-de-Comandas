@@ -1,0 +1,341 @@
+\newpage
+
+\section{Normalización}
+\label{sec:normalizacion}
+
+En la Práctica~6 revisamos el esquema de la Práctica~3, con las migraciones 001 a 003, para ver si estaba bien normalizado. Primero lo medimos con las pautas informales de diseño, después sacamos el conjunto de dependencias funcionales, calculamos claves y formas normales, y al final corregimos la única tabla que fallaba con la migración 004. Los números salen de la base poblada de la Práctica~4 y las reglas del negocio, de la entrevista con el cliente y del caso de estudio.
+
+\subsection{Pautas informales de diseño}
+
+Revisamos cada tabla con las cuatro pautas de \textcite[cap.~14]{elmasri_navathe}: (1) cada fila describe una sola cosa del negocio; (2) no hay anomalías al insertar, borrar o actualizar; (3) hay pocos nulos, porque una columna casi siempre vacía describe algo que solo les pasa a algunas filas; y (4) reunir por las claves no inventa filas, es decir, no hay tuplas espurias. La Tabla~\ref{tab:pautas} resume el resultado.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{4.6cm}
+            >{\centering\arraybackslash}p{0.7cm}
+            >{\centering\arraybackslash}p{0.7cm}
+            >{\centering\arraybackslash}p{0.7cm}
+            >{\centering\arraybackslash}p{0.7cm}
+            >{\RaggedRight\arraybackslash}X
+        }
+        \toprule
+        \textbf{Tabla} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{Observación} \\
+        \midrule
+        \texttt{evento}, \texttt{usuario}, \texttt{anticipo} & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Día, mes y año son columnas generadas \\
+        \texttt{evento\_organizador}, \texttt{paquete\_producto} & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Toda la fila es la clave \\
+        \texttt{mesero}, \texttt{cajero\_admin} & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & \texttt{rol} se repite a propósito \\
+        \texttt{ingrediente}, \texttt{receta}, \texttt{paquete} & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & \\
+        \texttt{bar\_cocina} & $\times$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & \texttt{estado} es de la estación, pero la fila es una persona \\
+        \texttt{mesa}, \texttt{cuenta} & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\triangle$ & Hay que reunirlas por la clave completa \\
+        \texttt{producto} & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & 61~\% sin producto principal \\
+        \texttt{acuerdo} & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ & La contratación del paquete no tiene tabla propia \\
+        \texttt{comanda} & $\checkmark$ & $\checkmark$ & $\times$ & $\triangle$ & 97~\% sin cancelación; reunida con \texttt{pago} duplica filas \\
+        \texttt{pago} & $\times$ & $\checkmark$ & $\times$ & $\triangle$ & Mezcla el pago y la propina \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Pautas de diseño por tabla ($\checkmark$ cumple, $\times$ falla, $\triangle$ cumple, pero una consulta mal escrita produce filas que no existen)}
+    \label{tab:pautas}
+\end{table}
+
+Los casos que fallan los resolvimos así:
+
+\begin{itemize}
+    \item \textbf{\texttt{bar\_cocina} (pauta 1).} El diccionario define \texttt{estado} como la disponibilidad de la estación, pero cada fila es una persona: hay 25 en cocina y 20 en bar, cada una con su propio estado. Si tres cocineros dicen «ocupado» y uno «desocupado», no hay fila que diga si la cocina está ocupada. Es la única falla que viene de una dependencia funcional y la corregimos más abajo.
+    \item \textbf{\texttt{producto} (pauta 3).} 131 de 214 productos tienen \texttt{id\_producto\_principal} en \texttt{NULL} porque no son variantes. Podíamos sacarlo a una tabla \texttt{variante}, pero decidimos dejarlo: el \texttt{NULL} solo significa «es principal» y no causa anomalías.
+    \item \textbf{\texttt{acuerdo} (pauta 2).} El caso de estudio dice que un evento puede contratar uno o varios paquetes, pero esa relación no tiene tabla: solo sabemos que un evento contrató un paquete porque hay filas en \texttt{acuerdo}. No podemos registrar la contratación antes de acordar un producto, y al borrar el último producto se pierde el hecho.
+    \item \textbf{\texttt{comanda} y \texttt{pago} (pauta 3).} 36,390 de 37,528 comandas no tienen cajero que cancele, y la mitad de los pagos no lleva propina; el \texttt{CHECK ck\_pago\_propina\_completa} existe solo para que \texttt{id\_mesero\_propina} y \texttt{monto\_propina} no se contradigan, señal de que son otro hecho. Las alternativas serían una tabla \texttt{cancelacion} y una tabla \texttt{propina}.
+\end{itemize}
+
+En la pauta 4, la clave de \texttt{mesa} y de \texttt{cuenta} empieza con \texttt{numero\_evento}: si alguien las reúne solo por \texttt{numero\_mesa}, la mesa 3 de un evento se junta con la mesa 3 de todos los demás, y la reunión de \texttt{cuenta} con \texttt{mesa} pasa de 7,515 filas a 1,303,369. Algo parecido ocurre con \texttt{comanda} y \texttt{pago}: reunidas por la cuenta salen 48,610 filas en lugar de 37,354, y un \texttt{SUM(precio\_cobrado)} sale inflado. Por eso la vista \texttt{v\_cuenta} los suma por separado.
+
+Salvo \texttt{bar\_cocina}, ninguna de estas fallas rompe una forma normal: son decisiones de diseño y las dejamos como están. Resultado: \texttt{sql/practica6-8/1.1-pautas.sql} $\rightarrow$ Figura~\ref{fig:pautas}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth, keepaspectratio]{../../evidencias/practica6-8/1.1-pautas.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Salida de \texttt{1.1-pautas.sql} sobre la base poblada}
+    \label{fig:pautas}
+\end{figure}
+
+\subsection{Dependencias funcionales}
+
+Una dependencia funcional $X \rightarrow Y$ dice que dos filas que coinciden en $X$ coinciden también en $Y$, y tiene que valer para cualquier estado válido de la tabla, no solo para los datos de hoy \parencite[cap.~14]{elmasri_navathe}. Por eso a cada una le pusimos la regla del negocio de donde sale: la entrevista con el cliente (E), el caso de estudio (CE), el diccionario de datos (DD) o la migración 003, que es el cobro de los paquetes (M003). Las dependencias que salen de una clave van juntas, y los atributos generados, como los componentes de las fechas y el folio, también cuentan. La Tabla~\ref{tab:f} es el conjunto F.
+
+{\small
+\begin{longtable}{@{}l >{\RaggedRight\arraybackslash}p{6.4cm} >{\RaggedRight\arraybackslash}p{6.4cm}@{}}
+    \toprule
+    \textbf{\#} & \textbf{Dependencia} & \textbf{Regla del negocio} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{\#} & \textbf{Dependencia} & \textbf{Regla del negocio} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    df1 & \texttt{numero\_evento} $\rightarrow$ \texttt{fecha, tipo\_evento, numero\_asistentes, estado, secuencial\_anfitrion} & CE: el evento tiene fecha, tipo y estado. M003: tiene una cuenta del anfitrión \\
+    df2 & \texttt{fecha} $\rightarrow$ \texttt{fecha\_dia, fecha\_mes, fecha\_anio} & La fecha es un atributo compuesto \\
+    df3 & \texttt{id\_usuario} $\rightarrow$ \texttt{nombre, usuario, fecha\_nacimiento, contrasena\_hash, rol} & E: cada persona tiene un solo rol \\
+    df4 & \texttt{usuario} $\rightarrow$ \texttt{id\_usuario} & DD: el nombre de acceso no se repite \\
+    df5 & \texttt{fecha\_nacimiento} $\rightarrow$ día, mes, año & Atributo compuesto \\
+    df6 & \texttt{id\_usuario} $\rightarrow$ \texttt{turno\_asignado} (\texttt{mesero}) & DD: turno en el que trabaja \\
+    df7 & $\emptyset \rightarrow$ \texttt{rol} (los tres subtipos) & La tabla de un subtipo solo guarda personas de ese rol; un \texttt{CHECK} lo fija \\
+    df8 & \texttt{id\_usuario} $\rightarrow$ \texttt{estacion\_asignada} (\texttt{bar\_cocina}) & E: el personal de preparación está en cocina o en bar \\
+    df9 & \texttt{estacion\_asignada} $\rightarrow$ \texttt{estado} (\texttt{bar\_cocina}) & DD: \texttt{estado} es la disponibilidad de la estación \\
+    df10 & \texttt{id\_usuario} $\rightarrow$ \texttt{nivel\_acceso, caja\_asignada} (\texttt{cajero\_admin}) & DD: nivel de acceso y número de caja \\
+    df11 & \texttt{numero\_evento, numero\_mesa} $\rightarrow$ \texttt{id\_mesero} & E: cada mesa tiene su número y a cada mesero se le asigna un grupo de mesas \\
+    df12 & \texttt{numero\_evento, secuencial} $\rightarrow$ \texttt{numero\_mesa, nombre, estado} & E: se cobra por grupo de invitados, con 2 o 3 cuentas por mesa \\
+    df13 & \texttt{numero\_evento, numero\_mesa, secuencial} $\rightarrow$ \texttt{folio} & DD: el folio es «evento-mesa-secuencial» \\
+    df14 & \texttt{folio} $\rightarrow$ \texttt{numero\_evento, numero\_mesa, secuencial} & El folio se lee de vuelta: sus partes van separadas por guiones \\
+    df15 & \texttt{id\_producto} $\rightarrow$ \texttt{nombre, descripcion, categoria, precio, id\_producto\_principal} & E: cada producto tiene nombre, precio e ingredientes \\
+    df16 & \texttt{nombre} $\rightarrow$ \texttt{id\_producto} & E: se pide por su nombre en la carta \\
+    df17 & \texttt{id\_ingrediente} $\rightarrow$ \texttt{nombre, unidad\_medida, stock\_actual, stock\_minimo} & E: cuánto queda de cada ingrediente y cuándo resurtir \\
+    df18 & \texttt{nombre} $\rightarrow$ \texttt{id\_ingrediente} & E: el tomate o el hielo son un solo ingrediente con un solo stock \\
+    df19 & \texttt{id\_producto, id\_ingrediente} $\rightarrow$ \texttt{cantidad\_por\_porcion} & E: cada platillo o bebida tiene su receta con cantidades \\
+    df20 & \texttt{numero\_paquete} $\rightarrow$ \texttt{monto, detalles} & CE: el paquete tiene un monto presupuestado \\
+    df21 & \texttt{numero\_evento, numero\_paquete, id\_producto} $\rightarrow$ \texttt{cantidad\_acordada, modo\_cobro} & M003: cada producto acordado tiene un modo de cobro \\
+    df22 & \texttt{id\_comanda} $\rightarrow$ las otras 15 columnas de \texttt{comanda} & CE: cada comanda hace referencia a un producto y la levanta un solo mesero \\
+    df23 & \texttt{fecha\_hora} $\rightarrow$ día, mes, año, hora (\texttt{comanda}) & Atributo compuesto \\
+    df24 & \texttt{numero\_pago} $\rightarrow$ \texttt{monto, forma\_pago, fecha\_hora, numero\_evento, secuencial, id\_cajero, id\_mesero\_propina, monto\_propina} & CE: una cuenta puede recibir uno o varios pagos \\
+    df25 & \texttt{fecha\_hora} $\rightarrow$ día, mes, año, hora (\texttt{pago}) & Atributo compuesto \\
+    df26 & \texttt{id\_anticipo} $\rightarrow$ \texttt{monto, fecha, numero\_evento} & E: el salón recibe anticipos antes del evento \\
+    df27 & \texttt{fecha} $\rightarrow$ día, mes, año (\texttt{anticipo}) & Atributo compuesto \\
+    \caption{Conjunto F de dependencias funcionales con la regla del negocio de cada una}
+    \label{tab:f}
+\end{longtable}
+}
+
+\texttt{evento\_organizador} y \texttt{paquete\_producto} solo tienen dependencias triviales, porque toda la fila es la clave.
+
+\subsubsection{Lo que dicen los datos}
+
+Comprobamos F contra la base poblada y todas se cumplen menos df9: las dos estaciones aparecen ocupadas y desocupadas a la vez, porque los datos guardan el estado de cada persona (en el bar, 6 ocupadas y 14 desocupadas; en la cocina, 12 y 13).
+
+También encontramos lo contrario: cinco relaciones que se cumplen en todos los datos y aun así no son dependencias, porque una regla del negocio permite romperlas. Si hubiéramos sacado F de los datos, habrían entrado por error (Tabla~\ref{tab:falsas}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{4.6cm}
+            >{\RaggedRight\arraybackslash}p{3.8cm}
+            >{\RaggedRight\arraybackslash}X
+        }
+        \toprule
+        \textbf{Parece dependencia} & \textbf{Lo que dicen los datos} & \textbf{Regla que la descarta} \\
+        \midrule
+        \texttt{fecha} $\rightarrow$ \texttt{numero\_evento} & 240 eventos en 240 fechas distintas & E: se suele atender un único evento a la vez; suele, no siempre \\
+        \texttt{numero\_evento, secuencial} $\rightarrow$ \texttt{id\_mesero} (\texttt{comanda}) & Ninguna cuenta tiene comandas de dos meseros & CE: una mesa puede ser atendida por más de un mesero \\
+        \texttt{id\_producto} $\rightarrow$ \texttt{precio\_cobrado} & Ningún producto se cobró a dos precios & E: los precios cambian por temporada \\
+        \texttt{numero\_evento, id\_producto} $\rightarrow$ \texttt{cantidad\_acordada} & Ningún producto viene en dos paquetes del mismo evento & M003: si viene en dos, cada uno tiene su cantidad \\
+        \texttt{numero\_evento, numero\_mesa, nombre} $\rightarrow$ \texttt{secuencial} & Ninguna mesa repite nombre de cuenta & Solo se prohíbe entre cuentas abiertas (\texttt{ux\_cuenta\_nombre\_abierta}) \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Relaciones que los datos cumplen, pero que no son dependencias}
+    \label{tab:falsas}
+\end{table}
+
+El caso del mesero es el más tramposo: el generador de la Práctica~4 siempre usa al mesero de la mesa, así que los datos coinciden. Pero si a media fiesta el mesero de la mesa 5 se va y otro la cubre, las comandas anteriores tienen que seguir diciendo quién las levantó. Resultado: \texttt{sql/practica6-8/1.2-dependencias.sql} $\rightarrow$ Figura~\ref{fig:dependencias}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth, keepaspectratio]{../../evidencias/practica6-8/1.2-dependencias.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Salida de \texttt{1.2-dependencias.sql}: violaciones de F y las cinco falsas dependencias}
+    \label{fig:dependencias}
+\end{figure}
+
+\subsubsection{Cierres y claves candidatas}
+
+El cierre $X^{+}$ es todo lo que $X$ determina: empezamos con $X$ y agregamos el lado derecho de cada dependencia cuyo lado izquierdo ya tenemos. Un atributo que no aparece a la derecha de ninguna dependencia tiene que estar en todas las claves. En casi todas las tablas, esos atributos ya alcanzan para todo y son la única clave candidata (por ejemplo, $\{\mathit{id\_comanda}\}^{+}$ con df22 y df23 da las 16 columnas de \texttt{comanda}). Cuatro tablas tienen dos (Tabla~\ref{tab:claves}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{2.6cm}
+            >{\RaggedRight\arraybackslash}p{5cm}
+            >{\RaggedRight\arraybackslash}X
+        }
+        \toprule
+        \textbf{Tabla} & \textbf{Claves candidatas} & \textbf{Cómo se llega} \\
+        \midrule
+        \texttt{usuario} & $\{\mathit{id\_usuario}\}$ y $\{\mathit{usuario}\}$ & Con df4 entra \texttt{id\_usuario}, y df3 y df5 dan las 9 columnas \\
+        \texttt{producto} & $\{\mathit{id\_producto}\}$ y $\{\mathit{nombre}\}$ & Igual, con df16 y df15 \\
+        \texttt{ingrediente} & $\{\mathit{id\_ingrediente}\}$ y $\{\mathit{nombre}\}$ & Igual, con df18 y df17 \\
+        \texttt{cuenta} & $\{\mathit{numero\_evento}, \mathit{secuencial}\}$ y $\{\mathit{folio}\}$ & Con df14 entran las tres partes del folio y df12 da el resto \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Tablas con dos claves candidatas}
+    \label{tab:claves}
+\end{table}
+
+El folio es una clave que el esquema no declara \texttt{UNIQUE}, y no hace falta: el gestor la calcula de la clave primaria.
+
+\subsubsection{Conjunto mínimo}
+
+Partimos los lados derechos en un atributo cada uno y buscamos atributos y dependencias que sobren. Solo \texttt{cuenta} cambia: en df13 sobra \texttt{numero\_mesa}, porque $\{\mathit{numero\_evento}, \mathit{secuencial}\}^{+}$ ya lo trae por df12; y sobra $\mathit{folio} \rightarrow \mathit{numero\_mesa}$, porque con las otras dos partes del folio llegamos a la cuenta y df12 nos da la mesa. En las demás tablas no sobra nada.
+
+\subsubsection{Comparación con otro equipo}
+
+Le pasamos F a otro equipo del grupo y nos regresó su versión, G, de cuatro tablas: \texttt{evento}, \texttt{cuenta}, \texttt{comanda} y \texttt{bar\_cocina} (\texttt{evidencias/practica6-8/1.2-dependencias-otro-equipo.md}). Dos conjuntos son equivalentes si cada dependencia de uno se deduce del otro \parencite[cap.~15]{elmasri_navathe}, así que revisamos las dos direcciones en esas cuatro tablas (Tabla~\ref{tab:fg}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{2.6cm}
+            >{\RaggedRight\arraybackslash}X
+            >{\centering\arraybackslash}p{1.8cm}
+            >{\centering\arraybackslash}p{1.8cm}
+        }
+        \toprule
+        \textbf{Tabla} & \textbf{G} & \textbf{G se deduce de F} & \textbf{F se deduce de G} \\
+        \midrule
+        \texttt{evento} & Son df1 y df2 & $\checkmark$ & $\checkmark$ \\
+        \texttt{comanda} & Son df22 y df23, con las mismas columnas & $\checkmark$ & $\checkmark$ \\
+        \texttt{cuenta} & La primera sale de df12 y df13; la segunda es df13 & $\checkmark$ & $\times$ (falta df14) \\
+        \texttt{bar\_cocina} & $\mathit{id\_usuario} \rightarrow \mathit{rol}, \mathit{estacion\_asignada}$: df8, y el rol sale de df7 por aumento & $\checkmark$ & $\times$ (falta df7) \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Comparación de nuestro conjunto F con el G del otro equipo}
+    \label{tab:fg}
+\end{table}
+
+No son equivalentes: todo lo de G está en $F^{+}$, pero dos de nuestras dependencias no se deducen de G, así que $G^{+} \subset F^{+}$. Con G, $\{\mathit{folio}\}^{+} = \{\mathit{folio}\}$ y el folio no sería clave; nosotros sí lo tomamos como clave candidata, porque de un folio se leen de vuelta sus tres partes y dos cuentas no pueden tener el mismo. Eso no cambia la forma normal: con las dos versiones \texttt{cuenta} está en FNBC. La otra diferencia es df7: para G el rol depende de cada persona, para nosotros es el mismo en toda la tabla, porque un \texttt{CHECK} solo deja guardar en \texttt{bar\_cocina} a quien tiene ese rol. En lo importante coincidimos: G también describe la dependencia transitiva $\mathit{id\_usuario} \rightarrow \mathit{estacion\_asignada} \rightarrow \mathit{estado}$ y la misma descomposición.
+
+\subsection{Formas normales}
+
+Usamos las definiciones de \textcite[cap.~14]{elmasri_navathe}, donde un atributo primo es el que forma parte de alguna clave candidata. La 2FN pide que ningún atributo no primo dependa de una parte de una clave; la 3FN, que en toda $X \rightarrow A$ no trivial, $X$ sea superclave o $A$ sea primo; y la FNBC, que $X$ sea siempre superclave. Para la 1FN usamos los criterios de los apuntes: valores atómicos, un tipo por columna, nombres únicos y orden de filas irrelevante.
+
+\textbf{1FN.} Las 17 tablas de la Práctica~3 cumplen: los atributos multivaluados ya tienen su tabla (\texttt{evento\_organizador}, \texttt{receta}) y las fechas son \texttt{DATE} o \texttt{TIMESTAMPTZ}, no texto. \texttt{cuenta.folio} (\texttt{58-3-12}) parece compuesto, pero es un identificador que se usa entero, como una CURP, y sus partes ya están en sus columnas.
+
+\textbf{2FN.} Solo puede fallar una tabla con clave de varias columnas y atributos no primos, y ninguna falla (Tabla~\ref{tab:2fn}). \texttt{acuerdo} fue la que más dudas nos dio: si cada producto tuviera una sola cantidad por evento, \texttt{cantidad\_acordada} dependería de \texttt{(numero\_evento, id\_producto)} y no estaría en 2FN.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{2.2cm}
+            >{\RaggedRight\arraybackslash}p{4.4cm}
+            >{\RaggedRight\arraybackslash}X
+        }
+        \toprule
+        \textbf{Tabla} & \textbf{Atributos no primos} & \textbf{¿Dependen de una parte de la clave?} \\
+        \midrule
+        \texttt{mesa} & \texttt{id\_mesero} & No: el número de mesa se repite en cada evento \\
+        \texttt{cuenta} & \texttt{numero\_mesa, nombre, estado} & No: \texttt{secuencial} numera las cuentas de un evento \\
+        \texttt{receta} & \texttt{cantidad\_por\_porcion} & No: es de la pareja producto-ingrediente \\
+        \texttt{acuerdo} & \texttt{cantidad\_acordada, modo\_cobro} & No: M003 permite el mismo producto en dos paquetes \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Revisión de la 2FN}
+    \label{tab:2fn}
+\end{table}
+
+\textbf{3FN y FNBC.} Las únicas dependencias cuyo lado izquierdo no es superclave aparecen en la Tabla~\ref{tab:fnbc}. Conservamos las de las fechas porque son \texttt{GENERATED ALWAYS ... STORED}: nadie puede escribirlas, así que no se contradicen con \texttt{fecha}, y sacarlas a una tabla \texttt{calendario} agregaría una reunión a todos los reportes por mes. Es una desnormalización controlada. \texttt{rol} está en cada subtipo para la clave foránea \texttt{(id\_usuario, rol)} hacia \texttt{usuario}, que impide que una persona sea mesero y cajero a la vez; sin la columna, esa regla pasaría a un disparador. Ninguna tabla está en 3FN sin estar en FNBC, porque las cuatro con dos claves candidatas tienen claves que no comparten columnas.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{4.6cm}
+            >{\RaggedRight\arraybackslash}p{4.6cm}
+            >{\RaggedRight\arraybackslash}X
+        }
+        \toprule
+        \textbf{Dependencia} & \textbf{Tablas} & \textbf{Qué decidimos} \\
+        \midrule
+        df9 \texttt{estacion\_asignada} $\rightarrow$ \texttt{estado} & \texttt{bar\_cocina} & Descomponer (migración 004) \\
+        \texttt{fecha} $\rightarrow$ día, mes, año & \texttt{evento}, \texttt{usuario}, \texttt{comanda}, \texttt{pago}, \texttt{anticipo} & Conservar: son columnas generadas \\
+        df7 $\emptyset \rightarrow$ \texttt{rol} & \texttt{mesero}, \texttt{bar\_cocina}, \texttt{cajero\_admin} & Conservar: un \texttt{CHECK} fija el valor \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Dependencias que violan la 3FN o la FNBC}
+    \label{tab:fnbc}
+\end{table}
+
+\subsubsection{La descomposición de \texttt{bar\_cocina}}
+
+La tabla tiene las dependencias df8, df9 y df7, y df9 es el problema: \texttt{estado} depende de la clave solo a través de la estación. Sacamos \texttt{estado} junto con su determinante a una tabla nueva:
+
+\[ R_1 = \mathit{bar\_cocina}(\mathit{id\_usuario}, \mathit{rol}, \mathit{estacion\_asignada}) \]
+\[ F_1 = \{\mathit{id\_usuario} \rightarrow \mathit{estacion\_asignada},\ \emptyset \rightarrow \mathit{rol}\} \]
+\[ R_2 = \mathit{estacion}(\mathit{estacion}, \mathit{estado}) \qquad F_2 = \{\mathit{estacion} \rightarrow \mathit{estado}\} \]
+
+\begin{itemize}
+    \item \textbf{Reunión sin pérdida.} $R_1 \cap R_2 = \{\mathit{estacion}\}$ y $\{\mathit{estacion}\}^{+}$ es todo $R_2$, así que $R_1 \bowtie R_2$ devuelve exactamente la tabla original. En la base, \texttt{bar\_cocina} $\bowtie$ \texttt{estacion} da 45 filas, las mismas 45 personas.
+    \item \textbf{Preservación de dependencias.} $F_1 \cup F_2$ son df8, df7 y df9, cada una dentro de una sola tabla; $\mathit{id\_usuario} \rightarrow \mathit{estado}$ se sigue deduciendo por transitividad.
+    \item \textbf{FNBC.} En cada tabla el único lado izquierdo no vacío es su clave.
+\end{itemize}
+
+Ahora, para marcar la cocina como ocupada se cambia una fila y no 25, se puede registrar el estado de una estación que todavía no tiene personal, y dar de baja a la última persona ya no borra el estado. La Práctica~5 tropezó justo con esto: su \texttt{UPDATE} sobre \texttt{bar\_cocina.estado} calculaba un estado por persona.
+
+\subsubsection{La migración 004}
+
+\texttt{sql/migraciones/004-estacion.sql} hace la descomposición sobre la base poblada en una sola transacción: crea \texttt{estacion}, le pasa los datos con \texttt{INSERT ... SELECT}, agrega la clave foránea \texttt{fk\_bar\_cocina\_estacion}, revisa que nadie se quede sin estación y quita \texttt{bar\_cocina.estado}. Como cada persona traía su propio estado, decidimos que una estación está desocupada si al menos una persona de ella lo está, porque todavía puede recibir otra comanda. La aplicamos a una copia de la base poblada, como pide la práctica (Tabla~\ref{tab:migracion}); también funciona al revés, cuando las migraciones van antes de la carga, y entonces \texttt{poblar.sql} asigna el estado con la misma regla.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{4.6cm}
+            >{\RaggedRight\arraybackslash}X
+            >{\RaggedRight\arraybackslash}X
+        }
+        \toprule
+        & \textbf{Antes} & \textbf{Después} \\
+        \midrule
+        Columnas de \texttt{bar\_cocina} & \texttt{id\_usuario, rol, estado, estacion\_asignada} & \texttt{id\_usuario, rol, estacion\_asignada} \\
+        Personas & 45 (20 en bar y 25 en cocina) & 45 \\
+        Estado del bar & 6 ocupadas y 14 desocupadas & \texttt{desocupado} \\
+        Estado de la cocina & 12 ocupadas y 13 desocupadas & \texttt{desocupado} \\
+        Comandas preparadas por alguien de bar o cocina & 36,906 & 36,906 \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{\texttt{bar\_cocina} antes y después de la migración 004}
+    \label{tab:migracion}
+\end{table}
+
+Resultado: \texttt{sql/practica6-8/1.3-estacion.sql} antes y después $\rightarrow$ Figuras~\ref{fig:antes} y~\ref{fig:despues}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth, keepaspectratio]{../../evidencias/practica6-8/1.3-antes.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{\texttt{bar\_cocina} antes de la migración 004}
+    \label{fig:antes}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth, keepaspectratio]{../../evidencias/practica6-8/1.3-despues.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{\texttt{bar\_cocina} y \texttt{estacion} después de la migración 004}
+    \label{fig:despues}
+\end{figure}
+
+\subsection{Trabajo por integrante}
+
+Cada uno explicó la descomposición de \texttt{bar\_cocina} a su manera; las consultas individuales están en el Capítulo~\ref{sec:algebra}.
+
+\textbf{Damas Garnica Adrian} la contó con lo que pasa en el salón. Si la cocina se llena de comandas, está ocupada para los 25 cocineros a la vez, y marcarla así obligaba a cambiar 25 filas: si una se quedaba sin cambiar, la base decía que estaba ocupada y desocupada al mismo tiempo. Con $\mathit{id\_usuario} \rightarrow \mathit{estacion\_asignada}$ y $\mathit{estacion\_asignada} \rightarrow \mathit{estado}$, la tabla no estaba en 3FN por la dependencia transitiva. Para probar que no se pierde información la comparó con una descomposición mal hecha, $R_1'(\mathit{id\_usuario}, \mathit{rol}, \mathit{estado})$ y $R_2'(\mathit{estado}, \mathit{estacion\_asignada})$: comparten \texttt{estado}, que no es clave de ninguna, y al reunirlas un bartender «desocupado» se junta con las filas de la cocina y aparece también como cocinero, es decir, salen filas que nunca existieron.
+
+\textbf{Hernandez Barrios Samuel Rodrigo} la explicó con la reunión: el atributo compartido es \texttt{estacion\_asignada} en $R_1$ y corresponde a la clave \texttt{estacion} de $R_2$, por eso es sin pérdida, y cada dependencia queda comprobable dentro de una sola tabla. Repasó también la regla con que la migración resume los estados contradictorios (una estación está desocupada si alguien de ella lo está) y que después del cambio siguieron las 45 personas y las 36,906 comandas preparadas.
