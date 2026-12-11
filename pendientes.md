@@ -10,7 +10,7 @@ tags:
 > **Materia:** [[Bases de Datos]]
 > **Proyecto:** Segundo parcial: registro desde la web, proyecto asignado montado con álgebra relacional, y artículo con mejoras
 > **Fecha de exposición:** ~~la asigna el docente; hay que estar listos desde la primera sesión~~ **No exponemos en el segundo parcial.** Exponemos en la **exposición 3 (final)**, después de que hayan pasado todos los demás equipos.
-> **Contenido:** Lo que falta de las prácticas (correcciones de la 1 a la 5.1, lo de las 6 a 8 y lo del proyecto asignado en las 9 a 12), qué se muestra en cada parte de los 13 minutos, qué falta construir para poder mostrarlo y qué debe quedar al inicio del README.
+> **Contenido:** Lo que falta de las prácticas (correcciones de la 1 a la 5.1, lo de las 6 a 8 y lo del proyecto asignado en las 9 a 12), lo que falta de la exposición del primer parcial, qué se muestra en cada parte de los 13 minutos, qué falta construir para poder mostrarlo y qué debe quedar al inicio del README.
 > **Relacionadas:** [[Desarrollo Prácticas 6, 7 y 8]], [[Proyecto Parcial 1]], [[Análisis Técnico de los Tres Papers]], [[Propuestas de Mejora del Proyecto Asignado]]
 
 > [!warning] Cambio de fecha (23-Noviembre-2026)
@@ -122,6 +122,63 @@ tags:
 > - **El idioma.** `README.md`, `consultas-sistema.md` y `consultas-individuales.md` están en inglés («Practice 7», «Expected high-cost operator»). Solo el README del contenedor tiene que ir en inglés; lo demás del equipo va en español.
 > - **Sus commits siguen fuera del repo del equipo.** Sus primeros commits en `BD-Sistema-de-Comandas` pueden ser el cambio de enlaces de la 3.1 y una sección que enlace su trabajo de Sismos.
 > - **El artículo.** En `fuentes-alternas`, Sismos sigue siendo el modelo del artículo viejo (*Cuando México tiembla*), y el enunciado pide el repositorio de la versión actual (`Seismic_Data_Geosciences`). Hay que preguntarle al docente si así está bien.
+
+---
+
+## Proyecto del primer parcial
+
+> [!info] Exposición del proyecto propio y del proyecto asignado (revisado el 10-Diciembre-2026)
+> Las instrucciones completas están en [[Proyecto Parcial 1]]. Son 13 minutos: **7** para el proyecto propio (idea, ER, EER, relacional y landing), **3** para el asignado (versión estática y versión con backend) y **3** para los artículos de la Práctica 1, uno por minuto y cada uno presentado por quien lo leyó. Varias cosas se comparten con la exposición final de abajo: el inicio del README, la presentación en el repo y el video de respaldo.
+
+> [!todo]+ Parte 1 · Proyecto propio (7 min)
+> | Qué se muestra | Estado | Dónde está |
+> | :-- | :--: | :-- |
+> | 1. La idea: problema, para quién, de dónde salió y con quién hablamos | ✔ | `docs/practica1/CasoDeEstudio.md` y `Entrevista.md` (entrevista con el salón; su nombre no se dice) |
+> | 2. Modelo entidad-relación con cardinalidades | ✔ | `modelo/diagrama-er.svg` |
+> | 3. Modelo extendido y por qué hacía falta cada concepto | ✔ | `modelo/diagrama-eer-chen.svg`, `diagrama-eer-crowsfeet.svg` y `docs/practica2/ModeloEntidadRelaciónExtendido.md` |
+> | 4. Modelo relacional con PK y FK, tal como corre en el gestor | ✔ | `modelo/diagrama-relacional.svg` (regenerado el 4-Diciembre) y `sql/esquema.sql` |
+> | 5. Landing en GitHub Pages, abierta en línea | ◐ | <https://actronix09.github.io/BD-Sistema-de-Comandas/> responde (200), pero el `<title>` y el sello siguen diciendo «Prácticas 4 y 5» |
+> - [ ] Cambiar el título y el sello de `web/index.html` para que no digan solo «Prácticas 4 y 5».
+> - [ ] Que los diagramas se lean desde el fondo del salón: abrir los `.svg` con zoom en lugar de una diapositiva.
+
+> [!todo]+ Parte 2 · Proyecto asignado (3 min)
+> | Qué se muestra | Estado | Dónde está |
+> | :-- | :--: | :-- |
+> | 1. Qué hace el sistema y con qué datos, en dos frases | ✔ | El texto de la Parte 2 de abajo sirve tal cual |
+> | 2. Versión estática publicada, desde su dirección | ◐ | La del fork viejo sí está publicada (<https://samuel-hdzx07.github.io/Proyecto-Asig-Sismos/>, 200). `fuentes-alternas` **no tiene Pages** (404) |
+> | 3. Versión con backend en nuestra máquina: servicio, app y una consulta con resultado | ◐ | `fuentes-alternas/sismos-usgs/compose.yml`. Hoy solo está arriba `fa-sismos-db`; `fa-sismos-web` y `fa-sismos-original` están detenidos desde hace 6 semanas. Falta elegir la consulta que se enseña |
+> | 4. Un problema del montaje y cómo se resolvió | ✔ | `Proyecto-Asig-Sismos/levantamiento.md` (el fallo del 16-Octubre y la ejecución del 18). En `fuentes-alternas` también está el HTTP 500 de Statistics Canada |
+> - [ ] Decidir qué versión estática se enseña: la del fork viejo o publicar Pages en `fuentes-alternas`. Si el fork del equipo ya es `fuentes-alternas`, lo coherente es publicarlo ahí → Samy.
+> - [ ] Levantar `sismos-usgs` completo y probarlo antes del turno (puertos 8091 y 8094), con una consulta lista en `psql`.
+
+> [!todo]+ Parte 3 · Artículos de la Práctica 1 (3 min)
+> Los de Adrian están en `docs/practica1/Introduccion.md`, con DOI y en APA:
+> - Aguilar Vera, Naal Jácome, Díaz Mendoza y Gómez Gómez (2023), *NoSQL database modeling and management*, Revista Facultad de Ingeniería. DOI 10.19053/01211129.v32.n65.2023.16519
+> - Machuca y Braul (2022), *Metodologías más usadas en la seguridad de bases de datos*, Campus. DOI 10.24265/campus.2022.v27n33.08
+> - Taipalus (2024), *Database management system performance comparisons*, Journal of Systems and Software. DOI 10.1016/j.jss.2023.111872
+>
+> | Por artículo | Estado |
+> | :-- | :--: |
+> | La cita: autores, año y dónde se publicó | ✔ |
+> | Qué problema aborda y qué proponen | ◐ (está en el estado del arte, pero en conjunto, no por artículo) |
+> | El resultado principal | ◐ (solo el de Taipalus está claro) |
+> | Qué le aportó al proyecto | ◐ (un párrafo general, «Eso orienta nuestras decisiones») |
+> - [ ] **Los artículos de Samy.** El repo no tiene los suyos de la Práctica 1. Si no los tiene, Adrian presenta los tres; si los tiene, se eligen entre los seis y cada quien presenta los que leyó.
+> - [ ] Una ficha por artículo con los cuatro puntos, para tenerla en el README y como guion de un minuto.
+
+> [!todo]+ Qué se entrega: visible al inicio del README
+> | Punto | Estado | Qué hay |
+> | :-- | :--: | :-- |
+> | 1. Landing del proyecto propio | ✔ | Primera línea del README |
+> | 2. Fork del proyecto asignado y su versión publicada | ◐ | Enlaza el fork viejo y su commit; **no enlaza la versión publicada**. Va a cambiar a `fuentes-alternas` (tarea de Samy de la 3.1) |
+> | 3. La presentación, dentro del repo | ✘ | No hay ninguna. La de `Proyecto-Asig-Sismos/exposicion/` es solo de Sismos y la hizo el equipo anterior |
+> | 4. Fichas de los tres artículos en APA 7 con DOI | ✘ | Las citas viven en `Introduccion.md`, no como fichas al inicio |
+> | 5. Integrantes y qué hizo cada quien | ◐ | La tabla de alumnos ya está; falta qué hizo cada uno |
+
+> [!todo]+ Cómo exponer
+> - [ ] Todo abierto y probado antes de pasar: landing, `sismos-usgs` levantado y los diagramas a la mano.
+> - [ ] Video corto de respaldo de la landing y de Sismos funcionando.
+> - [ ] Ensayo con reloj: 7 + 3 + 3 minutos.
 
 ---
 
