@@ -1,0 +1,18 @@
+== 1. ¿Qué productos tiene acordados cada evento, incluidos los que no acordaron ninguno?
+   π numero_evento, tipo_evento, estado, numero_paquete, id_producto, cantidad_acordada (evento ⟕ acuerdo)
+   RelaX: 16 filas (2 páginas) · PostgreSQL: 16 filas · mismas filas
+   columnas en RelaX: evento.numero_evento, evento.tipo_evento, evento.estado, acuerdo.numero_paquete, acuerdo.id_producto, acuerdo.cantidad_acordada
+
+== 2. ¿Cuántos anticipos y cuánto dinero han dejado los eventos que todavía no terminan?
+   anticipado = γ numero_evento; count(*)→anticipos, sum(monto)→total (anticipo)
+   π numero_evento, tipo_evento, estado, anticipos, total (σ estado <> 'finalizado' (evento) ⋈ anticipado)
+   RelaX: 4 filas · PostgreSQL: 4 filas · mismas filas
+   columnas en RelaX: evento.numero_evento, evento.tipo_evento, evento.estado, anticipos, total
+
+== 3. ¿Qué eventos acordaron todos los productos que incluye el Paquete Plata (el paquete 2)?
+   plata = π id_producto (σ numero_paquete = 2 (paquete_producto))
+   π numero_evento, tipo_evento, numero_asistentes (evento ⋈ (π numero_evento, id_producto (acuerdo) ÷ plata))
+   RelaX: 1 filas · PostgreSQL: 1 filas · mismas filas
+   columnas en RelaX: evento.numero_evento, evento.tipo_evento, evento.numero_asistentes
+
+3 consultas: RelaX y PostgreSQL devuelven las mismas filas.

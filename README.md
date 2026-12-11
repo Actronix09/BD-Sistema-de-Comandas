@@ -52,7 +52,7 @@ Cada práctica tiene su sección abajo, con una tabla que enlaza a sus documento
   - [Trabajo extra: fuentes alternas](#trabajo-extra-fuentes-alternas)
 - [Práctica 3. Transformación al modelo relacional](#práctica-3-transformación-al-modelo-relacional)
 - [Prácticas 4 y 5. Dominios, carga, permisos e integridad referencial](#prácticas-4-y-5-dominios-carga-permisos-e-integridad-referencial)
-- [Prácticas 6, 7 y 8. Normalización, álgebra relacional y contenedor](#prácticas-6-7-y-8-normalización-álgebra-relacional-y-contenedor) (en desarrollo)
+- [Prácticas 6, 7 y 8. Normalización, álgebra relacional y contenedor](#prácticas-6-7-y-8-normalización-álgebra-relacional-y-contenedor)
 - [Prácticas 9, 10, 11 y 12. Cálculo, vistas, consultas, pruebas y flujo de integración](#prácticas-9-10-11-y-12-cálculo-vistas-consultas-pruebas-y-flujo-de-integración)
 - [Documento de desarrollo](#documento-de-desarrollo)
 - [Diagramas](#diagramas)
@@ -309,8 +309,6 @@ make -C sql experimento-samy
 
 ## Prácticas 6, 7 y 8. Normalización, álgebra relacional y contenedor
 
-> **En desarrollo** en la rama `practica6-8`.
-
 | Parte | Entregable | Estado |
 | :-- | :-- | :-- |
 | Normalización | [`normalizacion.md`](<docs/practica6-8/normalizacion.md>): pautas de diseño, dependencias funcionales con su regla del negocio, claves candidatas, conjunto mínimo y formas normales | 1.1 a 1.3 listos; falta comparar $F$ con otro equipo |
@@ -320,7 +318,7 @@ make -C sql experimento-samy
 | Consultas en álgebra | [`algebra.md`](<docs/practica6-8/algebra.md#22-consultas-en-álgebra>) y [`consultas/`](<sql/practica6-8/consultas/>): 13 consultas con su árbol de RelaX y su SQL, que devuelven las mismas filas ([evidencia](<evidencias/practica6-8/2.2-comprobacion.txt>)) | Listo |
 | Álgebra del proyecto asignado | [`consultas-sistema.md`](https://github.com/Actronix09/fuentes-alternas/blob/practica6-8/sismos-usgs/practicas-6-8/consultas-sistema.md) en fuentes alternas: tres consultas de Sismos con su expresión, su árbol y su SQL ([resultados](https://github.com/Actronix09/fuentes-alternas/blob/practica6-8/sismos-usgs/practicas-6-8/evidencia/resultados-sistema.txt)) | Listo |
 | Contenedor | [`entorno/practica6-8/`](<entorno/practica6-8/README.md>): `docker compose -f entorno/practica6-8/compose.yaml up --exit-code-from consultas` arma la base normalizada (la 004 al final, sobre la base poblada), regenera el grupo de RelaX y corre las 13 consultas ([salida](<evidencias/practica6-8/4-contenedor.txt>)) | Listo; falta la prueba de Samy en un clon limpio |
-| Trabajo por integrante | Tres consultas propias y una descomposición explicada por cada integrante | Pendiente |
+| Trabajo por integrante | Tres consultas propias y una descomposición explicada por cada integrante: [Damas Garnica Adrian](<docs/practica6-8/integrantes/Damas_Garnica_Adrian.md>) ([consultas](<sql/practica6-8/integrantes/adrian/>), [comprobación](<evidencias/practica6-8/integrantes/adrian-comprobacion.txt>)) | Adrian listo; el de Samy está pendiente |
 
 ## Prácticas 9, 10, 11 y 12. Cálculo, vistas, consultas, pruebas y flujo de integración
 
