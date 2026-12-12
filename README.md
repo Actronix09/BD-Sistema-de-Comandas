@@ -55,7 +55,7 @@ Cada práctica tiene su sección abajo, con una tabla que enlaza a sus documento
 - [Prácticas 6, 7 y 8. Normalización, álgebra relacional y contenedor](#prácticas-6-7-y-8-normalización-álgebra-relacional-y-contenedor) (en desarrollo)
 - [Prácticas 9, 10, 11 y 12. Cálculo, vistas, consultas, pruebas y flujo de integración](#prácticas-9-10-11-y-12-cálculo-vistas-consultas-pruebas-y-flujo-de-integración)
 - [Documento de desarrollo](#documento-de-desarrollo)
-- [Exposición final](#exposición-final)
+- [Exposiciones](#exposiciones)
 - [Diagramas](#diagramas)
 - [Datos](#datos)
 
@@ -314,14 +314,14 @@ make -C sql experimento-samy
 
 | Parte | Entregable | Estado |
 | :-- | :-- | :-- |
-| Normalización | [`normalizacion.md`](<docs/practica6-8/normalizacion.md>): pautas de diseño, dependencias funcionales con su regla del negocio, claves candidatas, conjunto mínimo y formas normales | 1.1 a 1.3 listos; falta comparar $F$ con otro equipo |
+| Normalización | [`normalizacion.md`](<docs/practica6-8/normalizacion.md>): pautas de diseño, dependencias funcionales con su regla del negocio, claves candidatas, conjunto mínimo y formas normales | Listo, con la [comparación de $F$ con otro equipo](<docs/practica6-8/normalizacion.md#5-comparación-con-otro-equipo>) |
 | Migración de normalización | [`004-estacion.sql`](<sql/migraciones/004-estacion.sql>): saca el estado de la estación de `bar_cocina` a la tabla `estacion` ([evidencia](<evidencias/practica6-8/1.3-migracion-004.txt>)) | Lista, con el [diagrama](<modelo/diagrama-relacional.svg>) actualizado |
 | Almacén y formas normales | [`normalizacion.md`](https://github.com/Actronix09/fuentes-alternas/blob/practica6-8/sismos-usgs/practicas-6-8/normalizacion.md) en fuentes alternas: formas normales de las dimensiones de Sismos y cuándo conviene desnormalizar | Listo; falta aterrizar la desnormalización en el sistema de comandas |
 | Datos en RelaX | [`exportar-grupo.sh`](<sql/practica6-8/relax/exportar-grupo.sh>) genera [`grupo.txt`](<sql/practica6-8/relax/grupo.txt>) desde la base ([2.1](<docs/practica6-8/algebra.md#21-los-datos-en-relax>)) | Listo |
 | Consultas en álgebra | [`algebra.md`](<docs/practica6-8/algebra.md#22-consultas-en-álgebra>) y [`consultas/`](<sql/practica6-8/consultas/>): 13 consultas con su árbol de RelaX y su SQL, que devuelven las mismas filas ([evidencia](<evidencias/practica6-8/2.2-comprobacion.txt>)) | Listo |
 | Álgebra del proyecto asignado | [`consultas-sistema.md`](https://github.com/Actronix09/fuentes-alternas/blob/practica6-8/sismos-usgs/practicas-6-8/consultas-sistema.md) en fuentes alternas: tres consultas de Sismos con su expresión, su árbol y su SQL ([resultados](https://github.com/Actronix09/fuentes-alternas/blob/practica6-8/sismos-usgs/practicas-6-8/evidencia/resultados-sistema.txt)) | Listo |
-| Contenedor | [`entorno/practica6-8/`](<entorno/practica6-8/README.md>): `docker compose -f entorno/practica6-8/compose.yaml up --exit-code-from consultas` arma la base normalizada (la 004 al final, sobre la base poblada), regenera el grupo de RelaX y corre las 13 consultas ([salida](<evidencias/practica6-8/4-contenedor.txt>)) | Listo; falta la prueba de Samy en un clon limpio |
-| Trabajo por integrante | Tres consultas propias y una descomposición explicada por cada integrante | Pendiente |
+| Contenedor | [`entorno/practica6-8/`](<entorno/practica6-8/README.md>): `docker compose -f entorno/practica6-8/compose.yaml up --exit-code-from consultas` arma la base normalizada (la 004 al final, sobre la base poblada), regenera el grupo de RelaX y corre las 13 consultas ([salida](<evidencias/practica6-8/4-contenedor.txt>)) | Listo; [prueba limpia de Samy](<entorno/practica6-8/README.md#verification-on-a-clean-clone>) |
+| Trabajo por integrante | [Damas Garnica Adrian](<docs/practica6-8/integrantes/Damas_Garnica_Adrian.md>): consultas I1–I3 de Comandas (reunión externa, división y agrupación) con su captura de RelaX y su SQL ([evidencia](<evidencias/practica6-8/integrantes/adrian-consultas.txt>)) y la descomposición de `bar_cocina`. [Hernandez Barrios Samuel Rodrigo](<docs/practica6-8/integrantes/Hernandez_Barrios_Samuel_Rodrigo.md>): consultas I1–I3 del DW de Sismos, descomposición de `bar_cocina` y enlaces al trabajo en fuentes alternas | Listo |
 
 ## Prácticas 9, 10, 11 y 12. Cálculo, vistas, consultas, pruebas y flujo de integración
 
@@ -375,7 +375,9 @@ Recopila de manera formal el desarrollo de las prácticas 1 a 5. Los documentos 
 - Anexo 1. Diccionario de datos
 - Anexo 2. Matriz de permisos
 
-## Exposición final
+## Exposiciones
+
+La presentación del primer parcial está en **[Exposicion-primer-parcial.pdf](<docs/exposicion/Exposicion-primer-parcial.pdf>)**. Son 18 diapositivas: el problema y la entrevista, la propuesta, los tres diagramas, la landing y el prototipo, el proyecto asignado de entonces (*Seismic Data Visualization System for Mexico*, con lo que nos costó levantarlo), su modelo ER, los tres artículos y un anexo con una consulta.
 
 La presentación de la exposición final (12 de diciembre) está en **[Exposicion-final.pdf](<docs/exposicion/Exposicion-final.pdf>)**. Son 16 diapositivas: el problema y la entrevista, la propuesta, los diagramas ER, EER y relacional, la normalización de `bar_cocina`, la landing, la arquitectura, la demo en línea, el proyecto asignado (fuentes alternas) y los artículos de cada integrante.
 

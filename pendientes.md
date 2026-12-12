@@ -1,6 +1,6 @@
 # Pendientes del proyecto
 
-**Actualizado:** 11-Diciembre-2026, después de fusionar los PR #47, #48 y #49
+**Actualizado:** 11-Diciembre-2026, en la tarde: rama `practica6-8` al día, cambio de la Práctica 3 subido y dos versiones del trabajo individual de Adrian
 
 | | |
 | :-- | :-- |
@@ -19,13 +19,14 @@
 | :-- | :--: | :-- | :-- |
 | Prácticas 6, 7 y 8 · proyecto propio | ✔ | Adrian | Fusionado en `main` (#48) |
 | Prácticas 9 a 12 · proyecto propio | ✔ | Adrian | Fusionado en `main` (#49); el #50 es el PR que falla a propósito |
-| Correcciones de las prácticas anteriores | ◐ | Adrian | Fusionado lo de #47; faltan los PDF de la Práctica 1, la exposición de la 2, el cambio individual de la 3 y las capturas de la 5.1 |
+| Correcciones de las prácticas anteriores | ◐ | Adrian | Fusionado lo de #47; falta regenerar los PDF de la Práctica 1 (la 5.1 corregida queda fuera del repositorio: ya no se entrega) |
 | Proyecto asignado en el README y la landing | ✔ | Samy | Ya apuntan a fuentes alternas y su versión publicada |
 | GitHub Pages de fuentes alternas | ✔ | Adrian | Publicado |
 | Prácticas 4 y 5 en el proyecto asignado | ◐ | Samy | Restricciones de dominio, auditorías y `integridad-almacen.md` |
 | Prácticas 6, 7 y 8 · proyecto asignado | ◐ | Samy | Prueba en un clon limpio, su trabajo individual y la desnormalización aterrizada en Comandas |
 | Prácticas 9 a 12 · proyecto asignado | ✘ | Samy | El ejercicio 3.4 |
-| Trabajo por integrante de las 6-8 | ✘ | Los dos | La fila sigue en «Pendiente» en el README |
+| Trabajo por integrante de las 6-8 | ◐ | Los dos | El de Samy está listo. El de Adrian tiene dos versiones: una en el PR #51 (`practica6-8-integrantes`) y otra en `practica6-8`. Hay que quedarse con una |
+| PR de `practica6-8` | ✘ | Adrian | La rama tiene el trabajo de Samy, la prueba del contenedor, la comparación de F con otro equipo y la exposición del primer parcial, pero no tiene PR abierto |
 | Presentación | ✔ | Los dos | En [`docs/exposicion/Exposicion-final.pdf`](docs/exposicion/Exposicion-final.pdf) |
 | Exposición | ◐ | Los dos | Confirmar qué pide la final y ensayar |
 
@@ -40,6 +41,8 @@
 | Landing con el título «Proyecto final» y el proyecto asignado en fuentes alternas | `web/index.html` |
 | Bloque del proyecto asignado y «Cambios en el equipo» en el README | `README.md` |
 | Filas del proyecto asignado de las 6-8 ligadas al trabajo de Samy | `README.md`, tabla de las Prácticas 6, 7 y 8 |
+| Trabajo individual de Adrian: tres consultas de Comandas comprobadas en RelaX y PostgreSQL, y la descomposición de `bar_cocina` | [`docs/practica6-8/integrantes/Damas_Garnica_Adrian.md`](<docs/practica6-8/integrantes/Damas_Garnica_Adrian.md>) |
+| Trabajo individual de Samy y prueba limpia del contenedor de Comandas | [`docs/practica6-8/integrantes/Hernandez_Barrios_Samuel_Rodrigo.md`](<docs/practica6-8/integrantes/Hernandez_Barrios_Samuel_Rodrigo.md>) y [`entorno/practica6-8/README.md`](<entorno/practica6-8/README.md#verification-on-a-clean-clone>) |
 | Versión estática de los tres tableros, con su README y la sección de prácticas | [fuentes alternas](https://github.com/Actronix09/fuentes-alternas) |
 | Presentación final: diagramas al día, normalización, arquitectura, demo, fuentes alternas y artículos | [`docs/exposicion/Exposicion-final.pdf`](docs/exposicion/Exposicion-final.pdf) y Canva, `EXPO_BD` |
 
@@ -50,11 +53,11 @@
 | Práctica | Pendiente | Estado |
 | :-- | :-- | :--: |
 | 1 | Regenerar los PDF con `docs/LaTeX/Practica1/construir.sh`, ahora que ya se fusionaron el #47 y el #48 | ✘ |
-| 2 | El PDF de la exposición | ✘ |
-| 2 | Comentar en el issue #14 que el cambio individual se hizo en el proyecto asignado; en el #12 y el #13 una línea que mande al #14 (los tres están cerrados y sin comentarios) | ✘ |
-| 3 | Cambio individual: correr `cambio-Actronix09.sql` sobre la copia `sismos_p3_adrian`, la consulta que solo funciona después del cambio y la nota de media cuartilla | ◐ |
-| 3 | Comentar todo en el issue [#6](https://github.com/Samuel-Hdzx07/Proyecto-Asig-Sismos/issues/6) del fork viejo (sigue abierto y sin comentarios) | ✘ |
-| 5.1 | Las preguntas 8, 9 y 10 del PDF traen la captura de la 7: tomar una captura de cada una con el prompt `\set PROMPT1 '2023630785 %/%R%# '` y reemplazar solo esas tres imágenes | ✘ |
+| 2 | El PDF de la exposición: [`docs/exposicion/Exposicion-primer-parcial.pdf`](docs/exposicion/Exposicion-primer-parcial.pdf), enlazado en el README | ✔ |
+| 2 | Comentar en el issue #14 que el cambio individual se hizo en el proyecto asignado; en el #12 y el #13 una línea que mande al #14 | ✔ |
+| 3 | Cambio individual: `cambio-Actronix09.sql` ya corrió sobre la copia `sismos_p3_adrian` (11-Diciembre), con su consulta, sus capturas y la nota, en la rama [`cambio-actronix09`](https://github.com/Samuel-Hdzx07/Proyecto-Asig-Sismos/tree/cambio-actronix09) del fork viejo | ✔ |
+| 3 | Comentar todo en el issue [#6](https://github.com/Samuel-Hdzx07/Proyecto-Asig-Sismos/issues/6) del fork viejo | ✔ |
+| 5.1 | Las preguntas 8, 9 y 10 ya tienen su propia captura con el prompt `2023630785 %/%R%# ` (`Practica5.1_Respuestas-corregida.pdf`); falta entregarla | ◐ |
 
 `universidad_avanzada` solo vive en el contenedor `practica51-postgres`; no hay que borrarlo. El respaldo está en `sql/practica9-12/universidad/`.
 
@@ -104,6 +107,7 @@ Las ramas `practica6-8` y `practica9-12` de fuentes alternas todavía no están 
 | Exportar la presentación de Canva a PDF y subirla al repositorio | Adrian | ✔ |
 | Dejar abiertos la landing, la demo, el Pages de fuentes alternas y los diagramas | Los dos | ✘ |
 | Si piden la versión con backend: `./iniciar.sh` en fuentes alternas antes de pasar | Samy | ✘ |
+| Demo de lilyth al día hasta la Práctica 12: migraciones 001 a 100, servidor que cobra con `CALL registrar_pago` (Sistema-de-Comandas `98ea7b4`) y comandas de hoy desde las 18:30 | Adrian | ✔ |
 | Registro de prueba en la demo y su `SELECT` en vivo | Adrian | ✘ |
 | Artículos (Kraska, Neo y Bao): creemos que ya no se presentan; si los piden, están en las diapositivas 15 y 16 | Samy | — |
 | Ensayo con reloj | Los dos | ✘ |

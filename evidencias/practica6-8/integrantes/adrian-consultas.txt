@@ -1,0 +1,79 @@
+# Consultas de Damas Garnica Adrian sobre la muestra de RelaX (esquema relax)
+# 11-12-2026 · commit 8af7036
+
+== I1. ¿Qué comandas se levantaron en cada evento, incluidos los que todavía no tienen ninguna?
+
+   π numero_evento, tipo_evento (evento) ⟕ π id_comanda, numero_evento, id_producto (comanda)
+
+ numero_evento | tipo_evento | id_comanda | id_producto 
+---------------+-------------+------------+-------------
+           171 | Empresarial |      27478 |          62
+           171 | Empresarial |      27486 |          69
+           176 | Posada      |      28219 |          67
+           177 | Empresarial |      28510 |         100
+           177 | Empresarial |      28518 |          71
+           178 | Graduación  |      28548 |          93
+           178 | Graduación  |      28555 |         122
+           178 | Graduación  |      28557 |          99
+           179 | Posada      |      28696 |         111
+           179 | Posada      |      28697 |          60
+           180 | Graduación  |      28806 |          51
+           180 | Graduación  |      28807 |          67
+           180 | Graduación  |      28811 |          71
+           180 | Graduación  |      28813 |          62
+           231 | Posada      |      37359 |          89
+           231 | Posada      |      37360 |         109
+           236 | Boda        |            |            
+           237 | XV años     |            |            
+           240 | XV años     |            |            
+(19 rows)
+
+
+== I2. ¿Qué cajeros cobraron en todos los eventos de graduación?
+
+   graduaciones = π numero_evento (σ tipo_evento = 'Graduación' (evento))
+   cobros = π id_cajero, numero_evento (pago)
+   π id_cajero, nombre ((cobros ÷ graduaciones) ⋈ id_cajero = id_usuario usuario)
+
+ id_cajero |       nombre        
+-----------+---------------------
+       193 | Diego Morales Pérez
+(1 row)
+
+
+== I3. ¿Qué productos se pidieron en más de un evento?
+
+   pedidos = π id_producto, numero_evento (comanda)
+   veces = γ id_producto; count(*)→eventos (pedidos)
+   π id_producto, nombre, eventos (σ eventos > 1 (veces) ⋈ producto)
+
+ id_producto |        nombre         | eventos 
+-------------+-----------------------+---------
+          62 | Squirt de 600 ml fría |       2
+          67 | Coca de 3 L fría      |       2
+          71 | Sidral de 3 L fría    |       2
+(3 rows)
+
+
+# Comparación con RelaX (sql/practica6-8/relax/comprobar-consultas.js)
+
+== I1. ¿Qué comandas se levantaron en cada evento, incluidos los que todavía no tienen ninguna?
+   π numero_evento, tipo_evento (evento) ⟕ π id_comanda, numero_evento, id_producto (comanda)
+   RelaX: 19 filas (2 páginas) · PostgreSQL: 19 filas · mismas filas
+   columnas en RelaX: evento.numero_evento, evento.tipo_evento, comanda.id_comanda, comanda.id_producto
+
+== I2. ¿Qué cajeros cobraron en todos los eventos de graduación?
+   graduaciones = π numero_evento (σ tipo_evento = 'Graduación' (evento))
+   cobros = π id_cajero, numero_evento (pago)
+   π id_cajero, nombre ((cobros ÷ graduaciones) ⋈ id_cajero = id_usuario usuario)
+   RelaX: 1 filas · PostgreSQL: 1 filas · mismas filas
+   columnas en RelaX: pago.id_cajero, usuario.nombre
+
+== I3. ¿Qué productos se pidieron en más de un evento?
+   pedidos = π id_producto, numero_evento (comanda)
+   veces = γ id_producto; count(*)→eventos (pedidos)
+   π id_producto, nombre, eventos (σ eventos > 1 (veces) ⋈ producto)
+   RelaX: 3 filas · PostgreSQL: 3 filas · mismas filas
+   columnas en RelaX: comanda.id_producto, producto.nombre, eventos
+
+3 consultas: RelaX y PostgreSQL devuelven las mismas filas.

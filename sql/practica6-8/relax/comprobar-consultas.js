@@ -31,8 +31,11 @@ try {
   process.exit(2);
 }
 
-const CONSULTAS = path.resolve(__dirname, '..', 'consultas');
-const EVIDENCIAS = path.resolve(__dirname, '..', '..', '..', 'evidencias', 'practica6-8');
+// CONSULTAS, EVIDENCIAS y PREFIJO permiten correr otra carpeta de consultas,
+// como las de integrantes/, sin tocar las capturas del 2.2.
+const CONSULTAS = path.resolve(process.env.CONSULTAS || path.join(__dirname, '..', 'consultas'));
+const EVIDENCIAS = path.resolve(process.env.EVIDENCIAS || path.join(__dirname, '..', '..', '..', 'evidencias', 'practica6-8'));
+const PREFIJO = process.env.PREFIJO || '2.2';
 const GRUPO = fs.readFileSync(path.join(__dirname, 'grupo.txt'), 'utf8');
 const PSQL = (process.env.PSQL || 'psql').split(/\s+/);
 const RELAX = 'https://dbis-uibk.github.io/relax/calc/local/uibk/local/0';
@@ -147,7 +150,7 @@ const visible = (selector) => `[...document.querySelectorAll('${selector}')].fil
       const y = window.scrollY;
       return { x: editor.left - 12, y: editor.top + y - 12, width: editor.width + 24, height: tabla.bottom - editor.top + 24 };
     });
-    await pagina.screenshot({ path: path.join(EVIDENCIAS, `2.2-${nn}-relax.png`), fullPage: true, clip: recorte });
+    await pagina.screenshot({ path: path.join(EVIDENCIAS, `${PREFIJO}-${nn}-relax.png`), fullPage: true, clip: recorte });
 
     const deRelax = resultado.filas.map((f) => f.map(normalizar).join(' | ')).sort();
     const dePostgres = filasDePostgres(sql).sort();

@@ -166,7 +166,21 @@ folio → secuencial
 
 ### 5. Comparación con otro equipo
 
-> **Pendiente.** Falta intercambiar F con otro equipo y comprobar si los dos conjuntos son equivalentes (`F⁺ = G⁺`).
+Le pasamos F a otro equipo del grupo y nos regresó su versión, G, de cuatro tablas: `evento`, `cuenta`, `comanda` y `bar_cocina` ([su archivo](<../../evidencias/practica6-8/1.2-dependencias-otro-equipo.md>)). Dos conjuntos son equivalentes si cada dependencia de uno se deduce del otro (Elmasri & Navathe, 2016, cap. 15), así que revisamos las dos direcciones solo en esas cuatro tablas.
+
+| Tabla | G | ¿G se deduce de F? | ¿F se deduce de G? |
+| :-- | :-- | :--: | :--: |
+| `evento` | `numero_evento → fecha, tipo_evento, …` y `fecha → fecha_dia, fecha_mes, fecha_anio` | ✔ son `df1` y `df2` | ✔ |
+| `comanda` | `id_comanda → fecha_hora, precio_cobrado, …` y `fecha_hora → día, mes, año, hora` | ✔ son `df22` y `df23`, con las mismas columnas | ✔ |
+| `cuenta` | `numero_evento, secuencial → numero_mesa, nombre, folio, estado` y `numero_evento, secuencial, numero_mesa → folio` | ✔ la primera sale de `df12` y `df13`; la segunda es `df13` | ✘ falta `df14` |
+| `bar_cocina` | `id_usuario → rol, estacion_asignada` | ✔ `df8`, y `id_usuario → rol` sale de `df7` por aumento | ✘ falta `df7` |
+
+**No son equivalentes.** Todo lo de G está en `F⁺`, pero dos de nuestras dependencias no se deducen de G, así que `G⁺ ⊂ F⁺`. Las dos diferencias:
+
+- **`df14` `folio → numero_evento, numero_mesa, secuencial`.** Con G, `{folio}⁺ = {folio}`, y el folio no es clave de `cuenta`. Nosotros sí la tomamos como clave candidata: el folio se arma como `evento-mesa-secuencial` con guiones, así que de un folio se leen de vuelta sus tres partes, y dos cuentas no pueden tener el mismo. No cambia la forma normal: con las dos versiones `cuenta` está en FNBC. Su segunda dependencia sobra, igual que nos pasó en el conjunto mínimo: `numero_mesa` está de más en el lado izquierdo.
+- **`df7` `∅ → rol`.** Para G, el rol depende de cada persona. Para nosotros es el mismo en toda la tabla, porque un `CHECK` solo deja guardar `bar_cocina`. `∅ → rol` implica `id_usuario → rol`, pero no al revés. Con G, `bar_cocina` queda en FNBC sin excepciones. Con F, el lado izquierdo vacío no es superclave, y por eso en la 1.3 la dejamos como una excepción que decidimos conservar.
+
+En lo importante coincidimos: G también describe la dependencia transitiva `id_usuario → estacion_asignada → estado` y la misma descomposición en `bar_cocina` y `estacion`.
 
 ---
 
