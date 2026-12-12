@@ -1,0 +1,1920 @@
+ Network comandas-p912_default Creating 
+ Volume comandas-p912_datos Creating 
+ Network comandas-p912_default Creating 
+ Volume comandas-p912_datos Creating 
+ Volume comandas-p912_datos Created 
+ Volume comandas-p912_datos Created 
+ Network comandas-p912_default Created 
+ Network comandas-p912_default Created 
+ Container comandas-p912-db Creating 
+ Container comandas-p912-db Created 
+ Container comandas-p912-consultas Creating 
+ Container comandas-p912-consultas Created 
+Attaching to comandas-p912-consultas, comandas-p912-db
+ Container comandas-p912-db Starting 
+ Container comandas-p912-db Started 
+ Container comandas-p912-db Waiting 
+comandas-p912-db  | The files belonging to this database system will be owned by user "postgres".
+comandas-p912-db  | This user must also own the server process.
+comandas-p912-db  | 
+comandas-p912-db  | The database cluster will be initialized with locale "C".
+comandas-p912-db  | The default text search configuration will be set to "english".
+comandas-p912-db  | 
+comandas-p912-db  | Data page checksums are disabled.
+comandas-p912-db  | 
+comandas-p912-db  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+comandas-p912-db  | creating subdirectories ... ok
+comandas-p912-db  | selecting dynamic shared memory implementation ... posix
+comandas-p912-db  | selecting default max_connections ... 100
+comandas-p912-db  | selecting default shared_buffers ... 128MB
+comandas-p912-db  | selecting default time zone ... America/Mexico_City
+comandas-p912-db  | creating configuration files ... ok
+comandas-p912-db  | running bootstrap script ... ok
+comandas-p912-db  | sh: locale: not found
+comandas-p912-db  | 2026-12-11 18:22:50.061 CST [35] WARNING:  no usable system locales were found
+comandas-p912-db  | performing post-bootstrap initialization ... ok
+comandas-p912-db  | syncing data to disk ... ok
+comandas-p912-db  | initdb: warning: enabling "trust" authentication for local connections
+comandas-p912-db  | 
+comandas-p912-db  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+comandas-p912-db  | 
+comandas-p912-db  | Success. You can now start the database server using:
+comandas-p912-db  | 
+comandas-p912-db  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+comandas-p912-db  | 
+comandas-p912-db  | waiting for server to start....2026-12-11 18:22:50.919 CST [41] LOG:  starting PostgreSQL 16.4 on x86_64-pc-linux-musl, compiled by gcc (Alpine 13.2.1_git20240309) 13.2.1 20240309, 64-bit
+comandas-p912-db  | 2026-12-11 18:22:50.922 CST [41] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+comandas-p912-db  | 2026-12-11 18:22:50.931 CST [44] LOG:  database system was shut down at 2026-12-11 18:22:50 CST
+comandas-p912-db  | 2026-12-11 18:22:50.938 CST [41] LOG:  database system is ready to accept connections
+comandas-p912-db  |  done
+comandas-p912-db  | server started
+comandas-p912-db  | CREATE DATABASE
+comandas-p912-db  | 
+comandas-p912-db  | 
+comandas-p912-db  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/10-armar-base.sh
+comandas-p912-db  | ==> 1. Esquema
+comandas-p912-db  | ==> 2. Migraciones 001 a 003 y 099 (permisos)
+comandas-p912-db  |     001-dominios.sql
+comandas-p912-db  |     002-formato-usuario.sql
+comandas-p912-db  |     003-cobro-paquetes.sql
+comandas-p912-db  |     099-permisos.sql
+comandas-p912-db  | ==> 3. Carga de los datos
+comandas-p912-db  | 2026-12-11 18:27:51.013 CST [42] LOG:  checkpoint starting: time
+comandas-p912-db  | ==> 4. Migración 004 (normalización) sobre la base poblada
+comandas-p912-db  | psql:/comandas/sql/migraciones/004-estacion.sql:75: NOTICE:  004: 45 personas en bar_cocina, 2 estaciones
+comandas-p912-db  | ==> 5. Migraciones desde la 005
+comandas-p912-db  |     005-vistas.sql
+comandas-p912-db  |     006-historico.sql
+comandas-p912-db  |     007-auditoria.sql
+comandas-p912-db  |     008-procedimientos.sql
+comandas-p912-db  |     100-permisos-procedimientos.sql
+comandas-p912-db  | ==> Base comandas lista
+comandas-p912-db  | 
+comandas-p912-db  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/20-universidad.sh
+comandas-p912-db  | ==> Base universidad_avanzada
+comandas-p912-db  | ==> universidad_avanzada lista
+comandas-p912-db  | 
+comandas-p912-db  | waiting for server to shut down....2026-12-11 18:28:31.212 CST [41] LOG:  received fast shutdown request
+comandas-p912-db  | 2026-12-11 18:28:31.218 CST [41] LOG:  aborting any active transactions
+comandas-p912-db  | 2026-12-11 18:28:31.223 CST [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+comandas-p912-db  | .2026-12-11 18:28:32.775 CST [42] LOG:  checkpoint complete: wrote 3283 buffers (20.0%); 0 WAL file(s) added, 0 removed, 3 recycled; write=40.245 s, sync=1.490 s, total=41.763 s; sync files=811, longest=0.011 s, average=0.002 s; distance=57854 kB, estimate=57854 kB; lsn=0/5D59D48, redo lsn=0/4D6F7A0
+comandas-p912-db  | 2026-12-11 18:28:32.776 CST [42] LOG:  shutting down
+comandas-p912-db  | 2026-12-11 18:28:32.781 CST [42] LOG:  checkpoint starting: shutdown immediate
+comandas-p912-db  | 2026-12-11 18:28:32.977 CST [42] LOG:  checkpoint complete: wrote 1415 buffers (8.6%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.061 s, sync=0.117 s, total=0.201 s; sync files=324, longest=0.006 s, average=0.001 s; distance=16297 kB, estimate=53699 kB; lsn=0/5D59DC0, redo lsn=0/5D59DC0
+comandas-p912-db  | 2026-12-11 18:28:32.990 CST [41] LOG:  database system is shut down
+comandas-p912-db  |  done
+comandas-p912-db  | server stopped
+comandas-p912-db  | 
+comandas-p912-db  | PostgreSQL init process complete; ready for start up.
+comandas-p912-db  | 
+comandas-p912-db  | 2026-12-11 18:28:33.056 CST [1] LOG:  starting PostgreSQL 16.4 on x86_64-pc-linux-musl, compiled by gcc (Alpine 13.2.1_git20240309) 13.2.1 20240309, 64-bit
+comandas-p912-db  | 2026-12-11 18:28:33.057 CST [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+comandas-p912-db  | 2026-12-11 18:28:33.057 CST [1] LOG:  listening on IPv6 address "::", port 5432
+comandas-p912-db  | 2026-12-11 18:28:33.064 CST [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+comandas-p912-db  | 2026-12-11 18:28:33.079 CST [535] LOG:  database system was shut down at 2026-12-11 18:28:32 CST
+comandas-p912-db  | 2026-12-11 18:28:33.101 CST [1] LOG:  database system is ready to accept connections
+ Container comandas-p912-db Healthy 
+ Container comandas-p912-consultas Starting 
+comandas-p912-consultas  | ==> Esquema relax (muestra para el cálculo relacional)
+ Container comandas-p912-consultas Started 
+comandas-p912-consultas  | NOTICE:  integridad de la muestra: 27 claves foráneas revisadas
+comandas-p912-consultas  | grupo.txt: 18 relaciones
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ==> Parte 1: consultas en cálculo relacional
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 01. ¿Qué eventos tuvieron al menos un pago por transferencia?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |    { e.numero_evento, e.tipo_evento | evento(e) and exists p (pago(p) and p.numero_evento = e.numero_evento and p.forma_pago = 'transferencia') }
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  numero_evento | tipo_evento 
+comandas-p912-consultas  | ---------------+-------------
+comandas-p912-consultas  |            178 | Graduación
+comandas-p912-consultas  |            179 | Posada
+comandas-p912-consultas  |            180 | Graduación
+comandas-p912-consultas  | (3 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 02. ¿Qué cuentas no tienen ningún pago?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |    { c.folio, c.nombre, c.estado | cuenta(c) and not exists p (pago(p) and p.numero_evento = c.numero_evento and p.secuencial = c.secuencial) }
+comandas-p912-consultas  | 
+comandas-p912-consultas  |   folio  | nombre  | estado  
+comandas-p912-consultas  | ---------+---------+---------
+comandas-p912-consultas  |  231-1-1 | Vecinos | abierta
+comandas-p912-consultas  |  231-1-2 | Abuelos | abierta
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 03. ¿Qué productos llevan jugo de limón en su receta?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |    { p.id_producto, p.nombre | producto(p) and exists r (receta(r) and r.id_producto = p.id_producto and exists i (ingrediente(i) and i.id_ingrediente = r.id_ingrediente and i.nombre = 'Jugo de limón')) }
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  id_producto |            nombre            
+comandas-p912-consultas  | -------------+------------------------------
+comandas-p912-consultas  |           81 | Tehuacán preparado de 1 L
+comandas-p912-consultas  |           89 | Michelada de 1 L con Clamato
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 04. ¿Qué meseros recibieron una propina de más de 50 pesos en algún pago?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |    { u.id_usuario, u.nombre | usuario(u) and u.rol = 'mesero' and exists p (pago(p) and p.id_mesero_propina = u.id_usuario and p.monto_propina > 50) }
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  id_usuario |         nombre         
+comandas-p912-consultas  | ------------+------------------------
+comandas-p912-consultas  |          78 | Julia Jiménez Torres
+comandas-p912-consultas  |          88 | Carmen Ortiz Gutiérrez
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 05. ¿Qué eventos tienen comandas y todas están entregadas?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |    { e.numero_evento, e.tipo_evento | evento(e) and exists c (comanda(c) and c.numero_evento = e.numero_evento) and not exists d (comanda(d) and d.numero_evento = e.numero_evento and not (d.estado = 'entregada')) }
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  numero_evento | tipo_evento 
+comandas-p912-consultas  | ---------------+-------------
+comandas-p912-consultas  |            171 | Empresarial
+comandas-p912-consultas  |            176 | Posada
+comandas-p912-consultas  |            177 | Empresarial
+comandas-p912-consultas  |            178 | Graduación
+comandas-p912-consultas  |            179 | Posada
+comandas-p912-consultas  |            180 | Graduación
+comandas-p912-consultas  | (6 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 06. ¿Qué ingredientes llevan todas las bebidas preparadas (preparadas y micheladas de 1 L)?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |    Álgebra (la de 6-8):
+comandas-p912-consultas  |    preparadas = π id_producto (σ id_producto_principal = 80 ∨ id_producto_principal = 88 (producto))
+comandas-p912-consultas  |    π id_ingrediente, nombre ((π id_ingrediente, id_producto (receta) ÷ preparadas) ⋈ ingrediente)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |    Cálculo de tuplas:
+comandas-p912-consultas  |    { i.id_ingrediente, i.nombre | ingrediente(i) and exists r (receta(r) and r.id_ingrediente = i.id_ingrediente) and not exists p (producto(p) and (p.id_producto_principal = 80 or p.id_producto_principal = 88) and not exists s (receta(s) and s.id_producto = p.id_producto and s.id_ingrediente = i.id_ingrediente)) }
+comandas-p912-consultas  | 
+comandas-p912-consultas  | -- (a) Álgebra: R ÷ S = π(R) − π((π(R) × S) − R), con los operadores básicos
+comandas-p912-consultas  |  id_ingrediente |    nombre     
+comandas-p912-consultas  | ----------------+---------------
+comandas-p912-consultas  |              39 | Jugo de limón
+comandas-p912-consultas  |              63 | Sal
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | -- (b) Cálculo de tuplas: el doble NOT EXISTS
+comandas-p912-consultas  |  id_ingrediente |    nombre     
+comandas-p912-consultas  | ----------------+---------------
+comandas-p912-consultas  |              39 | Jugo de limón
+comandas-p912-consultas  |              63 | Sal
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | -- (c) SQL como lo escribimos en 6-8 (el archivo 13)
+comandas-p912-consultas  |  id_ingrediente |    nombre     
+comandas-p912-consultas  | ----------------+---------------
+comandas-p912-consultas  |              39 | Jugo de limón
+comandas-p912-consultas  |              63 | Sal
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ==> Parte 3.1: las 30 consultas sobre la base de comandas
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 01. ¿Qué combinaciones de tipo y estado de evento hay en 2026?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  tipo_evento |   estado   
+comandas-p912-consultas  | -------------+------------
+comandas-p912-consultas  |  Baile       | programado
+comandas-p912-consultas  |  Baile       | finalizado
+comandas-p912-consultas  |  Bautizo     | finalizado
+comandas-p912-consultas  |  Boda        | programado
+comandas-p912-consultas  |  Boda        | finalizado
+comandas-p912-consultas  |  Cumpleaños  | programado
+comandas-p912-consultas  |  Cumpleaños  | finalizado
+comandas-p912-consultas  |  Empresarial | finalizado
+comandas-p912-consultas  |  Graduación  | finalizado
+comandas-p912-consultas  |  Posada      | programado
+comandas-p912-consultas  |  Posada      | finalizado
+comandas-p912-consultas  |  Posada      | en_curso
+comandas-p912-consultas  |  Posada      | cancelado
+comandas-p912-consultas  |  XV años     | programado
+comandas-p912-consultas  |  XV años     | finalizado
+comandas-p912-consultas  | (15 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 02. ¿Qué nombres de cuenta se usaron en los eventos 92 y 173?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |    nombre   
+comandas-p912-consultas  | ------------
+comandas-p912-consultas  |  Compañeros
+comandas-p912-consultas  |  Familia
+comandas-p912-consultas  |  Invitados
+comandas-p912-consultas  |  Primos
+comandas-p912-consultas  |  Tíos
+comandas-p912-consultas  |  Vecinos
+comandas-p912-consultas  | (6 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 03. ¿Qué ingredientes con queso están por debajo de su stock mínimo?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |          nombre         | unidad_medida | stock_actual | stock_minimo 
+comandas-p912-consultas  | ------------------------+---------------+--------------+--------------
+comandas-p912-consultas  |  Queso                  | g             |     4252.780 |     8505.560
+comandas-p912-consultas  |  Queso Oaxaca           | g             |       48.150 |       96.300
+comandas-p912-consultas  |  Queso amarillo líquido | g             |      766.000 |     1532.000
+comandas-p912-consultas  |  Queso cotija           | g             |      173.750 |      347.500
+comandas-p912-consultas  |  Queso panela           | g             |      190.375 |      380.750
+comandas-p912-consultas  | (5 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 04. ¿Qué bodas, XV años y bailes caen entre el 1 de noviembre y el 31 de diciembre de 2026?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  numero_evento |   fecha    | tipo_evento |   estado   | numero_asistentes 
+comandas-p912-consultas  | ---------------+------------+-------------+------------+-------------------
+comandas-p912-consultas  |            232 | 2026-11-08 | Boda        | programado |               271
+comandas-p912-consultas  |            234 | 2026-11-18 | Baile       | programado |                84
+comandas-p912-consultas  |            236 | 2026-12-01 | Boda        | programado |               259
+comandas-p912-consultas  |            237 | 2026-12-09 | XV años     | programado |               175
+comandas-p912-consultas  |            238 | 2026-12-14 | Baile       | programado |                57
+comandas-p912-consultas  |            239 | 2026-12-20 | Baile       | programado |               119
+comandas-p912-consultas  |            240 | 2026-12-26 | XV años     | programado |               156
+comandas-p912-consultas  | (7 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 05. ¿Cuántos pagos del evento 92 no llevan propina?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  pagos | con_is_null | con_igual_null | con_distinto_de_cero | con_propina 
+comandas-p912-consultas  | -------+-------------+----------------+----------------------+-------------
+comandas-p912-consultas  |      7 |           3 |              0 |                    4 |           4
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 06. ¿Cuánto se cobró en el evento 92 y cuánto de eso fue propina?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  pagos | pagos_con_propina | cobrado | propinas | promedio_ignorando_nulos | promedio_nulo_como_cero | propina_minima | propina_maxima 
+comandas-p912-consultas  | -------+-------------------+---------+----------+--------------------------+-------------------------+----------------+----------------
+comandas-p912-consultas  |      7 |                 4 | 1818.85 |    73.85 |      18.4625000000000000 |     10.5500000000000000 |          12.40 |          29.10
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 07. ¿Cuántos productos hay, cuántos son variante de otro y qué rango de precios manejan?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  productos | variantes | categorias | mas_barato | mas_caro | precio_promedio 
+comandas-p912-consultas  | -----------+-----------+------------+------------+----------+-----------------
+comandas-p912-consultas  |        214 |        83 |          3 |       5.00 |   200.00 |           62.31
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 08. ¿Cuánto se ha vendido en el evento 232, que todavía no se celebra?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  comandas | vendido | promedio | la_mas_cara 
+comandas-p912-consultas  | ----------+---------+----------+-------------
+comandas-p912-consultas  |         0 |  (nulo) |   (nulo) |      (nulo)
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 09. ¿Qué meseros han recibido más de 1,400 pesos en propinas?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  id_mesero | pagos_con_propina | propinas 
+comandas-p912-consultas  | -----------+-------------------+----------
+comandas-p912-consultas  |          2 |                66 |  1526.48
+comandas-p912-consultas  |        127 |                58 |  1441.50
+comandas-p912-consultas  |         85 |                60 |  1413.78
+comandas-p912-consultas  | (3 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 10. ¿Qué cuentas del evento 92 tienen al menos 8 comandas sin contar las canceladas?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  secuencial | comandas_vigentes 
+comandas-p912-consultas  | ------------+-------------------
+comandas-p912-consultas  |           3 |                 8
+comandas-p912-consultas  |           4 |                 8
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 11. En el evento 231, que sigue en curso, ¿en qué estados hay 40 comandas o más?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |      estado     | comandas 
+comandas-p912-consultas  | ----------------+----------
+comandas-p912-consultas  |  pendiente      |       55
+comandas-p912-consultas  |  en_preparacion |       43
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 12. ¿Qué productos pidió la cuenta 92-2 y a qué precio de catálogo?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  id_comanda |       nombre       | precio_catalogo | precio_cobrado |  estado   
+comandas-p912-consultas  | ------------+--------------------+-----------------+----------------+-----------
+comandas-p912-consultas  |       15166 | Licuado de papaya  |           60.00 |          60.00 | entregada
+comandas-p912-consultas  |       15167 | Caguama Victoria   |           90.00 |          90.00 | entregada
+comandas-p912-consultas  |       15168 | Maruchan de piquín |           35.00 |          35.00 | entregada
+comandas-p912-consultas  |       15169 | Sidral de 3 L fría |          100.00 |         100.00 | entregada
+comandas-p912-consultas  |       15170 | Caguama León       |           90.00 |          90.00 | cancelada
+comandas-p912-consultas  |       15171 | Licuado de plátano |           30.00 |          30.00 | entregada
+comandas-p912-consultas  |       15172 | Sidral de 3 L fría |          100.00 |         100.00 | entregada
+comandas-p912-consultas  |       15173 | Copa de Torres 10  |           70.00 |          70.00 | entregada
+comandas-p912-consultas  | (8 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 13. ¿Cuántas cuentas tiene cada evento desde el 231, incluidos los que aún no se celebran?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  numero_evento |   fecha    |   estado   | cuentas 
+comandas-p912-consultas  | ---------------+------------+------------+---------
+comandas-p912-consultas  |            231 | 2026-11-03 | en_curso   |      29
+comandas-p912-consultas  |            232 | 2026-11-08 | programado |       0
+comandas-p912-consultas  |            233 | 2026-11-15 | programado |       0
+comandas-p912-consultas  |            234 | 2026-11-18 | programado |       0
+comandas-p912-consultas  |            235 | 2026-11-25 | programado |       0
+comandas-p912-consultas  |            236 | 2026-12-01 | programado |       0
+comandas-p912-consultas  |            237 | 2026-12-09 | programado |       0
+comandas-p912-consultas  |            238 | 2026-12-14 | programado |       0
+comandas-p912-consultas  |            239 | 2026-12-20 | programado |       0
+comandas-p912-consultas  |            240 | 2026-12-26 | programado |       0
+comandas-p912-consultas  | (10 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 14. ¿Cuántas veces se ha pedido cada producto de dulcería?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  id_producto |          nombre           | veces_pedido 
+comandas-p912-consultas  | -------------+---------------------------+--------------
+comandas-p912-consultas  |           39 | Papas                     |            0
+comandas-p912-consultas  |           44 | Churritos                 |            0
+comandas-p912-consultas  |          207 | Cacahuates japoneses      |           96
+comandas-p912-consultas  |          210 | Alegrías                  |           99
+comandas-p912-consultas  |          204 | Paleta de caramelo        |          103
+comandas-p912-consultas  |          203 | Bolsa de gomitas          |          104
+comandas-p912-consultas  |          214 | Malvaviscos con chocolate |          106
+comandas-p912-consultas  |          209 | Obleas con cajeta         |          108
+comandas-p912-consultas  |          208 | Pepitas saladas           |          109
+comandas-p912-consultas  |          205 | Barra de chocolate        |          110
+comandas-p912-consultas  |          213 | Palanquetas               |          110
+comandas-p912-consultas  |          206 | Cacahuates salados        |          111
+comandas-p912-consultas  |          212 | Tamarindos enchilados     |          114
+comandas-p912-consultas  |          211 | Mazapán de cacahuate      |          115
+comandas-p912-consultas  |           41 | Papas adobadas            |          175
+comandas-p912-consultas  |           37 | Plato botana de fritura   |          194
+comandas-p912-consultas  |           46 | Churritos con chile       |          194
+comandas-p912-consultas  |           47 | Palomitas de microondas   |          207
+comandas-p912-consultas  |           40 | Papas naturales           |          209
+comandas-p912-consultas  |           42 | Papas con queso           |          210
+comandas-p912-consultas  |           45 | Churritos naturales       |          219
+comandas-p912-consultas  |           43 | Papas con limón           |          226
+comandas-p912-consultas  | (22 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 15. En el evento 173, ¿qué pares de cuentas comparten mesa?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  numero_mesa | cuenta_a | nombre_a | cuenta_b |  nombre_b  
+comandas-p912-consultas  | -------------+----------+----------+----------+------------
+comandas-p912-consultas  |            3 |        3 | Familia  |        4 | Compañeros
+comandas-p912-consultas  |            4 |        5 | Tíos     |        6 | Familia
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 16. En el evento 92, ¿qué mesero atendió cada cuenta y de qué tipo de evento se trata?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  numero_evento | tipo_evento | secuencial |  cuenta   | numero_mesa |       mesero       
+comandas-p912-consultas  | ---------------+-------------+------------+-----------+-------------+--------------------
+comandas-p912-consultas  |             92 | Cumpleaños  |          1 | Primos    |           1 | Rosa Sánchez Cruz
+comandas-p912-consultas  |             92 | Cumpleaños  |          2 | Familia   |           2 | Julia Reyes Díaz
+comandas-p912-consultas  |             92 | Cumpleaños  |          3 | Invitados |           2 | Julia Reyes Díaz
+comandas-p912-consultas  |             92 | Cumpleaños  |          4 | Invitados |           3 | Ana Díaz Mendoza
+comandas-p912-consultas  |             92 | Cumpleaños  |          5 | Vecinos   |           4 | Saúl García García
+comandas-p912-consultas  | (5 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 17. ¿Qué productos pidieron las cuentas 92-1 y 92-5, sin repetir?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  id_producto |           nombre            
+comandas-p912-consultas  | -------------+-----------------------------
+comandas-p912-consultas  |            7 | Tacos campechanos con queso
+comandas-p912-consultas  |           16 | Choripán
+comandas-p912-consultas  |          119 | Copa de Torres 10
+comandas-p912-consultas  |          129 | Tostadas de pollo
+comandas-p912-consultas  | (4 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 18. ¿Qué productos pidieron a la vez las cuentas 92-3 y 92-4?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  id_producto | nombre 
+comandas-p912-consultas  | -------------+--------
+comandas-p912-consultas  |           85 | Té
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 19. ¿Qué productos entregó la cuenta 92-2 que la 92-1 no pidió?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  id_producto |       nombre       
+comandas-p912-consultas  | -------------+--------------------
+comandas-p912-consultas  |           13 | Maruchan de piquín
+comandas-p912-consultas  |           71 | Sidral de 3 L fría
+comandas-p912-consultas  |          104 | Caguama Victoria
+comandas-p912-consultas  |          192 | Licuado de plátano
+comandas-p912-consultas  |          194 | Licuado de papaya
+comandas-p912-consultas  | (5 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 20. ¿Qué productos de dulcería cuestan más que el precio promedio de la dulcería?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  id_producto |         nombre          | precio 
+comandas-p912-consultas  | -------------+-------------------------+--------
+comandas-p912-consultas  |           47 | Palomitas de microondas |  50.00
+comandas-p912-consultas  |          207 | Cacahuates japoneses    |  40.00
+comandas-p912-consultas  |          209 | Obleas con cajeta       |  40.00
+comandas-p912-consultas  |          205 | Barra de chocolate      |  35.00
+comandas-p912-consultas  |          206 | Cacahuates salados      |  35.00
+comandas-p912-consultas  |           39 | Papas                   |  30.00
+comandas-p912-consultas  |           41 | Papas adobadas          |  30.00
+comandas-p912-consultas  |           43 | Papas con limón         |  30.00
+comandas-p912-consultas  |           42 | Papas con queso         |  30.00
+comandas-p912-consultas  |           40 | Papas naturales         |  30.00
+comandas-p912-consultas  |          208 | Pepitas saladas         |  30.00
+comandas-p912-consultas  | (11 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 21. ¿Cómo se llaman los meseros que tuvieron mesa en el evento 92?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  id_usuario |       nombre       
+comandas-p912-consultas  | ------------+--------------------
+comandas-p912-consultas  |           2 | Saúl García García
+comandas-p912-consultas  |          29 | Rosa Sánchez Cruz
+comandas-p912-consultas  |          98 | Ana Díaz Mendoza
+comandas-p912-consultas  |         103 | Julia Reyes Díaz
+comandas-p912-consultas  | (4 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 22. ¿Qué alimentos cuestan más que cualquier bebida?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  id_producto | nombre  | precio 
+comandas-p912-consultas  | -------------+---------+--------
+comandas-p912-consultas  |           35 | Alambre | 200.00
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 23. En 2026, ¿cuánto gasta en promedio una cuenta según el tipo de evento?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  tipo_evento | cuentas | gasto_promedio_por_cuenta 
+comandas-p912-consultas  | -------------+---------+---------------------------
+comandas-p912-consultas  |  Baile       |     182 |                    319.01
+comandas-p912-consultas  |  Graduación  |     239 |                    312.53
+comandas-p912-consultas  |  XV años     |     289 |                    309.12
+comandas-p912-consultas  |  Posada      |     248 |                    300.26
+comandas-p912-consultas  |  Cumpleaños  |     162 |                    299.69
+comandas-p912-consultas  |  Empresarial |     330 |                    299.17
+comandas-p912-consultas  |  Bautizo     |     130 |                    295.77
+comandas-p912-consultas  |  Boda        |     103 |                    293.69
+comandas-p912-consultas  | (8 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 24. En el evento 173, ¿cuántas cuentas pidieron 3, 4, 5... comandas?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  comandas | cuentas 
+comandas-p912-consultas  | ----------+---------
+comandas-p912-consultas  |         3 |       2
+comandas-p912-consultas  |         4 |       1
+comandas-p912-consultas  |         5 |       1
+comandas-p912-consultas  |         7 |       1
+comandas-p912-consultas  |         8 |       1
+comandas-p912-consultas  | (5 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 25. En el evento 92, ¿qué cuentas tienen al menos un pago con propina?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  secuencial |  nombre   | numero_mesa 
+comandas-p912-consultas  | ------------+-----------+-------------
+comandas-p912-consultas  |           2 | Familia   |           2
+comandas-p912-consultas  |           3 | Invitados |           2
+comandas-p912-consultas  |           4 | Invitados |           3
+comandas-p912-consultas  |           5 | Vecinos   |           4
+comandas-p912-consultas  | (4 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 26. ¿Qué alimentos del menú no se han pedido nunca?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  id_producto |  nombre  | precio 
+comandas-p912-consultas  | -------------+----------+--------
+comandas-p912-consultas  |            1 | Tacos    |  30.00
+comandas-p912-consultas  |           10 | Maruchan |  35.00
+comandas-p912-consultas  |           17 | Tortas   |  50.00
+comandas-p912-consultas  |           32 | Ensalada |  80.00
+comandas-p912-consultas  | (4 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 27. ¿Qué eventos de 2026 pidieron todos los productos que habían acordado?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  numero_evento |   fecha    | tipo_evento 
+comandas-p912-consultas  | ---------------+------------+-------------
+comandas-p912-consultas  |            198 | 2026-04-15 | XV años
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 28. En el evento 173, ¿qué cuentas gastaron más que el promedio del evento?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  secuencial | total  | promedio_evento 
+comandas-p912-consultas  | ------------+--------+-----------------
+comandas-p912-consultas  |           3 | 530.00 |          308.33
+comandas-p912-consultas  |           6 | 455.00 |          308.33
+comandas-p912-consultas  |           2 | 350.00 |          308.33
+comandas-p912-consultas  | (3 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 29. ¿Cuáles son los dos productos más caros de cada categoría, con empates?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  categoria |              nombre               | precio | lugar 
+comandas-p912-consultas  | -----------+-----------------------------------+--------+-------
+comandas-p912-consultas  |  alimentos | Alambre                           | 200.00 |     1
+comandas-p912-consultas  |  alimentos | Alambre, media orden              | 120.00 |     2
+comandas-p912-consultas  |  alimentos | Burritos de res                   | 120.00 |     2
+comandas-p912-consultas  |  alimentos | Enchiladas de nopales             | 120.00 |     2
+comandas-p912-consultas  |  alimentos | Gorditas de champiñones           | 120.00 |     2
+comandas-p912-consultas  |  alimentos | Molletes de res                   | 120.00 |     2
+comandas-p912-consultas  |  alimentos | Quesadillas de champiñones        | 120.00 |     2
+comandas-p912-consultas  |  alimentos | Sopes de frijol                   | 120.00 |     2
+comandas-p912-consultas  |  alimentos | Sopes de nopales                  | 120.00 |     2
+comandas-p912-consultas  |  alimentos | Tostadas de res                   | 120.00 |     2
+comandas-p912-consultas  |  bebidas   | Cubetazo de 6 cervezas            | 180.00 |     1
+comandas-p912-consultas  |  bebidas   | Caguama Modelo Especial preparada | 110.00 |     2
+comandas-p912-consultas  |  bebidas   | Caguama Modelo preparada          | 110.00 |     2
+comandas-p912-consultas  |  bebidas   | Licuado de mango                  | 110.00 |     2
+comandas-p912-consultas  |  dulceria  | Palomitas de microondas           |  50.00 |     1
+comandas-p912-consultas  |  dulceria  | Cacahuates japoneses              |  40.00 |     2
+comandas-p912-consultas  |  dulceria  | Obleas con cajeta                 |  40.00 |     2
+comandas-p912-consultas  | (17 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 30. En el evento 173, ¿cuánto llevaba cobrado el salón después de cada pago?
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  numero_pago | secuencial | monto  | acumulado 
+comandas-p912-consultas  | -------------+------------+--------+-----------
+comandas-p912-consultas  |         7222 |          1 |  87.00 |     87.00
+comandas-p912-consultas  |         7223 |          1 | 208.00 |    295.00
+comandas-p912-consultas  |         7224 |          2 | 350.00 |    645.00
+comandas-p912-consultas  |         7225 |          3 | 593.60 |   1238.60
+comandas-p912-consultas  |         7226 |          4 | 155.00 |   1393.60
+comandas-p912-consultas  |         7227 |          5 |  72.80 |   1466.40
+comandas-p912-consultas  |         7228 |          6 | 505.05 |   1971.45
+comandas-p912-consultas  | (7 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ==> Parte 3.2: cuestionario 21-40 sobre universidad_avanzada
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 21. Lista el nombre completo de todos los profesores con su departamento
+comandas-p912-consultas  |         profesor         |        departamento        
+comandas-p912-consultas  | -------------------------+----------------------------
+comandas-p912-consultas  |  Ana García Martínez     | Ciencias de la Computación
+comandas-p912-consultas  |  Luis Pérez Rodríguez    | Ciencias de la Computación
+comandas-p912-consultas  |  María López Fernández   | Matemáticas
+comandas-p912-consultas  |  Carlos Ruiz Sánchez     | Ingeniería de Software
+comandas-p912-consultas  |  Laura Gómez Torres      | Ingeniería de Software
+comandas-p912-consultas  |  Jorge Martín Díaz       | Sistemas de Información
+comandas-p912-consultas  |  Patricia Hernández Cruz | Inteligencia Artificial
+comandas-p912-consultas  |  Roberto Silva Moreno    | Ciencias de la Computación
+comandas-p912-consultas  |  Carmen Vega Ramírez     | Inteligencia Artificial
+comandas-p912-consultas  |  Miguel Torres Castillo  | Redes y Telecomunicaciones
+comandas-p912-consultas  |  Elena Jiménez Ortiz     | Redes y Telecomunicaciones
+comandas-p912-consultas  |  Fernando Castro Mora    | Seguridad Informática
+comandas-p912-consultas  |  Isabel Ramos Vargas     | Seguridad Informática
+comandas-p912-consultas  |  Diego Flores Núñez      | Matemáticas
+comandas-p912-consultas  |  Sofía Mendoza Cruz      | Sistemas de Información
+comandas-p912-consultas  | (15 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 22. ¿Cuántos estudiantes están inscritos en asignaturas del departamento 'Ciencias de la Computación'?
+comandas-p912-consultas  |  estudiantes 
+comandas-p912-consultas  | -------------
+comandas-p912-consultas  |            7
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 23. Muestra todas las asignaturas con sus prerequisitos (nombre de ambas)
+comandas-p912-consultas  |         asignatura         |          prerequisito          
+comandas-p912-consultas  | ---------------------------+--------------------------------
+comandas-p912-consultas  |  Estructuras de Datos      | Introducción a la Programación
+comandas-p912-consultas  |  Algoritmos Avanzados      | Estructuras de Datos
+comandas-p912-consultas  |  Bases de Datos            | Estructuras de Datos
+comandas-p912-consultas  |  Inteligencia Artificial   | Algoritmos Avanzados
+comandas-p912-consultas  |  Inteligencia Artificial   | Álgebra Lineal
+comandas-p912-consultas  |  Aprendizaje Automático    | Inteligencia Artificial
+comandas-p912-consultas  |  Aprendizaje Automático    | Matemáticas Discretas
+comandas-p912-consultas  |  Deep Learning             | Aprendizaje Automático
+comandas-p912-consultas  |  Cálculo II                | Cálculo I
+comandas-p912-consultas  |  Álgebra Lineal            | Cálculo II
+comandas-p912-consultas  |  Matemáticas Discretas     | Álgebra Lineal
+comandas-p912-consultas  |  Redes Avanzadas           | Redes de Computadoras
+comandas-p912-consultas  |  Ingeniería de Software II | Ingeniería de Software I
+comandas-p912-consultas  |  Arquitectura de Software  | Ingeniería de Software II
+comandas-p912-consultas  |  Criptografía              | Matemáticas Discretas
+comandas-p912-consultas  |  Criptografía              | Fundamentos de Seguridad
+comandas-p912-consultas  |  Ethical Hacking           | Criptografía
+comandas-p912-consultas  |  Business Intelligence     | Bases de Datos
+comandas-p912-consultas  |  Business Intelligence     | Sistemas de Información
+comandas-p912-consultas  | (19 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 24. ¿Cuántos profesores de categoría 'TIT' imparten grupos en semestre 2024-1?
+comandas-p912-consultas  |  profesores_tit 
+comandas-p912-consultas  | ----------------
+comandas-p912-consultas  |               6
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 25. ¿Cuántos estudiantes tienen como tutor a un profesor del departamento 'Matemáticas'?
+comandas-p912-consultas  |  estudiantes 
+comandas-p912-consultas  | -------------
+comandas-p912-consultas  |            2
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 26. ¿Cuál es el nombre del profesor con el salario más alto?
+comandas-p912-consultas  |   nombre  |    apellido    | salario  
+comandas-p912-consultas  | ----------+----------------+----------
+comandas-p912-consultas  |  Patricia | Hernández Cruz | 60000.00
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 27. ¿Cuántos profesores ganan más que el salario promedio?
+comandas-p912-consultas  |  profesores 
+comandas-p912-consultas  | ------------
+comandas-p912-consultas  |           6
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 28. ¿Cuál es el nombre del estudiante con el promedio más alto?
+comandas-p912-consultas  |  nombre |  apellido   | promedio 
+comandas-p912-consultas  | --------+-------------+----------
+comandas-p912-consultas  |  Carmen | Flores Vega |     9.50
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 29. ¿Cuántas asignaturas tienen más créditos totales (teoría+práctica) que el promedio?
+comandas-p912-consultas  |  asignaturas 
+comandas-p912-consultas  | -------------
+comandas-p912-consultas  |            6
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 30. ¿Qué departamento tiene el mayor presupuesto? (nombre)
+comandas-p912-consultas  |          nombre          | presupuesto 
+comandas-p912-consultas  | -------------------------+-------------
+comandas-p912-consultas  |  Inteligencia Artificial |   600000.00
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 31. ¿Qué departamento tiene más profesores? (nombre y cantidad)
+comandas-p912-consultas  |            nombre           | profesores 
+comandas-p912-consultas  | ----------------------------+------------
+comandas-p912-consultas  |  Ciencias de la Computación |          3
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 32. ¿Qué profesor imparte más grupos en semestre 2024-1? (nombre completo)
+comandas-p912-consultas  |       profesor       | grupos 
+comandas-p912-consultas  | ---------------------+--------
+comandas-p912-consultas  |  Ana García Martínez |      4
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 33. ¿Cuántos estudiantes tiene cada tutor? (solo tutores con más de 2 estudiantes)
+comandas-p912-consultas  |  dni  |        tutor        | estudiantes 
+comandas-p912-consultas  | ------+---------------------+-------------
+comandas-p912-consultas  |  P001 | Ana García Martínez |           3
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 34. ¿Cuál es el promedio de calificaciones finales de estudiantes aprobados?
+comandas-p912-consultas  |  aprobadas | promedio 
+comandas-p912-consultas  | -----------+----------
+comandas-p912-consultas  |         14 |     8.88
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 35. ¿Cuántas asignaturas hay por cada nivel? (Básico, Intermedio, Avanzado, Especialización)
+comandas-p912-consultas  |       nivel      | asignaturas 
+comandas-p912-consultas  | -----------------+-------------
+comandas-p912-consultas  |  Intermedio      |           8
+comandas-p912-consultas  |  Avanzado        |           7
+comandas-p912-consultas  |  Básico          |           4
+comandas-p912-consultas  |  Especialización |           2
+comandas-p912-consultas  | (4 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 36. ¿Cuántos grupos están al límite o sobrecupo (inscritos >= cupo)?
+comandas-p912-consultas  |  grupos 
+comandas-p912-consultas  | --------
+comandas-p912-consultas  |       2
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  codigo_asignatura | numero_grupo | cupo | inscritos 
+comandas-p912-consultas  | -------------------+--------------+------+-----------
+comandas-p912-consultas  |  CS101             | B            |   40 |        40
+comandas-p912-consultas  |  MA101             | B            |   45 |        46
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 37. ¿Cuántas asignaturas NO tienen prerequisitos?
+comandas-p912-consultas  |  asignaturas 
+comandas-p912-consultas  | -------------
+comandas-p912-consultas  |            6
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 38. ¿Cuántos profesores NO imparten grupos en el semestre 2024-1?
+comandas-p912-consultas  |  profesores 
+comandas-p912-consultas  | ------------
+comandas-p912-consultas  |           1
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  dni  | nombre  |   apellido   
+comandas-p912-consultas  | ------+---------+--------------
+comandas-p912-consultas  |  P008 | Roberto | Silva Moreno
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 39. ¿Cuántos estudiantes tienen promedio superior al promedio general?
+comandas-p912-consultas  |  estudiantes 
+comandas-p912-consultas  | -------------
+comandas-p912-consultas  |            8
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 40. ¿Cuál es la asignatura más popular (más inscripciones) en semestre 2024-1?
+comandas-p912-consultas  |  codigo |        nombre        | inscripciones 
+comandas-p912-consultas  | --------+----------------------+---------------
+comandas-p912-consultas  |  CS102  | Estructuras de Datos |             3
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  codigo_asignatura |  nombre   | inscritos_oficiales 
+comandas-p912-consultas  | -------------------+-----------+---------------------
+comandas-p912-consultas  |  MA101             | Cálculo I |                  86
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ==> Parte 3.3: rendimiento (300,000 comandas, con y sin índice)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | -- =====================================================================
+comandas-p912-consultas  | psql:/comandas/sql/practica9-12/rendimiento/3.3-rendimiento.sql:18: NOTICE:  table "comanda_masiva" does not exist, skipping
+comandas-p912-consultas  | --  3.3-rendimiento.sql — Plan de ejecución antes y después de un índice
+comandas-p912-consultas  | --  Prácticas 9, 10, 11 y 12 · Ejercicio 3.3 · Bases de Datos (3CV4)
+comandas-p912-consultas  | --
+comandas-p912-consultas  | --  Se puede repetir: borra lo que crea al empezar. Corre sobre una copia
+comandas-p912-consultas  | --  de la base de comandas ya poblada (usa evento, producto y mesero):
+comandas-p912-consultas  | --      psql -a -X -v ON_ERROR_STOP=1 -d <base> -f 3.3-rendimiento.sql
+comandas-p912-consultas  | --  No toca las tablas del sistema; todo vive en comanda_masiva e
+comandas-p912-consultas  | --  ins_prueba, y las funciones auxiliares se borran al final.
+comandas-p912-consultas  | -- =====================================================================
+comandas-p912-consultas  | \set ON_ERROR_STOP on
+comandas-p912-consultas  | \pset pager off
+comandas-p912-consultas  | Pager usage is off.
+comandas-p912-consultas  | SELECT version();
+comandas-p912-consultas  | psql:/comandas/sql/practica9-12/rendimiento/3.3-rendimiento.sql:19: NOTICE:  table "ins_prueba" does not exist, skipping
+comandas-p912-consultas  | psql:/comandas/sql/practica9-12/rendimiento/3.3-rendimiento.sql:20: NOTICE:  table "medicion" does not exist, skipping
+comandas-p912-consultas  |                                                    version                                                    
+comandas-p912-consultas  | --------------------------------------------------------------------------------------------------------------
+comandas-p912-consultas  |  PostgreSQL 16.4 on x86_64-pc-linux-musl, compiled by gcc (Alpine 13.2.1_git20240309) 13.2.1 20240309, 64-bit
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | --  0. Limpieza para poder repetir el script
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | DROP TABLE IF EXISTS comanda_masiva;
+comandas-p912-consultas  | DROP TABLE
+comandas-p912-consultas  | DROP TABLE IF EXISTS ins_prueba;
+comandas-p912-consultas  | DROP TABLE
+comandas-p912-consultas  | DROP TABLE IF EXISTS medicion;
+comandas-p912-consultas  | DROP TABLE
+comandas-p912-consultas  | DROP FUNCTION IF EXISTS medir_plan(text, integer);
+comandas-p912-consultas  | psql:/comandas/sql/practica9-12/rendimiento/3.3-rendimiento.sql:21: NOTICE:  function medir_plan(text,pg_catalog.int4) does not exist, skipping
+comandas-p912-consultas  | DROP FUNCTION
+comandas-p912-consultas  | DROP FUNCTION IF EXISTS medir_insercion(boolean, integer);
+comandas-p912-consultas  | DROP FUNCTION
+comandas-p912-consultas  | 
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | --  1. La tabla de 300,000 comandas
+comandas-p912-consultas  | --     Misma forma que comanda (sin disparadores ni claves foráneas, para
+comandas-p912-consultas  | --     poder cargarla de golpe). Eventos, meseros y productos son los
+comandas-p912-consultas  | --     reales: cada comanda toma uno al azar y cobra el precio del
+comandas-p912-consultas  | --     producto. La semilla fija deja la tabla igual en cada corrida.
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | CREATE TABLE comanda_masiva (
+comandas-p912-consultas  |     id_comanda      INTEGER      NOT NULL,
+comandas-p912-consultas  | psql:/comandas/sql/practica9-12/rendimiento/3.3-rendimiento.sql:22: NOTICE:  function medir_insercion(pg_catalog.bool,pg_catalog.int4) does not exist, skipping
+comandas-p912-consultas  |     fecha_hora      TIMESTAMPTZ  NOT NULL,
+comandas-p912-consultas  |     precio_cobrado  dinero       NOT NULL,
+comandas-p912-consultas  |     estado          VARCHAR(14)  NOT NULL,
+comandas-p912-consultas  |     numero_evento   INTEGER      NOT NULL,
+comandas-p912-consultas  |     id_mesero       INTEGER      NOT NULL,
+comandas-p912-consultas  |     id_producto     INTEGER      NOT NULL,
+comandas-p912-consultas  |     tipo_cobro      VARCHAR(9)   NOT NULL DEFAULT 'normal',
+comandas-p912-consultas  |     CONSTRAINT pk_comanda_masiva PRIMARY KEY (id_comanda)
+comandas-p912-consultas  | );
+comandas-p912-consultas  | CREATE TABLE
+comandas-p912-consultas  | 
+comandas-p912-consultas  | SELECT setseed(0.42);
+comandas-p912-consultas  |  setseed 
+comandas-p912-consultas  | ---------
+comandas-p912-consultas  |  
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | INSERT INTO comanda_masiva
+comandas-p912-consultas  |        (id_comanda, fecha_hora, precio_cobrado, estado, numero_evento, id_mesero, id_producto)
+comandas-p912-consultas  | WITH
+comandas-p912-consultas  | eventos   AS (SELECT row_number() OVER (ORDER BY numero_evento) AS n, numero_evento, fecha FROM evento),
+comandas-p912-consultas  | productos AS (SELECT row_number() OVER (ORDER BY id_producto)   AS n, id_producto, precio  FROM producto),
+comandas-p912-consultas  | meseros   AS (SELECT row_number() OVER (ORDER BY id_usuario)    AS n, id_usuario           FROM mesero),
+comandas-p912-consultas  | azar AS MATERIALIZED (
+comandas-p912-consultas  |     SELECT g,
+comandas-p912-consultas  |            1 + floor(random() * (SELECT count(*) FROM eventos))::int   AS ne,
+comandas-p912-consultas  |            1 + floor(random() * (SELECT count(*) FROM productos))::int AS np,
+comandas-p912-consultas  |            1 + floor(random() * (SELECT count(*) FROM meseros))::int   AS nm,
+comandas-p912-consultas  |            random() AS r_estado,
+comandas-p912-consultas  |            random() AS r_hora
+comandas-p912-consultas  |       FROM generate_series(1, 300000) AS g
+comandas-p912-consultas  | )
+comandas-p912-consultas  | SELECT a.g,
+comandas-p912-consultas  |        (e.fecha + time '18:00') AT TIME ZONE 'America/Mexico_City'
+comandas-p912-consultas  |            + a.r_hora * interval '8 hours',
+comandas-p912-consultas  |        p.precio,
+comandas-p912-consultas  |        CASE WHEN a.r_estado < 0.95 THEN 'entregada' ELSE 'cancelada' END,
+comandas-p912-consultas  |        e.numero_evento,
+comandas-p912-consultas  |        m.id_usuario,
+comandas-p912-consultas  |        p.id_producto
+comandas-p912-consultas  |   FROM azar a
+comandas-p912-consultas  |   JOIN eventos   e ON e.n = a.ne
+comandas-p912-consultas  |   JOIN productos p ON p.n = a.np
+comandas-p912-consultas  |   JOIN meseros   m ON m.n = a.nm;
+comandas-p912-consultas  | INSERT 0 300000
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ANALYZE comanda_masiva;
+comandas-p912-consultas  | ANALYZE
+comandas-p912-consultas  | 
+comandas-p912-consultas  | \echo
+comandas-p912-consultas  | 
+comandas-p912-consultas  | \echo '== Renglones y tamaño de la tabla (sin índice propio, solo la llave primaria)'
+comandas-p912-consultas  | == Renglones y tamaño de la tabla (sin índice propio, solo la llave primaria)
+comandas-p912-consultas  | SELECT count(*) AS renglones,
+comandas-p912-consultas  |        count(DISTINCT id_producto) AS productos_distintos,
+comandas-p912-consultas  |        pg_size_pretty(pg_relation_size('comanda_masiva')) AS tabla
+comandas-p912-consultas  |   FROM comanda_masiva;
+comandas-p912-consultas  |  renglones | productos_distintos | tabla 
+comandas-p912-consultas  | -----------+---------------------+-------
+comandas-p912-consultas  |     300000 |                 214 | 24 MB
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | SELECT pg_size_pretty(pg_relation_size('pk_comanda_masiva')) AS llave_primaria;
+comandas-p912-consultas  |  llave_primaria 
+comandas-p912-consultas  | ----------------
+comandas-p912-consultas  |  6600 kB
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | --  2. Funciones para medir: repiten EXPLAIN (ANALYZE) n veces y regresan
+comandas-p912-consultas  | --     la mediana del «Execution Time». Así una sola corrida con la caché
+comandas-p912-consultas  | --     fría no decide el resultado.
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | CREATE FUNCTION medir_plan(q text, n integer DEFAULT 9) RETURNS numeric
+comandas-p912-consultas  | LANGUAGE plpgsql AS $$
+comandas-p912-consultas  | DECLARE
+comandas-p912-consultas  |     j  json;
+comandas-p912-consultas  |     t  numeric[] := '{}';
+comandas-p912-consultas  | BEGIN
+comandas-p912-consultas  |     FOR i IN 1..n LOOP
+comandas-p912-consultas  |         EXECUTE 'EXPLAIN (ANALYZE, FORMAT JSON) ' || q INTO j;
+comandas-p912-consultas  |         t := t || (j->0->>'Execution Time')::numeric;
+comandas-p912-consultas  |     END LOOP;
+comandas-p912-consultas  |     RETURN (SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY x) FROM unnest(t) AS x);
+comandas-p912-consultas  | END;
+comandas-p912-consultas  | $$;
+comandas-p912-consultas  | CREATE FUNCTION
+comandas-p912-consultas  | 
+comandas-p912-consultas  | -- Inserta 100,000 renglones de comanda_masiva en ins_prueba, n veces
+comandas-p912-consultas  | -- (vaciándola entre una y otra), con o sin el índice por producto.
+comandas-p912-consultas  | CREATE FUNCTION medir_insercion(con_indice boolean, n integer DEFAULT 5) RETURNS numeric
+comandas-p912-consultas  | LANGUAGE plpgsql AS $$
+comandas-p912-consultas  | DECLARE
+comandas-p912-consultas  |     t   numeric[] := '{}';
+comandas-p912-consultas  |     t0  timestamptz;
+comandas-p912-consultas  | BEGIN
+comandas-p912-consultas  |     DROP TABLE IF EXISTS ins_prueba;
+comandas-p912-consultas  |     CREATE TABLE ins_prueba (LIKE comanda_masiva INCLUDING DEFAULTS);
+comandas-p912-consultas  |     ALTER TABLE ins_prueba ADD CONSTRAINT pk_ins_prueba PRIMARY KEY (id_comanda);
+comandas-p912-consultas  |     IF con_indice THEN
+comandas-p912-consultas  |         CREATE INDEX ix_ins_prueba_producto ON ins_prueba (id_producto);
+comandas-p912-consultas  |     END IF;
+comandas-p912-consultas  |     FOR i IN 1..n LOOP
+comandas-p912-consultas  |         TRUNCATE ins_prueba;
+comandas-p912-consultas  |         t0 := clock_timestamp();
+comandas-p912-consultas  |         INSERT INTO ins_prueba SELECT * FROM comanda_masiva WHERE id_comanda <= 100000;
+comandas-p912-consultas  |         t := t || (extract(epoch FROM clock_timestamp() - t0) * 1000)::numeric;
+comandas-p912-consultas  |     END LOOP;
+comandas-p912-consultas  |     DROP TABLE ins_prueba;
+comandas-p912-consultas  |     RETURN (SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY x) FROM unnest(t) AS x);
+comandas-p912-consultas  | END;
+comandas-p912-consultas  | $$;
+comandas-p912-consultas  | CREATE FUNCTION
+comandas-p912-consultas  | 
+comandas-p912-consultas  | CREATE TABLE medicion (
+comandas-p912-consultas  |     etapa     TEXT,
+comandas-p912-consultas  |     consulta  TEXT,
+comandas-p912-consultas  |     ms        NUMERIC(10,3)
+comandas-p912-consultas  | );
+comandas-p912-consultas  | CREATE TABLE
+comandas-p912-consultas  | 
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | --  3. La consulta con filtro: ¿cuántas comandas tuvo un producto y
+comandas-p912-consultas  | --     cuánto se cobró por él? (id_producto = 57 es un producto del
+comandas-p912-consultas  | --     catálogo real; cada producto tiene cerca de 0.5 % de los renglones.)
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | \echo
+comandas-p912-consultas  | 
+comandas-p912-consultas  | \echo '== 3.1 Plan ANTES del índice (ANALYZE ya corrió arriba)'
+comandas-p912-consultas  | == 3.1 Plan ANTES del índice (ANALYZE ya corrió arriba)
+comandas-p912-consultas  | EXPLAIN (ANALYZE, BUFFERS)
+comandas-p912-consultas  | SELECT count(*) AS comandas, sum(precio_cobrado) AS cobrado
+comandas-p912-consultas  |   FROM comanda_masiva
+comandas-p912-consultas  |  WHERE id_producto = 57;
+comandas-p912-consultas  |                                                                 QUERY PLAN                                                                 
+comandas-p912-consultas  | -------------------------------------------------------------------------------------------------------------------------------------------
+comandas-p912-consultas  |  Finalize Aggregate  (cost=5658.62..5658.64 rows=1 width=40) (actual time=21.981..27.814 rows=1 loops=1)
+comandas-p912-consultas  |    Buffers: shared hit=3093
+comandas-p912-consultas  |    ->  Gather  (cost=5658.40..5658.61 rows=2 width=40) (actual time=21.645..27.788 rows=3 loops=1)
+comandas-p912-consultas  |          Workers Planned: 2
+comandas-p912-consultas  |          Workers Launched: 2
+comandas-p912-consultas  |          Buffers: shared hit=3093
+comandas-p912-consultas  |          ->  Partial Aggregate  (cost=4658.40..4658.41 rows=1 width=40) (actual time=15.788..15.789 rows=1 loops=3)
+comandas-p912-consultas  |                Buffers: shared hit=3093
+comandas-p912-consultas  |                ->  Parallel Seq Scan on comanda_masiva  (cost=0.00..4655.50 rows=579 width=5) (actual time=0.026..15.624 rows=476 loops=3)
+comandas-p912-consultas  |                      Filter: (id_producto = 57)
+comandas-p912-consultas  |                      Rows Removed by Filter: 99524
+comandas-p912-consultas  |                      Buffers: shared hit=3093
+comandas-p912-consultas  |  Planning:
+comandas-p912-consultas  |    Buffers: shared hit=24
+comandas-p912-consultas  |  Planning Time: 0.362 ms
+comandas-p912-consultas  |  Execution Time: 27.906 ms
+comandas-p912-consultas  | (16 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | INSERT INTO medicion
+comandas-p912-consultas  | SELECT 'antes', 'Q1 id_producto = 57',
+comandas-p912-consultas  |        medir_plan('SELECT count(*), sum(precio_cobrado) FROM comanda_masiva WHERE id_producto = 57');
+comandas-p912-consultas  | INSERT 0 1
+comandas-p912-consultas  | 
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | --  4. El índice, ANALYZE y el mismo plan
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | \echo
+comandas-p912-consultas  | 
+comandas-p912-consultas  | \echo '== 4.1 Crear el índice y actualizar estadísticas'
+comandas-p912-consultas  | == 4.1 Crear el índice y actualizar estadísticas
+comandas-p912-consultas  | CREATE INDEX ix_comanda_masiva_producto ON comanda_masiva (id_producto);
+comandas-p912-consultas  | CREATE INDEX
+comandas-p912-consultas  | ANALYZE comanda_masiva;
+comandas-p912-consultas  | ANALYZE
+comandas-p912-consultas  | 
+comandas-p912-consultas  | \echo
+comandas-p912-consultas  | 
+comandas-p912-consultas  | \echo '== 4.2 Plan DESPUÉS del índice'
+comandas-p912-consultas  | == 4.2 Plan DESPUÉS del índice
+comandas-p912-consultas  | EXPLAIN (ANALYZE, BUFFERS)
+comandas-p912-consultas  | SELECT count(*) AS comandas, sum(precio_cobrado) AS cobrado
+comandas-p912-consultas  |   FROM comanda_masiva
+comandas-p912-consultas  |  WHERE id_producto = 57;
+comandas-p912-consultas  |                                                                    QUERY PLAN                                                                   
+comandas-p912-consultas  | ------------------------------------------------------------------------------------------------------------------------------------------------
+comandas-p912-consultas  |  Aggregate  (cost=2523.50..2523.51 rows=1 width=40) (actual time=4.231..4.233 rows=1 loops=1)
+comandas-p912-consultas  |    Buffers: shared hit=1165 read=4
+comandas-p912-consultas  |    ->  Bitmap Heap Scan on comanda_masiva  (cost=19.22..2516.53 rows=1393 width=5) (actual time=0.885..3.679 rows=1429 loops=1)
+comandas-p912-consultas  |          Recheck Cond: (id_producto = 57)
+comandas-p912-consultas  |          Heap Blocks: exact=1165
+comandas-p912-consultas  |          Buffers: shared hit=1165 read=4
+comandas-p912-consultas  |          ->  Bitmap Index Scan on ix_comanda_masiva_producto  (cost=0.00..18.87 rows=1393 width=0) (actual time=0.563..0.564 rows=1429 loops=1)
+comandas-p912-consultas  |                Index Cond: (id_producto = 57)
+comandas-p912-consultas  |                Buffers: shared read=4
+comandas-p912-consultas  |  Planning:
+comandas-p912-consultas  |    Buffers: shared hit=12 read=1
+comandas-p912-consultas  |  Planning Time: 0.373 ms
+comandas-p912-consultas  |  Execution Time: 4.422 ms
+comandas-p912-consultas  | (13 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | INSERT INTO medicion
+comandas-p912-consultas  | SELECT 'después', 'Q1 id_producto = 57',
+comandas-p912-consultas  |        medir_plan('SELECT count(*), sum(precio_cobrado) FROM comanda_masiva WHERE id_producto = 57');
+comandas-p912-consultas  | INSERT 0 1
+comandas-p912-consultas  | 
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | --  5. Consultas que NO aprovechan el índice
+comandas-p912-consultas  | --     5.1 función sobre la columna: id_producto::text = '57'
+comandas-p912-consultas  | --     5.2 poca selectividad: casi todos los renglones cumplen el filtro
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | \echo
+comandas-p912-consultas  | 
+comandas-p912-consultas  | \echo '== 5.1 Función sobre la columna indexada (no es sargable)'
+comandas-p912-consultas  | == 5.1 Función sobre la columna indexada (no es sargable)
+comandas-p912-consultas  | EXPLAIN (ANALYZE, BUFFERS)
+comandas-p912-consultas  | SELECT count(*) AS comandas, sum(precio_cobrado) AS cobrado
+comandas-p912-consultas  |   FROM comanda_masiva
+comandas-p912-consultas  |  WHERE id_producto::text = '57';
+comandas-p912-consultas  |                                                                 QUERY PLAN                                                                 
+comandas-p912-consultas  | -------------------------------------------------------------------------------------------------------------------------------------------
+comandas-p912-consultas  |  Finalize Aggregate  (cost=6283.85..6283.86 rows=1 width=40) (actual time=42.658..46.735 rows=1 loops=1)
+comandas-p912-consultas  |    Buffers: shared hit=3093
+comandas-p912-consultas  |    ->  Gather  (cost=6283.63..6283.84 rows=2 width=40) (actual time=42.373..46.702 rows=3 loops=1)
+comandas-p912-consultas  |          Workers Planned: 2
+comandas-p912-consultas  |          Workers Launched: 2
+comandas-p912-consultas  |          Buffers: shared hit=3093
+comandas-p912-consultas  |          ->  Partial Aggregate  (cost=5283.63..5283.64 rows=1 width=40) (actual time=33.873..33.875 rows=1 loops=3)
+comandas-p912-consultas  |                Buffers: shared hit=3093
+comandas-p912-consultas  |                ->  Parallel Seq Scan on comanda_masiva  (cost=0.00..5280.50 rows=625 width=5) (actual time=0.128..33.693 rows=476 loops=3)
+comandas-p912-consultas  |                      Filter: ((id_producto)::text = '57'::text)
+comandas-p912-consultas  |                      Rows Removed by Filter: 99524
+comandas-p912-consultas  |                      Buffers: shared hit=3093
+comandas-p912-consultas  |  Planning:
+comandas-p912-consultas  |    Buffers: shared hit=6
+comandas-p912-consultas  |  Planning Time: 0.281 ms
+comandas-p912-consultas  |  Execution Time: 46.863 ms
+comandas-p912-consultas  | (16 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | INSERT INTO medicion
+comandas-p912-consultas  | SELECT 'después', 'Q2 id_producto::text = ''57''',
+comandas-p912-consultas  |        medir_plan('SELECT count(*), sum(precio_cobrado) FROM comanda_masiva WHERE id_producto::text = ''57''');
+comandas-p912-consultas  | INSERT 0 1
+comandas-p912-consultas  | 
+comandas-p912-consultas  | \echo
+comandas-p912-consultas  | 
+comandas-p912-consultas  | \echo '== 5.2 Poca selectividad: id_producto <> 57 (casi toda la tabla)'
+comandas-p912-consultas  | == 5.2 Poca selectividad: id_producto <> 57 (casi toda la tabla)
+comandas-p912-consultas  | EXPLAIN (ANALYZE, BUFFERS)
+comandas-p912-consultas  | SELECT count(*) AS comandas, sum(precio_cobrado) AS cobrado
+comandas-p912-consultas  |   FROM comanda_masiva
+comandas-p912-consultas  |  WHERE id_producto <> 57;
+comandas-p912-consultas  |                                                                    QUERY PLAN                                                                   
+comandas-p912-consultas  | ------------------------------------------------------------------------------------------------------------------------------------------------
+comandas-p912-consultas  |  Finalize Aggregate  (cost=6277.83..6277.84 rows=1 width=40) (actual time=45.270..51.835 rows=1 loops=1)
+comandas-p912-consultas  |    Buffers: shared hit=3093
+comandas-p912-consultas  |    ->  Gather  (cost=6277.60..6277.81 rows=2 width=40) (actual time=44.657..51.795 rows=3 loops=1)
+comandas-p912-consultas  |          Workers Planned: 2
+comandas-p912-consultas  |          Workers Launched: 2
+comandas-p912-consultas  |          Buffers: shared hit=3093
+comandas-p912-consultas  |          ->  Partial Aggregate  (cost=5277.60..5277.61 rows=1 width=40) (actual time=38.103..38.105 rows=1 loops=3)
+comandas-p912-consultas  |                Buffers: shared hit=3093
+comandas-p912-consultas  |                ->  Parallel Seq Scan on comanda_masiva  (cost=0.00..4655.50 rows=124420 width=5) (actual time=0.020..21.797 rows=99524 loops=3)
+comandas-p912-consultas  |                      Filter: (id_producto <> 57)
+comandas-p912-consultas  |                      Rows Removed by Filter: 476
+comandas-p912-consultas  |                      Buffers: shared hit=3093
+comandas-p912-consultas  |  Planning:
+comandas-p912-consultas  |    Buffers: shared hit=2
+comandas-p912-consultas  |  Planning Time: 0.236 ms
+comandas-p912-consultas  |  Execution Time: 51.954 ms
+comandas-p912-consultas  | (16 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | INSERT INTO medicion
+comandas-p912-consultas  | SELECT 'después', 'Q3 id_producto <> 57',
+comandas-p912-consultas  |        medir_plan('SELECT count(*), sum(precio_cobrado) FROM comanda_masiva WHERE id_producto <> 57');
+comandas-p912-consultas  | INSERT 0 1
+comandas-p912-consultas  | 
+comandas-p912-consultas  | \echo
+comandas-p912-consultas  | 
+comandas-p912-consultas  | \echo '== 5.3 Mismo filtro de 5.1, pero escrito sin función (sí usa el índice)'
+comandas-p912-consultas  | == 5.3 Mismo filtro de 5.1, pero escrito sin función (sí usa el índice)
+comandas-p912-consultas  | EXPLAIN (ANALYZE, BUFFERS)
+comandas-p912-consultas  | SELECT count(*) AS comandas, sum(precio_cobrado) AS cobrado
+comandas-p912-consultas  |   FROM comanda_masiva
+comandas-p912-consultas  |  WHERE id_producto = '57'::int;
+comandas-p912-consultas  |                                                                    QUERY PLAN                                                                   
+comandas-p912-consultas  | ------------------------------------------------------------------------------------------------------------------------------------------------
+comandas-p912-consultas  |  Aggregate  (cost=2523.50..2523.51 rows=1 width=40) (actual time=2.697..2.698 rows=1 loops=1)
+comandas-p912-consultas  |    Buffers: shared hit=1169
+comandas-p912-consultas  |    ->  Bitmap Heap Scan on comanda_masiva  (cost=19.22..2516.53 rows=1393 width=5) (actual time=0.823..2.393 rows=1429 loops=1)
+comandas-p912-consultas  |          Recheck Cond: (id_producto = 57)
+comandas-p912-consultas  |          Heap Blocks: exact=1165
+comandas-p912-consultas  |          Buffers: shared hit=1169
+comandas-p912-consultas  |          ->  Bitmap Index Scan on ix_comanda_masiva_producto  (cost=0.00..18.87 rows=1393 width=0) (actual time=0.570..0.571 rows=1429 loops=1)
+comandas-p912-consultas  |                Index Cond: (id_producto = 57)
+comandas-p912-consultas  |                Buffers: shared hit=4
+comandas-p912-consultas  |  Planning Time: 0.107 ms
+comandas-p912-consultas  |  Execution Time: 2.825 ms
+comandas-p912-consultas  | (11 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | --  6. El costo del índice
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | \echo
+comandas-p912-consultas  | 
+comandas-p912-consultas  | \echo '== 6.1 Tamaños'
+comandas-p912-consultas  | == 6.1 Tamaños
+comandas-p912-consultas  | SELECT pg_size_pretty(pg_relation_size('comanda_masiva'))           AS tabla,
+comandas-p912-consultas  |        pg_size_pretty(pg_relation_size('pk_comanda_masiva'))        AS llave_primaria,
+comandas-p912-consultas  |        pg_size_pretty(pg_relation_size('ix_comanda_masiva_producto')) AS indice_producto,
+comandas-p912-consultas  |        pg_relation_size('ix_comanda_masiva_producto')               AS indice_bytes,
+comandas-p912-consultas  |        round(100.0 * pg_relation_size('ix_comanda_masiva_producto')
+comandas-p912-consultas  |                    / pg_relation_size('comanda_masiva'), 1)         AS indice_pct_de_la_tabla;
+comandas-p912-consultas  |  tabla | llave_primaria | indice_producto | indice_bytes | indice_pct_de_la_tabla 
+comandas-p912-consultas  | -------+----------------+-----------------+--------------+------------------------
+comandas-p912-consultas  |  24 MB | 6600 kB        | 2136 kB         |      2187264 |                    8.6
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | \echo
+comandas-p912-consultas  | 
+comandas-p912-consultas  | \echo '== 6.2 INSERT de 100,000 renglones (mediana de 5 corridas, en ms)'
+comandas-p912-consultas  | psql:/comandas/sql/practica9-12/rendimiento/3.3-rendimiento.sql:216: NOTICE:  table "ins_prueba" does not exist, skipping
+comandas-p912-consultas  | == 6.2 INSERT de 100,000 renglones (mediana de 5 corridas, en ms)
+comandas-p912-consultas  | INSERT INTO medicion SELECT 'insert', 'sin índice por producto', medir_insercion(false, 5);
+comandas-p912-consultas  | INSERT 0 1
+comandas-p912-consultas  | INSERT INTO medicion SELECT 'insert', 'con índice por producto', medir_insercion(true, 5);
+comandas-p912-consultas  | psql:/comandas/sql/practica9-12/rendimiento/3.3-rendimiento.sql:217: NOTICE:  table "ins_prueba" does not exist, skipping
+comandas-p912-consultas  | INSERT 0 1
+comandas-p912-consultas  | 
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | --  7. Resumen
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | \echo
+comandas-p912-consultas  | 
+comandas-p912-consultas  | \echo '== 7. Medianas (ms)'
+comandas-p912-consultas  | == 7. Medianas (ms)
+comandas-p912-consultas  | SELECT etapa, consulta, ms FROM medicion ORDER BY ctid;
+comandas-p912-consultas  |   etapa  |          consulta           |   ms    
+comandas-p912-consultas  | ---------+-----------------------------+---------
+comandas-p912-consultas  |  antes   | Q1 id_producto = 57         |  22.390
+comandas-p912-consultas  |  después | Q1 id_producto = 57         |   2.957
+comandas-p912-consultas  |  después | Q2 id_producto::text = '57' |  45.522
+comandas-p912-consultas  |  después | Q3 id_producto <> 57        |  49.176
+comandas-p912-consultas  |  insert  | sin índice por producto     | 413.165
+comandas-p912-consultas  |  insert  | con índice por producto     | 684.118
+comandas-p912-consultas  | (6 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | SELECT round(a.ms / d.ms, 1) AS veces_mas_rapida
+comandas-p912-consultas  |   FROM medicion a, medicion d
+comandas-p912-consultas  |  WHERE a.etapa = 'antes' AND d.etapa = 'después' AND d.consulta = a.consulta;
+comandas-p912-consultas  |  veces_mas_rapida 
+comandas-p912-consultas  | ------------------
+comandas-p912-consultas  |               7.6
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | SELECT round(c.ms / s.ms, 2) AS veces_mas_lento_el_insert
+comandas-p912-consultas  |   FROM medicion c, medicion s
+comandas-p912-consultas  |  WHERE c.consulta = 'con índice por producto' AND s.consulta = 'sin índice por producto';
+comandas-p912-consultas  |  veces_mas_lento_el_insert 
+comandas-p912-consultas  | ---------------------------
+comandas-p912-consultas  |                       1.66
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | --  8. Limpieza (se deja comanda_masiva para poder inspeccionarla)
+comandas-p912-consultas  | -- ---------------------------------------------------------------------
+comandas-p912-consultas  | DROP FUNCTION medir_plan(text, integer);
+comandas-p912-consultas  | DROP FUNCTION
+comandas-p912-consultas  | DROP FUNCTION medir_insercion(boolean, integer);
+comandas-p912-consultas  | DROP FUNCTION
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ==> Parte 4: pruebas (si alguna falla, el contenedor termina con error)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ################ 22-vistas.sql
+comandas-p912-consultas  | BEGIN
+comandas-p912-consultas  | == 1. Reporte: la vista reúne cinco tablas y da lo mismo que la consulta larga
+comandas-p912-consultas  | NOTICE:  ok: ambas suman 2261185.00
+comandas-p912-consultas  | DO
+comandas-p912-consultas  |  numero_evento |         mesero         | comandas | total_vendido 
+comandas-p912-consultas  | ---------------+------------------------+----------+---------------
+comandas-p912-consultas  |              1 | Hugo Flores Aguilar    |        8 |        490.00
+comandas-p912-consultas  |              1 | Saúl García García     |       14 |        930.00
+comandas-p912-consultas  |              1 | Julia Aguilar González |       14 |        770.00
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 2. Seguridad: comandas_consulta no lee la tabla usuario, pero sí la vista
+comandas-p912-consultas  | SET
+comandas-p912-consultas  | NOTICE:  ok: SELECT sobre usuario -> permission denied for table usuario
+comandas-p912-consultas  | NOTICE:  ok: SELECT nombre FROM usuario -> permission denied for table usuario
+comandas-p912-consultas  | NOTICE:  ok: SELECT sobre v_usuario -> permission denied for view v_usuario
+comandas-p912-consultas  | NOTICE:  ok: la vista no tiene contrasena_hash -> column "contrasena_hash" does not exist
+comandas-p912-consultas  | NOTICE:  ok: la vista no tiene fecha_nacimiento -> column "fecha_nacimiento" does not exist
+comandas-p912-consultas  | DO
+comandas-p912-consultas  | NOTICE:  ok: comandas_consulta lee 200 usuarios por la vista
+comandas-p912-consultas  | DO
+comandas-p912-consultas  |  id_usuario |       nombre        | usuario  |  rol   
+comandas-p912-consultas  | ------------+---------------------+----------+--------
+comandas-p912-consultas  |           1 | Hugo Flores Aguilar | hflores1 | mesero
+comandas-p912-consultas  |           2 | Saúl García García  | sgarcia2 | mesero
+comandas-p912-consultas  |           3 | José Gómez Vázquez  | jgomez3  | mesero
+comandas-p912-consultas  | 
+comandas-p912-consultas  | NOTICE:  ok: UPDATE de comandas_consulta sobre v_bebida -> permission denied for view v_bebida
+comandas-p912-consultas  | DO
+comandas-p912-consultas  | RESET
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == 3. Actualizable: v_bebida acepta UPDATE; la de reporte no
+comandas-p912-consultas  |  is_updatable |      table_name       
+comandas-p912-consultas  | --------------+-----------------------
+comandas-p912-consultas  |  YES          | v_bebida
+comandas-p912-consultas  |  YES          | v_usuario_consulta
+comandas-p912-consultas  |  NO           | v_venta_evento_mesero
+comandas-p912-consultas  | 
+comandas-p912-consultas  | SET
+comandas-p912-consultas  | NOTICE:  ok: bebida 50 pasó de 30.00 a 35.00 por la vista y la tabla producto cambió igual
+comandas-p912-consultas  | NOTICE:  ok: cambiar categoria con comandas_app -> permission denied for view v_bebida
+comandas-p912-consultas  | DO
+comandas-p912-consultas  | RESET
+comandas-p912-consultas  | NOTICE:  ok: UPDATE de v_venta_evento_mesero -> cannot update view "v_venta_evento_mesero"
+comandas-p912-consultas  | DO
+comandas-p912-consultas  | SET
+comandas-p912-consultas  | NOTICE:  ok: cambiar categoria por v_bebida -> new row violates check option for view "v_bebida"
+comandas-p912-consultas  | DO
+comandas-p912-consultas  | RESET
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == Todo correcto; se revierte para no dejar cambios
+comandas-p912-consultas  | ROLLBACK
+comandas-p912-consultas  | ################ 24-archivar.sql
+comandas-p912-consultas  | SET
+comandas-p912-consultas  | BEGIN
+comandas-p912-consultas  | SELECT 1
+comandas-p912-consultas  | SELECT 7515
+comandas-p912-consultas  | == Antes
+comandas-p912-consultas  |  vivas | historicas | archivados | por_mover 
+comandas-p912-consultas  | -------+------------+------------+-----------
+comandas-p912-consultas  |  37528 |          0 |          0 |     33230
+comandas-p912-consultas  | 
+comandas-p912-consultas  | INSERT 0 33230
+comandas-p912-consultas  | UPDATE 201
+comandas-p912-consultas  | DELETE 33230
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == Después
+comandas-p912-consultas  |  vivas | historicas | archivados 
+comandas-p912-consultas  | -------+------------+------------
+comandas-p912-consultas  |   4298 |      33230 |        201
+comandas-p912-consultas  | 
+comandas-p912-consultas  | NOTICE:  ok: 33230 comandas pasaron al histórico; vivas 4298 + históricas 33230 = 37528
+comandas-p912-consultas  | NOTICE:  ok: el importe total no cambió (2331190.00)
+comandas-p912-consultas  | NOTICE:  ok: ninguna clave está en las dos tablas ni repetida
+comandas-p912-consultas  | NOTICE:  ok: solo se movieron comandas de eventos finalizados con más de 6 meses
+comandas-p912-consultas  | NOTICE:  ok: el saldo de las 7515 cuentas no cambió al archivar
+comandas-p912-consultas  | DO
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == Repetir el archivado no mueve nada (el NOT EXISTS evita duplicar)
+comandas-p912-consultas  | INSERT 0 0
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == La clave primaria rechaza una comanda ya archivada
+comandas-p912-consultas  | NOTICE:  ok: segunda copia de la comanda 1 -> duplicate key value violates unique constraint "pk_comanda_historica"
+comandas-p912-consultas  | DO
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == Permisos: la aplicación y la consulta leen el histórico, pero no lo escriben
+comandas-p912-consultas  | RESET
+comandas-p912-consultas  | SET
+comandas-p912-consultas  | NOTICE:  ok: DELETE de comandas_app sobre comanda_historica -> permission denied for table comanda_historica
+comandas-p912-consultas  | NOTICE:  ok: DELETE de comandas_app sobre comanda -> permission denied for table comanda
+comandas-p912-consultas  | DO
+comandas-p912-consultas  | RESET
+comandas-p912-consultas  | SET
+comandas-p912-consultas  | NOTICE:  ok: comandas_consulta lee el histórico
+comandas-p912-consultas  | DO
+comandas-p912-consultas  | RESET
+comandas-p912-consultas  | 
+comandas-p912-consultas  | == Todo correcto; se revierte para no dejar cambios
+comandas-p912-consultas  | ROLLBACK
+comandas-p912-consultas  | RESET
+comandas-p912-consultas  | ################ 41-inscritos.sql
+comandas-p912-consultas  | Pager usage is off.
+comandas-p912-consultas  | DO
+comandas-p912-consultas  | BEGIN
+comandas-p912-consultas  | CREATE FUNCTION
+comandas-p912-consultas  | CREATE PROCEDURE
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === Punto de partida
+comandas-p912-consultas  |  grupos_descuadrados | inscripciones 
+comandas-p912-consultas  | ---------------------+---------------
+comandas-p912-consultas  |                    0 |            31
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | NOTICE:  ok  estado inicial: 0 grupos descuadrados
+comandas-p912-consultas  | CALL
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === 1. Alta: un estudiante se inscribe en un grupo nuevo (g_a)
+comandas-p912-consultas  |  id_grupo | inscritos 
+comandas-p912-consultas  | ----------+-----------
+comandas-p912-consultas  |         1 |         2
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | INSERT 0 1
+comandas-p912-consultas  |  id_grupo | inscritos 
+comandas-p912-consultas  | ----------+-----------
+comandas-p912-consultas  |         1 |         3
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | NOTICE:  ok  alta: 0 grupos descuadrados
+comandas-p912-consultas  | CALL
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === 2. Cambio de grupo: la inscripción pasa de g_a a otro grupo (g_b)
+comandas-p912-consultas  |  id_grupo | inscritos 
+comandas-p912-consultas  | ----------+-----------
+comandas-p912-consultas  |         1 |         3
+comandas-p912-consultas  |        24 |         1
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | UPDATE 1
+comandas-p912-consultas  |  id_grupo | inscritos 
+comandas-p912-consultas  | ----------+-----------
+comandas-p912-consultas  |         1 |         2
+comandas-p912-consultas  |        24 |         2
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | NOTICE:  ok  cambio de grupo: 0 grupos descuadrados
+comandas-p912-consultas  | CALL
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === 3. Baja: se borra esa inscripción de g_b
+comandas-p912-consultas  | DELETE 1
+comandas-p912-consultas  |  id_grupo | inscritos 
+comandas-p912-consultas  | ----------+-----------
+comandas-p912-consultas  |         1 |         2
+comandas-p912-consultas  |        24 |         1
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | NOTICE:  ok  baja: 0 grupos descuadrados
+comandas-p912-consultas  | CALL
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === 4. Un UPDATE que no cambia el grupo (una calificación) no debe mover el contador
+comandas-p912-consultas  | UPDATE 1
+comandas-p912-consultas  |  contador_igual 
+comandas-p912-consultas  | ----------------
+comandas-p912-consultas  |  t
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | NOTICE:  ok  actualizar una calificación: 0 grupos descuadrados
+comandas-p912-consultas  | CALL
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === 5. Cascada de clave: cambiar grupos.id_grupo arrastra las inscripciones
+comandas-p912-consultas  |  id_grupo | inscritos 
+comandas-p912-consultas  | ----------+-----------
+comandas-p912-consultas  |         1 |         2
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | UPDATE 1
+comandas-p912-consultas  |  id_grupo | inscritos 
+comandas-p912-consultas  | ----------+-----------
+comandas-p912-consultas  |      9000 |         2
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | NOTICE:  ok  cascada de id_grupo: 0 grupos descuadrados
+comandas-p912-consultas  | CALL
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === 6. Experimento d de la 5.1: borrar un estudiante (cascada sobre inscripciones)
+comandas-p912-consultas  | --- 6a. 2022-001 tiene una tutoría con ON DELETE RESTRICT: el borrado se rechaza completo
+comandas-p912-consultas  | NOTICE:  ok  rechazado: update or delete on table "estudiantes" violates foreign key constraint "fk_tut_est" on table "tutorias"
+comandas-p912-consultas  | NOTICE:  ok  las 31 inscripciones siguen intactas
+comandas-p912-consultas  | DO
+comandas-p912-consultas  | --- 6b. 2021-003 no tiene tutorías: se borra y sus inscripciones se van en cascada
+comandas-p912-consultas  |  tutorias_de_2021_003 
+comandas-p912-consultas  | ----------------------
+comandas-p912-consultas  |                     0
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  id_grupo | inscritos_antes 
+comandas-p912-consultas  | ----------+-----------------
+comandas-p912-consultas  |         8 |               2
+comandas-p912-consultas  |        22 |               1
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | DELETE 1
+comandas-p912-consultas  |  id_grupo | inscritos_despues 
+comandas-p912-consultas  | ----------+-------------------
+comandas-p912-consultas  |         8 |                 1
+comandas-p912-consultas  |        22 |                 0
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  inscritos_que_bajaron 
+comandas-p912-consultas  | -----------------------
+comandas-p912-consultas  |                      2
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | NOTICE:  ok  borrar un estudiante: 0 grupos descuadrados
+comandas-p912-consultas  | CALL
+comandas-p912-consultas  | --- 6c. 2022-001 con su tutoría borrada antes: ahora sí se borra
+comandas-p912-consultas  | DELETE 1
+comandas-p912-consultas  | DELETE 1
+comandas-p912-consultas  | NOTICE:  ok  borrar al estudiante que tenía tutoría: 0 grupos descuadrados
+comandas-p912-consultas  | CALL
+comandas-p912-consultas  | ROLLBACK
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === Después del ROLLBACK la base queda como estaba
+comandas-p912-consultas  |  grupos_descuadrados | inscripciones | estudiantes 
+comandas-p912-consultas  | ---------------------+---------------+-------------
+comandas-p912-consultas  |                    0 |            31 |          15
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ################ 42-disparadores.sql
+comandas-p912-consultas  | Pager usage is off.
+comandas-p912-consultas  | Timing is off.
+comandas-p912-consultas  | BEGIN
+comandas-p912-consultas  | CREATE FUNCTION
+comandas-p912-consultas  | CREATE FUNCTION
+comandas-p912-consultas  | 
+comandas-p912-consultas  | #####  A. tg_pago_saldo (BEFORE INSERT en pago): el pago no puede pasar del saldo
+comandas-p912-consultas  | --- Cuenta elegida (evento, secuencial, saldo)
+comandas-p912-consultas  |  numero_evento | secuencial | saldo  
+comandas-p912-consultas  | ---------------+------------+--------
+comandas-p912-consultas  |            231 |         28 | 560.00
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- A1. Debe actuar: un pago de saldo + 1 se rechaza y no deja ninguna fila
+comandas-p912-consultas  |                           resultado                           
+comandas-p912-consultas  | --------------------------------------------------------------
+comandas-p912-consultas  |  ok  rechazada: el pago excede el saldo de la cuenta (560.00)
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                  resultado                  
+comandas-p912-consultas  | --------------------------------------------
+comandas-p912-consultas  |  ok  el pago rechazado no dejó ninguna fila
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- A2. No debe actuar: un pago de la mitad del saldo se acepta y baja el saldo
+comandas-p912-consultas  | INSERT 0 1
+comandas-p912-consultas  |  numero_evento | secuencial | total_pagado | saldo  
+comandas-p912-consultas  | ---------------+------------+--------------+--------
+comandas-p912-consultas  |            231 |         28 |       280.00 | 280.00
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                           resultado                          
+comandas-p912-consultas  | -------------------------------------------------------------
+comandas-p912-consultas  |  ok  el pago válido se aceptó y el saldo bajó lo que se pagó
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | #####  B. tg_producto_auditoria (AFTER ... en producto): quién cambió qué y cuándo
+comandas-p912-consultas  | --- B1. Debe actuar: cambiar el precio de un producto, declarando el usuario de la aplicación
+comandas-p912-consultas  | SET
+comandas-p912-consultas  | UPDATE 1
+comandas-p912-consultas  | RESET
+comandas-p912-consultas  |  operacion |  tabla   |       clave        |       antes       |      despues      | usuario_app | usuario_bd_es_la_conexion 
+comandas-p912-consultas  | -----------+----------+--------------------+-------------------+-------------------+-------------+---------------------------
+comandas-p912-consultas  |  UPDATE    | producto | {"id_producto": 1} | {"precio": 30.00} | {"precio": 40.00} | adminDemo   | t
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                             resultado                            
+comandas-p912-consultas  | -----------------------------------------------------------------
+comandas-p912-consultas  |  ok  la bitácora guardó quién, qué y los valores antes y después
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- B2. No debe actuar: un UPDATE que deja los mismos valores no escribe en la bitácora
+comandas-p912-consultas  | UPDATE 1
+comandas-p912-consultas  |  bitacora_igual 
+comandas-p912-consultas  | ----------------
+comandas-p912-consultas  |  t
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- B3. No debe actuar: cambiar otra tabla (un ingrediente) no escribe en la bitácora
+comandas-p912-consultas  | UPDATE 1
+comandas-p912-consultas  |  bitacora_igual 
+comandas-p912-consultas  | ----------------
+comandas-p912-consultas  |  t
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                     resultado                    
+comandas-p912-consultas  | -------------------------------------------------
+comandas-p912-consultas  |  ok  sin cambios reales, la bitácora no se mueve
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- B4. Alta y baja: el INSERT guarda la fila completa en "despues", el DELETE en "antes"
+comandas-p912-consultas  | INSERT 0 1
+comandas-p912-consultas  | DELETE 1
+comandas-p912-consultas  |  operacion |          clave          |   nombre_despues    |    nombre_antes     
+comandas-p912-consultas  | -----------+-------------------------+---------------------+---------------------
+comandas-p912-consultas  |  INSERT    | {"id_producto": 900001} | Prueba de auditoría | (nulo)
+comandas-p912-consultas  |  DELETE    | {"id_producto": 900001} | (nulo)              | Prueba de auditoría
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                   resultado                  
+comandas-p912-consultas  | ---------------------------------------------
+comandas-p912-consultas  |  ok  el alta y la baja dejaron dos renglones
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- B5. Sin SET app.usuario el campo usuario_app queda nulo
+comandas-p912-consultas  | UPDATE 1
+comandas-p912-consultas  |                     resultado                    
+comandas-p912-consultas  | -------------------------------------------------
+comandas-p912-consultas  |  ok  sin SET app.usuario, usuario_app queda nulo
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | #####  C. tg_comanda_stock (AFTER ... en comanda): ingrediente.stock_actual se mantiene al preparar
+comandas-p912-consultas  | UPDATE 1
+comandas-p912-consultas  | --- Comanda a preparar, porción de la receta y stock del ingrediente antes
+comandas-p912-consultas  |  id_comanda | porcion_receta | stock_antes 
+comandas-p912-consultas  | ------------+----------------+-------------
+comandas-p912-consultas  |       37369 |          1.000 |    1126.420
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- C1. Debe actuar: la comanda pasa de pendiente a en_preparacion y se descuenta una porción
+comandas-p912-consultas  | UPDATE 1
+comandas-p912-consultas  |  stock_despues 
+comandas-p912-consultas  | ---------------
+comandas-p912-consultas  |       1125.420
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                  resultado                 
+comandas-p912-consultas  | -------------------------------------------
+comandas-p912-consultas  |  ok  el stock bajó exactamente una porción
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- C2. No debe actuar: pasar la misma comanda a lista (ya consumió) no vuelve a descontar
+comandas-p912-consultas  | UPDATE 1
+comandas-p912-consultas  |            resultado           
+comandas-p912-consultas  | -------------------------------
+comandas-p912-consultas  |  ok  no se descuenta dos veces
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- C3. No debe actuar: cancelar una comanda pendiente no toca ningún ingrediente
+comandas-p912-consultas  | UPDATE 1
+comandas-p912-consultas  |                   resultado                   
+comandas-p912-consultas  | ----------------------------------------------
+comandas-p912-consultas  |  ok  cancelar una pendiente no mueve el stock
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- C4. El stock no queda negativo: con el ingrediente casi agotado, preparar otra se rechaza
+comandas-p912-consultas  | UPDATE 1
+comandas-p912-consultas  | INSERT 0 1
+comandas-p912-consultas  |                                                            resultado                                                           
+comandas-p912-consultas  | -------------------------------------------------------------------------------------------------------------------------------
+comandas-p912-consultas  |  ok  rechazada: no hay stock suficiente de "Sidral de 3 L" para preparar la comanda (quedan 0.000 pieza, la receta pide 1.000)
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | #####  Cien mil activaciones (informativo: los tiempos dependen de la máquina)
+comandas-p912-consultas  | Timing is on.
+comandas-p912-consultas  | --- D1. Auditoría: 100000 filas insertadas sin el disparador
+comandas-p912-consultas  | CREATE TABLE
+comandas-p912-consultas  | Time: 5.006 ms
+comandas-p912-consultas  | INSERT 0 100000
+comandas-p912-consultas  | Time: 191.602 ms
+comandas-p912-consultas  | TRUNCATE TABLE
+comandas-p912-consultas  | Time: 3.148 ms
+comandas-p912-consultas  | --- D1. Auditoría por fila: las mismas 100000 filas, con auditar() FOR EACH ROW
+comandas-p912-consultas  | Time: 0.522 ms
+comandas-p912-consultas  | CREATE TRIGGER
+comandas-p912-consultas  | Time: 1.407 ms
+comandas-p912-consultas  | INSERT 0 100000
+comandas-p912-consultas  | Time: 6277.695 ms (00:06.278)
+comandas-p912-consultas  |  renglones_nuevos_en_bitacora 
+comandas-p912-consultas  | ------------------------------
+comandas-p912-consultas  |                        100000
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | Time: 12.864 ms
+comandas-p912-consultas  | --- D1. Auditoría por sentencia: un solo INSERT ... SELECT desde la tabla de transición
+comandas-p912-consultas  | DROP TRIGGER
+comandas-p912-consultas  | Time: 2.364 ms
+comandas-p912-consultas  | TRUNCATE TABLE
+comandas-p912-consultas  | Time: 2.019 ms
+comandas-p912-consultas  | Time: 12.860 ms
+comandas-p912-consultas  | CREATE FUNCTION
+comandas-p912-consultas  | Time: 1.908 ms
+comandas-p912-consultas  | CREATE TRIGGER
+comandas-p912-consultas  | Time: 1.237 ms
+comandas-p912-consultas  | INSERT 0 100000
+comandas-p912-consultas  | Time: 2263.075 ms (00:02.263)
+comandas-p912-consultas  |  renglones_nuevos_en_bitacora 
+comandas-p912-consultas  | ------------------------------
+comandas-p912-consultas  |                        100000
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | Time: 24.515 ms
+comandas-p912-consultas  | --- D2. tg_pago_saldo: 100000 pagos de un centavo, sin y con el disparador
+comandas-p912-consultas  | CREATE TABLE
+comandas-p912-consultas  | Time: 6.581 ms
+comandas-p912-consultas  | INSERT 0 100000
+comandas-p912-consultas  | Time: 213.489 ms
+comandas-p912-consultas  | TRUNCATE TABLE
+comandas-p912-consultas  | Time: 3.440 ms
+comandas-p912-consultas  | CREATE TRIGGER
+comandas-p912-consultas  | Time: 0.845 ms
+comandas-p912-consultas  | INSERT 0 100000
+comandas-p912-consultas  | Time: 26362.441 ms (00:26.362)
+comandas-p912-consultas  | --- D3. tg_comanda_stock: 10000 comandas en preparación del mismo producto, sin y con el disparador
+comandas-p912-consultas  | UPDATE 1
+comandas-p912-consultas  | Time: 1.048 ms
+comandas-p912-consultas  | CREATE TABLE
+comandas-p912-consultas  | Time: 5.171 ms
+comandas-p912-consultas  | INSERT 0 10000
+comandas-p912-consultas  | Time: 15.793 ms
+comandas-p912-consultas  | TRUNCATE TABLE
+comandas-p912-consultas  | Time: 0.981 ms
+comandas-p912-consultas  | CREATE TRIGGER
+comandas-p912-consultas  | Time: 1.070 ms
+comandas-p912-consultas  | INSERT 0 10000
+comandas-p912-consultas  | Time: 8036.618 ms (00:08.037)
+comandas-p912-consultas  | Timing is off.
+comandas-p912-consultas  |                      resultado                      
+comandas-p912-consultas  | ----------------------------------------------------
+comandas-p912-consultas  |  ok  las 10000 comandas descontaron 10000 porciones
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ROLLBACK
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === Después del ROLLBACK la bitácora y los pagos quedan como estaban
+comandas-p912-consultas  |  renglones_bitacora | pagos 
+comandas-p912-consultas  | --------------------+-------
+comandas-p912-consultas  |                   0 |  9640
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ################ 43-procedimientos.sql
+comandas-p912-consultas  | Pager usage is off.
+comandas-p912-consultas  | BEGIN
+comandas-p912-consultas  | CREATE FUNCTION
+comandas-p912-consultas  | CREATE FUNCTION
+comandas-p912-consultas  | CREATE VIEW
+comandas-p912-consultas  | SAVEPOINT
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === Cuenta elegida: evento 231, secuencial :sec
+comandas-p912-consultas  |   folio   | estado  | total_acumulado | total_pagado | saldo  
+comandas-p912-consultas  | ----------+---------+-----------------+--------------+--------
+comandas-p912-consultas  |  231-8-12 | abierta |          160.00 |         0.00 | 160.00
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ##### registrar_pago
+comandas-p912-consultas  | --- Conteos antes
+comandas-p912-consultas  |  pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+comandas-p912-consultas  | -------+-------------------+------------------+------------------+------------------
+comandas-p912-consultas  |   9640 |                 0 |               29 |             7486 |                1
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- 1. Rechazada: un pago mayor que el saldo (saldo + 1)
+comandas-p912-consultas  |                                     resultado                                     
+comandas-p912-consultas  | ----------------------------------------------------------------------------------
+comandas-p912-consultas  |  ok  rechazada: el pago de consumo (161.00) excede el saldo de la cuenta (160.00)
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+comandas-p912-consultas  | -------+-------------------+------------------+------------------+------------------
+comandas-p912-consultas  |   9640 |                 0 |               29 |             7486 |                1
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- 2. Rechazada: forma de pago que no existe
+comandas-p912-consultas  |                                          resultado                                         
+comandas-p912-consultas  | -------------------------------------------------------------------------------------------
+comandas-p912-consultas  |  ok  rechazada: la forma de pago "cheque" no existe; use efectivo, tarjeta o transferencia
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- 3. Rechazada: una cuenta que no existe
+comandas-p912-consultas  |                        resultado                        
+comandas-p912-consultas  | --------------------------------------------------------
+comandas-p912-consultas  |  ok  rechazada: la cuenta 9999 del evento 231 no existe
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- 4. Rechazada: propina a medias (mesero sin monto)
+comandas-p912-consultas  |                                          resultado                                         
+comandas-p912-consultas  | -------------------------------------------------------------------------------------------
+comandas-p912-consultas  |  ok  rechazada: la propina va completa: indique el mesero y el monto, o ninguno de los dos
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- Conteos después de los cuatro rechazos: no cambió nada
+comandas-p912-consultas  |  pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+comandas-p912-consultas  | -------+-------------------+------------------+------------------+------------------
+comandas-p912-consultas  |   9640 |                 0 |               29 |             7486 |                1
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- 5. Exitosa: pago parcial (la mitad del saldo); la cuenta sigue abierta
+comandas-p912-consultas  | NOTICE:  pago registrado; saldo pendiente de la cuenta: 80.00
+comandas-p912-consultas  | CALL
+comandas-p912-consultas  |  pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+comandas-p912-consultas  | -------+-------------------+------------------+------------------+------------------
+comandas-p912-consultas  |   9641 |             80.00 |               29 |             7486 |                1
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                  resultado                 
+comandas-p912-consultas  | -------------------------------------------
+comandas-p912-consultas  |  ok  un pago más y la cuenta sigue abierta
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- 6. Exitosa: se paga el resto con propina; el saldo queda en 0
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta quedó sin saldo pero sigue abierta: tiene 2 comandas sin terminar
+comandas-p912-consultas  | CALL
+comandas-p912-consultas  |   folio   | estado  | total_pagado | saldo 
+comandas-p912-consultas  | ----------+---------+--------------+-------
+comandas-p912-consultas  |  231-8-12 | abierta |       160.00 |  0.00
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+comandas-p912-consultas  | -------+-------------------+------------------+------------------+------------------
+comandas-p912-consultas  |   9642 |            160.00 |               29 |             7486 |                1
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                                 resultado                                
+comandas-p912-consultas  | -------------------------------------------------------------------------
+comandas-p912-consultas  |  ok  saldo en 0 con dos pagos nuevos (la propina no cuenta como consumo)
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |     (la cuenta sigue abierta porque tiene comandas sin terminar: cerrarla ahora haría fallar a tg_cuenta_cierre)
+comandas-p912-consultas  | --- 7. Exitosa y con cierre: otra cuenta, sin comandas pendientes, se liquida y se cierra sola
+comandas-p912-consultas  | UPDATE 5
+comandas-p912-consultas  |   folio  | estado  | total_acumulado | total_pagado | saldo  
+comandas-p912-consultas  | ---------+---------+-----------------+--------------+--------
+comandas-p912-consultas  |  231-1-1 | abierta |          100.00 |         0.00 | 100.00
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+comandas-p912-consultas  | -------+-------------------+------------------+------------------+------------------
+comandas-p912-consultas  |   9642 |            160.00 |               29 |             7486 |                1
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 1 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | CALL
+comandas-p912-consultas  |   folio  | estado  | total_pagado | saldo 
+comandas-p912-consultas  | ---------+---------+--------------+-------
+comandas-p912-consultas  |  231-1-1 | cerrada |       100.00 |  0.00
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+comandas-p912-consultas  | -------+-------------------+------------------+------------------+------------------
+comandas-p912-consultas  |   9643 |            260.00 |               28 |             7487 |                1
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                    resultado                    
+comandas-p912-consultas  | ------------------------------------------------
+comandas-p912-consultas  |  ok  la cuenta quedó cerrada: una abierta menos
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- 8. Rechazada: pagar una cuenta que ya está cerrada
+comandas-p912-consultas  |                                 resultado                                 
+comandas-p912-consultas  | --------------------------------------------------------------------------
+comandas-p912-consultas  |  ok  rechazada: la cuenta 1 del evento 231 está cerrada y no recibe pagos
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ##### cerrar_evento
+comandas-p912-consultas  | --- Conteos antes (el evento 231 sigue en curso y sus cuentas deben dinero)
+comandas-p912-consultas  |  pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+comandas-p912-consultas  | -------+-------------------+------------------+------------------+------------------
+comandas-p912-consultas  |   9643 |            260.00 |               28 |             7487 |                1
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- 9. Rechazada: el evento tiene cuentas con adeudo; no se cierra ninguna
+comandas-p912-consultas  |                                                                                         resultado                                                                                         
+comandas-p912-consultas  | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+comandas-p912-consultas  |  ok  rechazada: no se puede cerrar el evento 231: 28 cuentas con problemas (231-1-2 debe 300.00; 231-1-3 debe 495.00; 231-2-4 debe 355.00; 231-2-5 debe 260.00; 231-3-6 debe 345.00; ...)
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+comandas-p912-consultas  | -------+-------------------+------------------+------------------+------------------
+comandas-p912-consultas  |   9643 |            260.00 |               28 |             7487 |                1
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | --- 10. Rechazada: un evento que ya terminó
+comandas-p912-consultas  |                                        resultado                                       
+comandas-p912-consultas  | ---------------------------------------------------------------------------------------
+comandas-p912-consultas  |  ok  rechazada: el evento 1 está "finalizado": solo se puede cerrar un evento en curso
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ROLLBACK
+comandas-p912-consultas  | --- 11. Exitosa: se cancelan las comandas pendientes, se cobra todo y se cierra el evento
+comandas-p912-consultas  | UPDATE 135
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 1 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 3 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 6 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 7 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 8 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 9 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 10 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 12 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 13 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 14 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 16 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 17 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 18 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 22 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 24 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 25 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 26 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 27 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | NOTICE:  pago registrado; la cuenta 28 del evento 231 quedó sin saldo y se cerró
+comandas-p912-consultas  | DO
+comandas-p912-consultas  |  pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+comandas-p912-consultas  | -------+-------------------+------------------+------------------+------------------
+comandas-p912-consultas  |   9659 |           2060.00 |               10 |             7505 |                1
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | NOTICE:  evento 231 finalizado; se cerraron 10 cuentas
+comandas-p912-consultas  | CALL
+comandas-p912-consultas  |  pagos | pagado_evento_231 | cuentas_abiertas | cuentas_cerradas | eventos_en_curso 
+comandas-p912-consultas  | -------+-------------------+------------------+------------------+------------------
+comandas-p912-consultas  |   9659 |           2060.00 |                0 |             7515 |                0
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  numero_evento |   estado   
+comandas-p912-consultas  | ---------------+------------
+comandas-p912-consultas  |            231 | finalizado
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                        resultado                       
+comandas-p912-consultas  | -------------------------------------------------------
+comandas-p912-consultas  |  ok  el evento quedó finalizado y sin cuentas abiertas
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ROLLBACK
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === Después del ROLLBACK todo queda como estaba
+comandas-p912-consultas  |  pagos | cuentas_abiertas | eventos_en_curso 
+comandas-p912-consultas  | -------+------------------+------------------
+comandas-p912-consultas  |   9640 |               29 |                1
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ################ 44-permisos.sql
+comandas-p912-consultas  | Pager usage is off.
+comandas-p912-consultas  | BEGIN
+comandas-p912-consultas  | CREATE FUNCTION
+comandas-p912-consultas  | CREATE FUNCTION
+comandas-p912-consultas  | CREATE FUNCTION
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === Permisos de comandas_app según el catálogo
+comandas-p912-consultas  |  select_pago | insert_pago | update_pago | delete_pago | execute_registrar_pago 
+comandas-p912-consultas  | -------------+-------------+-------------+-------------+------------------------
+comandas-p912-consultas  |  t           | f           | f           | f           | t
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |  procedimiento  | security_definer |             ajustes             
+comandas-p912-consultas  | ----------------+------------------+---------------------------------
+comandas-p912-consultas  |  cerrar_evento  | f                | (nulo)
+comandas-p912-consultas  |  registrar_pago | t                | {"search_path=public, pg_temp"}
+comandas-p912-consultas  | (2 rows)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                                        resultado                                        
+comandas-p912-consultas  | ----------------------------------------------------------------------------------------
+comandas-p912-consultas  |  ok  comandas_app no inserta en pago, ejecuta registrar_pago y este es SECURITY DEFINER
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === 1. Como comandas_app: escribir directo en pago falla
+comandas-p912-consultas  |                   resultado                   
+comandas-p912-consultas  | ----------------------------------------------
+comandas-p912-consultas  |  ok  negada: permission denied for table pago
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                   resultado                   
+comandas-p912-consultas  | ----------------------------------------------
+comandas-p912-consultas  |  ok  negada: permission denied for table pago
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                   resultado                   
+comandas-p912-consultas  | ----------------------------------------------
+comandas-p912-consultas  |  ok  negada: permission denied for table pago
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                 resultado                 
+comandas-p912-consultas  | ------------------------------------------
+comandas-p912-consultas  |  ok  ninguna escritura directa dejó filas
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === 2. Como comandas_app: llamar al procedimiento funciona
+comandas-p912-consultas  | SET
+comandas-p912-consultas  |  rol_que_llama 
+comandas-p912-consultas  | ---------------
+comandas-p912-consultas  |  comandas_app
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | NOTICE:  pago registrado; saldo pendiente de la cuenta: 245.00
+comandas-p912-consultas  | CALL
+comandas-p912-consultas  | RESET
+comandas-p912-consultas  |  pagos_despues 
+comandas-p912-consultas  | ---------------
+comandas-p912-consultas  |           9641
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                resultado                
+comandas-p912-consultas  | ----------------------------------------
+comandas-p912-consultas  |  ok  el pago entró por el procedimiento
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === 3. Como comandas_app: el procedimiento sigue validando (pago mayor que el saldo)
+comandas-p912-consultas  |                                     resultado                                     
+comandas-p912-consultas  | ----------------------------------------------------------------------------------
+comandas-p912-consultas  |  ok  rechazada: el pago de consumo (590.00) excede el saldo de la cuenta (245.00)
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  |                   resultado                   
+comandas-p912-consultas  | ----------------------------------------------
+comandas-p912-consultas  |  ok  la llamada rechazada no dejó ningún pago
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === 4. Un rol sin permiso no puede llamar al procedimiento (PUBLIC ya no tiene EXECUTE)
+comandas-p912-consultas  |                        resultado                        
+comandas-p912-consultas  | --------------------------------------------------------
+comandas-p912-consultas  |  ok  comandas_consulta no puede ejecutar registrar_pago
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ROLLBACK
+comandas-p912-consultas  | 
+comandas-p912-consultas  | === Después del ROLLBACK
+comandas-p912-consultas  |  pagos 
+comandas-p912-consultas  | -------
+comandas-p912-consultas  |   9640
+comandas-p912-consultas  | (1 row)
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ################ Resumen
+comandas-p912-consultas  | Pasaron las 6 pruebas.
+comandas-p912-consultas  | 
+comandas-p912-consultas  | ==> Listo: cálculo, consultas y pruebas sin errores
+
+[Kcomandas-p912-consultas exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container comandas-p912-consultas Stopping 
+ Container comandas-p912-consultas Stopped 
+ Container comandas-p912-db Stopping 
+comandas-p912-db         | 2026-12-11 18:29:43.264 CST [1] LOG:  received fast shutdown request
+comandas-p912-db         | 2026-12-11 18:29:43.268 CST [1] LOG:  aborting any active transactions
+comandas-p912-db         | 2026-12-11 18:29:43.271 CST [1] LOG:  background worker "logical replication launcher" (PID 538) exited with exit code 1
+comandas-p912-db         | 2026-12-11 18:29:43.272 CST [533] LOG:  shutting down
+comandas-p912-db         | 2026-12-11 18:29:43.275 CST [533] LOG:  checkpoint starting: shutdown immediate
+comandas-p912-db         | 2026-12-11 18:29:43.498 CST [533] LOG:  checkpoint complete: wrote 14344 buffers (87.5%); 0 WAL file(s) added, 0 removed, 23 recycled; write=0.103 s, sync=0.062 s, total=0.227 s; sync files=222, longest=0.004 s, average=0.001 s; distance=371838 kB, estimate=371838 kB; lsn=0/1C879828, redo lsn=0/1C879828
+comandas-p912-db         | 2026-12-11 18:29:43.513 CST [1] LOG:  database system is shut down
+ Container comandas-p912-db Stopped 
+
+[Kcomandas-p912-db exited with code 0
