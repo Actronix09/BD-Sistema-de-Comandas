@@ -52,7 +52,7 @@ El menú real tiene 122 productos y sus recetas usan 85 ingredientes, muy por de
 
 \subsection{Datos sintéticos}
 
-La operación la genera un script en Python (\texttt{sql/carga/generar\_datos.py}) con semilla fija, de modo que dos ejecuciones producen exactamente los mismos archivos. Simula 240 eventos entre enero de 2023 y diciembre de 2026: 224 finalizados, 6 cancelados, uno en curso y nueve programados. Los nombres de las personas salen al azar de listas comunes y no corresponden a nadie real, y la contraseña es un texto fijo con el que ningún usuario generado puede entrar.
+La operación la genera un script en Python (\texttt{sql/\allowbreak{}carga/\allowbreak{}generar\_\allowbreak{}datos\allowbreak{}.py}) con semilla fija, de modo que dos ejecuciones producen exactamente los mismos archivos. Simula 240 eventos entre enero de 2023 y diciembre de 2026: 224 finalizados, 6 cancelados, uno en curso y nueve programados. Los nombres de las personas salen al azar de listas comunes y no corresponden a nadie real, y la contraseña es un texto fijo con el que ningún usuario generado puede entrar.
 
 El generador tiene que respetar las reglas del esquema, porque si no la carga se rechaza. Las bebidas las prepara el bar y los alimentos la cocina. Cada cuenta de un evento finalizado se paga exacta, en uno o dos pagos, para poder cerrarse. La mitad de los pagos lleva propina de entre 5 y 15~por~ciento para su mesero. El 3~por~ciento de las comandas se cancela, con el cajero que lo hizo. Y la existencia inicial de cada ingrediente es lo que se consume más un remanente, para que ninguna quede negativa. La Tabla~\ref{tab:volumen} muestra el volumen de las tablas principales.
 
@@ -84,7 +84,7 @@ El generador tiene que respetar las reglas del esquema, porque si no la carga se
 
 \subsection{Script de carga}
 
-Un solo comando (\texttt{sql/carga/poblar.sh}, que arma la conexión y corre \texttt{sql/carga/poblar.sql}) crea la base si no existe, aplica el esquema y las migraciones y carga los archivos generados. La práctica fijaba seis requisitos y los cumplimos así:
+Un solo comando (\texttt{sql/\allowbreak{}carga/\allowbreak{}poblar\allowbreak{}.sh}, que arma la conexión y corre \texttt{sql/\allowbreak{}carga/\allowbreak{}poblar\allowbreak{}.sql}) crea la base si no existe, aplica el esquema y las migraciones y carga los archivos generados. La práctica fijaba seis requisitos y los cumplimos así:
 
 \begin{itemize}
     \item \textbf{Repetible.} Cada tabla filtra los renglones que ya existen antes de insertar, así que una segunda ejecución no duplica ni falla. No usamos \texttt{ON CONFLICT DO NOTHING}, porque los disparadores se ejecutan antes de que el gestor detecte el conflicto: al repetir un pago ya registrado, el disparador del cobro lo compararía con una cuenta ya pagada y rechazaría la carga.
@@ -148,7 +148,7 @@ Para medir cuánto ayuda la carga masiva, cargamos las 37,528 comandas en una ta
 
 La práctica pedía registrar qué renglones rechazaban las restricciones y decidir, en cada caso, si el error estaba en el dato o en la restricción. Con los datos reales la carga final no tuvo rechazos. El único conflicto apareció antes, al transcribir el menú: un grupo de productos y una marca tenían el mismo nombre, lo que violaba la unicidad del nombre del producto, y corregimos el dato.
 
-Para comprobar que las restricciones sí protegen la carga, \texttt{sql/carga/probar\_rechazos.sh} agrega once renglones incorrectos a una copia de los archivos, cada uno diseñado para violar una restricción distinta: una unidad de medida no permitida, un precio negativo, un producto duplicado, una fecha inexistente o un pago mayor al saldo, entre otros. El gestor rechazó los once, la carga se revirtió por completo y las tablas quedaron vacías (Figura~\ref{fig:rechazos}). En ningún caso el error estaba en la restricción, por lo que no hizo falta ninguna migración.
+Para comprobar que las restricciones sí protegen la carga, \texttt{sql/\allowbreak{}carga/\allowbreak{}probar\_\allowbreak{}rechazos\allowbreak{}.sh} agrega once renglones incorrectos a una copia de los archivos, cada uno diseñado para violar una restricción distinta: una unidad de medida no permitida, un precio negativo, un producto duplicado, una fecha inexistente o un pago mayor al saldo, entre otros. El gestor rechazó los once, la carga se revirtió por completo y las tablas quedaron vacías (Figura~\ref{fig:rechazos}). En ningún caso el error estaba en la restricción, por lo que no hizo falta ninguna migración.
 
 \begin{figure}[H]
     \centering
@@ -158,4 +158,4 @@ Para comprobar que las restricciones sí protegen la carga, \texttt{sql/carga/pr
     \label{fig:rechazos}
 \end{figure}
 
-Resultado: \texttt{sql/\allowbreak carga/\allowbreak poblar.sh} $\rightarrow$ \texttt{evidencias/\allowbreak practica4/\allowbreak carga-\allowbreak primera-\allowbreak ejecucion.txt}; \texttt{comparar\_\allowbreak tiempos.sh} y \texttt{probar\_\allowbreak rechazos.sh} $\rightarrow$ las demás salidas de la misma carpeta.
+Resultado: \texttt{sql/\allowbreak{}carga/\allowbreak{}poblar\allowbreak{}.sh} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica4/\allowbreak{}carga-\allowbreak{}primera-\allowbreak{}ejecucion\allowbreak{}.txt}; \texttt{comparar\_\allowbreak{}tiempos\allowbreak{}.sh} y \texttt{probar\_\allowbreak{}rechazos\allowbreak{}.sh} $\rightarrow$ las demás salidas de la misma carpeta.

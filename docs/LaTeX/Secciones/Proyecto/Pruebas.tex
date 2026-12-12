@@ -15,9 +15,9 @@ Con Docker y Docker Compose v2 \parencite{docker_compose}, desde la raíz de una
 docker compose -f entorno/practica9-12/compose.yaml up --exit-code-from consultas
 \end{lstlisting}
 
-No necesita archivo \texttt{.env} ni pide nada: las variables tienen valores de prueba por omisión. La primera vez tarda unos minutos, porque carga unas 62,000 filas; el comando se detiene solo y regresa 0 cuando todo salió bien. \texttt{--exit-code-from} ya implica detener todo cuando termina el servicio \texttt{consultas}.
+No necesita archivo \texttt{.env} ni pide nada: las variables tienen valores de prueba por omisión. La primera vez tarda unos minutos, porque carga unas 62,000 filas; el comando se detiene solo y regresa 0 cuando todo salió bien. \texttt{-\allowbreak{}-\allowbreak{}exit-\allowbreak{}code-\allowbreak{}from} ya implica detener todo cuando termina el servicio \texttt{consultas}.
 
-El archivo \texttt{entorno/practica9-12/compose.yaml} define dos servicios (Tabla~\ref{tab:servicios}).
+El archivo \texttt{entorno/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}compose\allowbreak{}.yaml} define dos servicios (Tabla~\ref{tab:servicios-p912}).
 
 \begin{table}[H]
     \centering
@@ -26,26 +26,26 @@ El archivo \texttt{entorno/practica9-12/compose.yaml} define dos servicios (Tabl
         \toprule
         \textbf{Servicio} & \textbf{Contenedor} & \textbf{Qué hace} \\
         \midrule
-        \texttt{db} & \texttt{comandas-p912-db} & PostgreSQL 16.4 en el puerto 5435. Con el volumen vacío, \texttt{initdb/10-armar-base.sh} corre el esquema, las migraciones 001 a 003 y 099, la carga de datos, la 004 y luego la 005 a la 008 y la 100; \texttt{initdb/20-universidad.sh} crea \texttt{universidad\_avanzada} desde su volcado \\
-        \texttt{consultas} & \texttt{comandas-p912-consultas} & Espera a que \texttt{db} esté sana (\texttt{depends\_on} con \texttt{service\_healthy}) y corre \texttt{correr-todo.sh} \\
+        \texttt{db} & \texttt{comandas-\allowbreak{}p912-\allowbreak{}db} & PostgreSQL 16.4 en el puerto 5435. Con el volumen vacío, \texttt{initdb/\allowbreak{}10-\allowbreak{}armar-\allowbreak{}base\allowbreak{}.sh} corre el esquema, las migraciones 001 a 003 y 099, la carga de datos, la 004 y luego la 005 a la 008 y la 100; \texttt{initdb/\allowbreak{}20-\allowbreak{}universidad\allowbreak{}.sh} crea \texttt{universidad\_\allowbreak{}avanzada} desde su volcado \\
+        \texttt{consultas} & \texttt{comandas-\allowbreak{}p912-\allowbreak{}consultas} & Espera a que \texttt{db} esté sana (\texttt{depends\_\allowbreak{}on} con \texttt{service\_\allowbreak{}healthy}) y corre \texttt{correr-\allowbreak{}todo\allowbreak{}.sh} \\
         \bottomrule
     \end{tabularx}
     \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
     \caption{Servicios del contenedor de las Prácticas 9 a 12}
-    \label{tab:servicios}
+    \label{tab:servicios-p912}
 \end{table}
 
 Tomamos tres decisiones para que el contenedor no estorbe a lo demás:
 
 \begin{itemize}
     \item \textbf{Puerto y nombre propios.} Usa el 5435 y nombres con el prefijo \texttt{comandas-p912}, para no chocar con el contenedor de la Práctica~1 (5432), la base del sistema (5433) ni el de las Prácticas 6 a 8 (5434).
-    \item \textbf{Volumen persistente.} Los datos viven en el volumen \texttt{comandas-p912\_datos}. La segunda vez que se corre se salta la inicialización y solo repite consultas y pruebas; para armar todo desde cero se hace \texttt{down -v}.
-    \item \textbf{Carpeta de scripts de solo lectura.} \texttt{sql/} se monta con \texttt{:ro}, así que ningún script puede modificar el repositorio. Por la misma razón, el esquema de relax se regenera con una copia de \texttt{exportar-grupo.sh} en una carpeta temporal y el \texttt{grupo.txt} versionado no se toca.
+    \item \textbf{Volumen persistente.} Los datos viven en el volumen \texttt{comandas-\allowbreak{}p912\_\allowbreak{}datos}. La segunda vez que se corre se salta la inicialización y solo repite consultas y pruebas; para armar todo desde cero se hace \texttt{down -v}.
+    \item \textbf{Carpeta de scripts de solo lectura.} \texttt{sql/} se monta con \texttt{:ro}, así que ningún script puede modificar el repositorio. Por la misma razón, el esquema de relax se regenera con una copia de \texttt{exportar-\allowbreak{}grupo\allowbreak{}.sh} en una carpeta temporal y el \texttt{grupo.txt} versionado no se toca.
 \end{itemize}
 
-\subsubsection{Lo que corre \texttt{correr-todo.sh}}
+\subsubsection{Lo que corre \texttt{correr-\allowbreak{}todo\allowbreak{}.sh}}
 
-El servicio \texttt{consultas} ejecuta, en orden, lo que mostramos en la Tabla~\ref{tab:correr-todo}. Cualquier error de \texttt{psql} detiene el script (\texttt{set -euo pipefail} y \texttt{ON\_ERROR\_STOP=1}).
+El servicio \texttt{consultas} ejecuta, en orden, lo que mostramos en la Tabla~\ref{tab:correr-todo}. Cualquier error de \texttt{psql} detiene el script (\texttt{set -euo pipefail} y \texttt{ON\_\allowbreak{}ERROR\_\allowbreak{}STOP=1}).
 
 \begin{table}[H]
     \centering
@@ -54,12 +54,12 @@ El servicio \texttt{consultas} ejecuta, en orden, lo que mostramos en la Tabla~\
         \toprule
         \textbf{Paso} & \textbf{Qué corre} & \textbf{Detalle} \\
         \midrule
-        1 & Esquema de relax & Regenerado con una copia de \texttt{exportar-grupo.sh} \\
-        2 & Parte 1, cálculo relacional & \texttt{sql/practica9-12/calculo/correr.sh} \\
-        3 & Parte 3.1, las 30 consultas & \texttt{consultas/correr.sh}, cada una con su pregunta y su resultado \\
-        4 & Parte 3.2, cuestionario 21-40 & \texttt{cuestionario-21-40.sql} contra \texttt{universidad\_avanzada} \\
-        5 & Parte 3.3, rendimiento & \texttt{3.3-rendimiento.sql}, el experimento de 300,000 filas (unos 30 segundos); deja la tabla \texttt{comanda\_masiva} en el contenedor \\
-        6 & Parte 4, las pruebas & \texttt{pruebas/correr.sh}: las seis pruebas (22, 24, 41, 42, 43 y 44), cada una con su \texttt{ROLLBACK} \\
+        1 & Esquema de relax & Regenerado con una copia de \texttt{exportar-\allowbreak{}grupo\allowbreak{}.sh} \\
+        2 & Parte 1, cálculo relacional & \texttt{sql/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}calculo/\allowbreak{}correr\allowbreak{}.sh} \\
+        3 & Parte 3.1, las 30 consultas & \texttt{consultas/\allowbreak{}correr\allowbreak{}.sh}, cada una con su pregunta y su resultado \\
+        4 & Parte 3.2, cuestionario 21-40 & \texttt{cuestionario-\allowbreak{}21-\allowbreak{}40\allowbreak{}.sql} contra \texttt{universidad\_\allowbreak{}avanzada} \\
+        5 & Parte 3.3, rendimiento & \texttt{3.3-\allowbreak{}rendimiento\allowbreak{}.sql}, el experimento de 300,000 filas (unos 30 segundos); deja la tabla \texttt{comanda\_\allowbreak{}masiva} en el contenedor \\
+        6 & Parte 4, las pruebas & \texttt{pruebas/\allowbreak{}correr\allowbreak{}.sh}: las seis pruebas (22, 24, 41, 42, 43 y 44), cada una con su \texttt{ROLLBACK} \\
         \bottomrule
     \end{tabularx}
     \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
@@ -67,15 +67,15 @@ El servicio \texttt{consultas} ejecuta, en orden, lo que mostramos en la Tabla~\
     \label{tab:correr-todo}
 \end{table}
 
-El archivado del ejercicio 2.4 solo corre como prueba (\texttt{24-archivar.sql}, que termina en \texttt{ROLLBACK}): el contenedor nunca lo confirma. \texttt{pruebas/correr.sh} corre cada prueba aunque otra haya fallado, y al final imprime un resumen. Si todo salió bien dice \texttt{Pasaron las 6 pruebas.} y el contenedor sale con código 0; si no, dice \texttt{FALLARON n de 6: ...} y sale con código 1. La salida de cada parte está en \texttt{evidencias/practica9-12/}.
+El archivado del ejercicio 2.4 solo corre como prueba (\texttt{24-\allowbreak{}archivar\allowbreak{}.sql}, que termina en \texttt{ROLLBACK}): el contenedor nunca lo confirma. \texttt{pruebas/\allowbreak{}correr\allowbreak{}.sh} corre cada prueba aunque otra haya fallado, y al final imprime un resumen. Si todo salió bien dice \texttt{Pasaron las 6 pruebas.} y el contenedor sale con código 0; si no, dice \texttt{FALLARON n de 6: ...} y sale con código 1. La salida de cada parte está en \texttt{evidencias/\allowbreak{}practica9-\allowbreak{}12/}.
 
 La exploración del ejercicio 2.3 (SQLite) no está en el contenedor, porque necesita \texttt{sqlite3} en la máquina anfitriona.
 
-Resultado: \texttt{entorno/\allowbreak practica9-12/\allowbreak compose.yaml} y \texttt{correr-todo.sh} $\rightarrow$ salidas en \texttt{evidencias/\allowbreak practica9-12/\allowbreak }.
+Resultado: \texttt{entorno/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}compose\allowbreak{}.yaml} y \texttt{correr-\allowbreak{}todo\allowbreak{}.sh} $\rightarrow$ salidas en \texttt{evidencias/\allowbreak{}practica9-\allowbreak{}12/}.
 
 \subsection{El flujo de GitHub Actions}
 
-Un flujo de trabajo de GitHub Actions es un archivo YAML en \texttt{.github/workflows/} que le dice a GitHub qué correr cuando ocurre un evento del repositorio \parencite{github_actions}. El nuestro, \texttt{practica9-12.yml}, se dispara en cada \textit{pull request} y también a mano (\texttt{workflow\_dispatch}). Tiene un solo trabajo, \texttt{base-y-pruebas}, con límite de 30 minutos, que levanta un PostgreSQL 16.4 como servicio y reconstruye todo desde los scripts versionados. La Tabla~\ref{tab:pasos-flujo} lista sus pasos.
+Un flujo de trabajo de GitHub Actions es un archivo YAML en \texttt{.github/\allowbreak{}workflows/} que le dice a GitHub qué correr cuando ocurre un evento del repositorio \parencite{github_actions}. El nuestro, \texttt{practica9-\allowbreak{}12\allowbreak{}.yml}, se dispara en cada \textit{pull request} y también a mano (\texttt{workflow\_\allowbreak{}dispatch}). Tiene un solo trabajo, \texttt{base-\allowbreak{}y-\allowbreak{}pruebas}, con límite de 30 minutos, que levanta un PostgreSQL 16.4 como servicio y reconstruye todo desde los scripts versionados. La Tabla~\ref{tab:pasos-flujo} lista sus pasos.
 
 \begin{table}[H]
     \centering
@@ -84,14 +84,14 @@ Un flujo de trabajo de GitHub Actions es un archivo YAML en \texttt{.github/work
         \toprule
         \textbf{N.\textsuperscript{o}} & \textbf{Paso} & \textbf{Qué hace} \\
         \midrule
-        1 & Clonar el repositorio & \texttt{actions/checkout@v4} \\
-        2 & Cliente de PostgreSQL & Instala \texttt{postgresql-client} si \texttt{psql} no está \\
-        3 & Reconstruir la base de comandas desde cero & Corre \texttt{2.1-base-desde-cero.sh} con \texttt{BASE=comandas\_ci}: esquema, migraciones y carga \\
-        4 & Cargar \texttt{universidad\_avanzada} & Crea la base y le aplica su volcado \\
-        5 & Verificar los datos cargados & Compara cifras esperadas: 9,640 pagos, 37,528 comandas, 7,515 cuentas, bitácora vacía y 200 usuarios en \texttt{v\_usuario\_consulta} \\
-        6 & Consultas del 3.1 & \texttt{consultas/correr.sh} \\
-        7 & Cuestionario 21-40 & \texttt{cuestionario-21-40.sql} sobre la universidad \\
-        8 & Pruebas de la Parte 4 & \texttt{pruebas/correr.sh} \\
+        1 & Clonar el repositorio & \texttt{actions/\allowbreak{}checkout@v4} \\
+        2 & Cliente de PostgreSQL & Instala \texttt{postgresql-\allowbreak{}client} si \texttt{psql} no está \\
+        3 & Reconstruir la base de comandas desde cero & Corre \texttt{2.1-\allowbreak{}base-\allowbreak{}desde-\allowbreak{}cero\allowbreak{}.sh} con \texttt{BASE=comandas\_\allowbreak{}ci}: esquema, migraciones y carga \\
+        4 & Cargar \texttt{universidad\_\allowbreak{}avanzada} & Crea la base y le aplica su volcado \\
+        5 & Verificar los datos cargados & Compara cifras esperadas: 9,640 pagos, 37,528 comandas, 7,515 cuentas, bitácora vacía y 200 usuarios en \texttt{v\_\allowbreak{}usuario\_\allowbreak{}consulta} \\
+        6 & Consultas del 3.1 & \texttt{consultas/\allowbreak{}correr\allowbreak{}.sh} \\
+        7 & Cuestionario 21-40 & \texttt{cuestionario-\allowbreak{}21-\allowbreak{}40\allowbreak{}.sql} sobre la universidad \\
+        8 & Pruebas de la Parte 4 & \texttt{pruebas/\allowbreak{}correr\allowbreak{}.sh} \\
         \bottomrule
     \end{tabularx}
     \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
@@ -99,14 +99,14 @@ Un flujo de trabajo de GitHub Actions es un archivo YAML en \texttt{.github/work
     \label{tab:pasos-flujo}
 \end{table}
 
-Hay diferencias con el contenedor. El flujo no usa Compose: ya tiene su propio servicio de PostgreSQL y ejecuta los mismos scripts directo con \texttt{psql}, por eso \texttt{2.1-base-desde-cero.sh} tiene un modo de conexión directa. Además agrega la verificación de cifras (paso 5) y no corre el cálculo relacional ni el experimento de rendimiento, que son más lentos y no prueban nada que pueda romperse al integrar un cambio.
+Hay diferencias con el contenedor. El flujo no usa Compose: ya tiene su propio servicio de PostgreSQL y ejecuta los mismos scripts directo con \texttt{psql}, por eso \texttt{2.1-\allowbreak{}base-\allowbreak{}desde-\allowbreak{}cero\allowbreak{}.sh} tiene un modo de conexión directa. Además agrega la verificación de cifras (paso 5) y no corre el cálculo relacional ni el experimento de rendimiento, que son más lentos y no prueban nada que pueda romperse al integrar un cambio.
 
 \subsubsection{Qué hace fallar el trabajo}
 
 Cada paso es un comando de shell, y GitHub lo marca como fallido si termina con código distinto de 0. Eso pasa en tres casos:
 
 \begin{itemize}
-    \item \textbf{Un script de SQL falla.} Con \texttt{ON\_ERROR\_STOP=1}, \texttt{psql} se detiene en el primer error. Una migración con un error de sintaxis tumba el paso 3.
+    \item \textbf{Un script de SQL falla.} Con \texttt{ON\_\allowbreak{}ERROR\_\allowbreak{}STOP=1}, \texttt{psql} se detiene en el primer error. Una migración con un error de sintaxis tumba el paso 3.
     \item \textbf{Una cifra no coincide.} En el paso 5, la función \texttt{comprobar} imprime lo obtenido y lo esperado y falla si son distintos. Si una migración borra o duplica filas, lo vemos aquí.
     \item \textbf{Una prueba de la parte 4 falla.} Cada prueba lanza un error cuando algo no sale como debe, \texttt{correr.sh} termina con código 1 y el paso 8 se pone en rojo.
 \end{itemize}
@@ -125,7 +125,7 @@ Para demostrar que el flujo detecta de verdad un cambio malo, abrimos dos \texti
     \label{fig:pr49}
 \end{figure}
 
-El \#50, «Prueba: tolerancia de 50 pesos al validar los pagos (debe fallar)», cambia a propósito \texttt{sql/esquema.sql} para que el sistema deje pasar un pago hasta de 50 pesos más que el saldo de la cuenta. La prueba A1 de \texttt{42-disparadores.sql} intenta pagar el saldo más 1 peso y espera que se rechace, así que el flujo tiene que salir en rojo justo en el paso «Pruebas de la Parte 4». Y eso fue lo que pasó (Figura~\ref{fig:pr50}): los siete pasos anteriores pasan, la reconstrucción, las cifras, las consultas y el cuestionario incluidos, y solo falla el de las pruebas, en 4 minutos 2 segundos.
+El \#50, «Prueba: tolerancia de 50 pesos al validar los pagos (debe fallar)», cambia a propósito \texttt{sql/\allowbreak{}esquema\allowbreak{}.sql} para que el sistema deje pasar un pago hasta de 50 pesos más que el saldo de la cuenta. La prueba A1 de \texttt{42-\allowbreak{}disparadores\allowbreak{}.sql} intenta pagar el saldo más 1 peso y espera que se rechace, así que el flujo tiene que salir en rojo justo en el paso «Pruebas de la Parte 4». Y eso fue lo que pasó (Figura~\ref{fig:pr50}): los siete pasos anteriores pasan, la reconstrucción, las cifras, las consultas y el cuestionario incluidos, y solo falla el de las pruebas, en 4 minutos 2 segundos.
 
 \begin{figure}[H]
     \centering
@@ -164,7 +164,7 @@ Con los dos demostramos tres cosas (Tabla~\ref{tab:demostracion}).
     \label{tab:demostracion}
 \end{table}
 
-Resultado: \texttt{.github/\allowbreak workflows/\allowbreak practica9-12.yml} $\rightarrow$ \texttt{evidencias/\allowbreak practica9-12/\allowbreak 5-pasa-pr49.png}, \texttt{5-falla-pr50.png} y \texttt{5-pr50-cerrado.png}.
+Resultado: \texttt{.github/\allowbreak{}workflows/\allowbreak{}practica9-\allowbreak{}12\allowbreak{}.yml} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}5-\allowbreak{}pasa-\allowbreak{}pr49\allowbreak{}.png}, \texttt{5-\allowbreak{}falla-\allowbreak{}pr50\allowbreak{}.png} y \texttt{5-\allowbreak{}pr50-\allowbreak{}cerrado\allowbreak{}.png}.
 
 \subsection{Publicación del sitio}
 

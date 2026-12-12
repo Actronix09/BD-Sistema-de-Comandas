@@ -8,13 +8,13 @@ Aquí contamos cómo llevamos el esquema a PostgreSQL y cómo lo protegimos: la 
 
 \subsection{Ejecución del esquema y migraciones}
 
-Escribimos el esquema en un solo script de definición de datos, \texttt{sql/esquema.sql}, que crea las diecisiete tablas, sus restricciones, los disparadores, las vistas y un comentario en cada tabla y columna; el gestor guarda esos comentarios en su catálogo como parte del diccionario de datos. Lo ejecutamos sobre una base vacía, dentro del contenedor descrito en la metodología, y con un conjunto pequeño de datos de ejemplo con el que probamos las restricciones.
+Escribimos el esquema en un solo script de definición de datos, \texttt{sql/\allowbreak{}esquema\allowbreak{}.sql}, que crea las diecisiete tablas, sus restricciones, los disparadores, las vistas y un comentario en cada tabla y columna; el gestor guarda esos comentarios en su catálogo como parte del diccionario de datos. Lo ejecutamos sobre una base vacía, dentro del contenedor descrito en la metodología, y con un conjunto pequeño de datos de ejemplo con el que probamos las restricciones.
 
-Desde la Práctica~4 ya no editamos ese script: cada cambio posterior es una migración numerada con \texttt{ALTER TABLE} (Tabla~\ref{tab:migraciones}, en el Capítulo~\ref{sec:metodologia}) que se aplica después, en orden. Así cualquier base llega al estado actual con el script más las migraciones. Las que tocan este capítulo son \texttt{001-dominios.sql}, \texttt{002-formato-usuario.sql}, \texttt{003-cobro-paquetes.sql}, \texttt{004-estacion.sql}, \texttt{005-vistas.sql} y \texttt{099-permisos.sql}, que lleva el número 99 para correr siempre al final y alcanzar las tablas y columnas que agreguen las anteriores.
+Desde la Práctica~4 ya no editamos ese script: cada cambio posterior es una migración numerada con \texttt{ALTER TABLE} (Tabla~\ref{tab:migraciones}, en el Capítulo~\ref{sec:metodologia}) que se aplica después, en orden. Así cualquier base llega al estado actual con el script más las migraciones. Las que tocan este capítulo son \texttt{001-\allowbreak{}dominios\allowbreak{}.sql}, \texttt{002-\allowbreak{}formato-\allowbreak{}usuario\allowbreak{}.sql}, \texttt{003-\allowbreak{}cobro-\allowbreak{}paquetes\allowbreak{}.sql}, \texttt{004-\allowbreak{}estacion\allowbreak{}.sql}, \texttt{005-\allowbreak{}vistas\allowbreak{}.sql} y \texttt{099-\allowbreak{}permisos\allowbreak{}.sql}, que lleva el número 99 para correr siempre al final y alcanzar las tablas y columnas que agreguen las anteriores.
 
 \subsection{Tipos de dato y dominios}
 
-Cada columna recibió el tipo y la precisión justificados en el diseño lógico; el detalle, columna por columna, está en \texttt{docs/practica4/dominios.md}. Ninguna usa punto flotante: los importes son decimales exactos a centavos, las cantidades de inventario son decimales exactos a milésimas, las fechas usan los tipos nativos y los identificadores son enteros que el gestor asigna con una secuencia.
+Cada columna recibió el tipo y la precisión justificados en el diseño lógico; el detalle, columna por columna, está en \texttt{docs/\allowbreak{}practica4/\allowbreak{}dominios\allowbreak{}.md}. Ninguna usa punto flotante: los importes son decimales exactos a centavos, las cantidades de inventario son decimales exactos a milésimas, las fechas usan los tipos nativos y los identificadores son enteros que el gestor asigna con una secuencia.
 
 Los importes aparecen en seis columnas de cinco tablas, y las cantidades de inventario en tres columnas de dos tablas. Para no repetir tipo y precisión en cada una definimos dos dominios con \texttt{CREATE DOMAIN} \parencite{postgres_createdomain} (Código~\ref{cod:dominios}). Si algún día cambia la precisión, basta modificar el dominio. Las reglas propias de cada columna, como que un precio no sea negativo, se quedaron en sus \texttt{CHECK}, porque no son iguales en todas.
 
@@ -37,7 +37,7 @@ Las restricciones de columna hacen cumplir las reglas que dependen de una sola f
     \item \textbf{\texttt{CHECK}} en treinta y cuatro reglas de rango, de lista de valores, de formato y entre columnas. La Tabla~\ref{tab:check} da ejemplos de cada tipo.
 \end{itemize}
 
-Después se movieron algunas: la migración 002 agregó \texttt{ck\_usuario\_formato}, la 003 sumó tres \texttt{CHECK} (\texttt{ck\_acuerdo\_modo\_cobro}, \texttt{ck\_comanda\_tipo\_cobro} y \texttt{ck\_comanda\_paquete\_sin\_costo}) y la 004 cambió el de estado de \texttt{bar\_cocina} por dos en la tabla nueva \texttt{estacion}.
+Después se movieron algunas: la migración 002 agregó \texttt{ck\_\allowbreak{}usuario\_\allowbreak{}formato}, la 003 sumó tres \texttt{CHECK} (\texttt{ck\_\allowbreak{}acuerdo\_\allowbreak{}modo\_\allowbreak{}cobro}, \texttt{ck\_\allowbreak{}comanda\_\allowbreak{}tipo\_\allowbreak{}cobro} y \texttt{ck\_\allowbreak{}comanda\_\allowbreak{}paquete\_\allowbreak{}sin\_\allowbreak{}costo}) y la 004 cambió el de estado de \texttt{bar\_\allowbreak{}cocina} por dos en la tabla nueva \texttt{estacion}.
 
 \begin{table}[H]
     \centering
@@ -51,11 +51,11 @@ Después se movieron algunas: la migración 002 agregó \texttt{ck\_usuario\_for
         \toprule
         \textbf{Tipo} & \textbf{Restricción} & \textbf{Regla del negocio} \\
         \midrule
-        Rango & \texttt{ck\_ingrediente\_stock} & Las existencias de un ingrediente nunca son negativas. \\
-        Lista de valores & \texttt{ck\_comanda\_estado} & Una comanda solo puede estar pendiente, en preparación, lista, entregada o cancelada. \\
-        Formato & \texttt{ck\_usuario\_formato} & El nombre de acceso empieza con una letra y solo lleva letras y números, de 3 a 40 caracteres. \\
-        Entre columnas & \texttt{ck\_pago\_propina\_limite} & La propina no puede superar el monto pagado. \\
-        Entre columnas & \texttt{ck\_comanda\_cancelacion} & Una comanda está cancelada si y solo si registra al cajero que la canceló. \\
+        Rango & \texttt{ck\_\allowbreak{}ingrediente\_\allowbreak{}stock} & Las existencias de un ingrediente nunca son negativas. \\
+        Lista de valores & \texttt{ck\_\allowbreak{}comanda\_\allowbreak{}estado} & Una comanda solo puede estar pendiente, en preparación, lista, entregada o cancelada. \\
+        Formato & \texttt{ck\_\allowbreak{}usuario\_\allowbreak{}formato} & El nombre de acceso empieza con una letra y solo lleva letras y números, de 3 a 40 caracteres. \\
+        Entre columnas & \texttt{ck\_\allowbreak{}pago\_\allowbreak{}propina\_\allowbreak{}limite} & La propina no puede superar el monto pagado. \\
+        Entre columnas & \texttt{ck\_\allowbreak{}comanda\_\allowbreak{}cancelacion} & Una comanda está cancelada si y solo si registra al cajero que la canceló. \\
         \bottomrule
     \end{tabularx}
     \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
@@ -79,17 +79,17 @@ Las reglas que relacionan varias filas o varias tablas no caben en una restricci
         \toprule
         \textbf{Disparador} & \textbf{Tabla} & \textbf{Regla que protege} \\
         \midrule
-        \texttt{tg\_comanda\_precio} & \texttt{comanda} & El precio cobrado se copia del catálogo al levantar la comanda y ya no cambia; desde la migración 003 también fija el tipo de cobro y descuenta lo incluido en el paquete \\
-        \texttt{tg\_comanda\_estado} & \texttt{comanda} & Una comanda solo avanza de estado y una cancelada ya no cambia \\
-        \texttt{tg\_comanda\_estacion} & \texttt{comanda} & Cada comanda la prepara la estación de su categoría: bebidas en bar, lo demás en cocina \\
-        \texttt{tg\_comanda\_evento} & \texttt{comanda} & No se levantan comandas en un evento finalizado \\
-        \texttt{tg\_comanda\_cuenta\_abierta} & \texttt{comanda} & No se levantan comandas en una cuenta cerrada \\
-        \texttt{tg\_comanda\_stock} & \texttt{comanda} & Al preparar una comanda se descuenta la receta del inventario \\
-        \texttt{tg\_pago\_saldo} & \texttt{pago} & Un pago no puede exceder el saldo de la cuenta \\
-        \texttt{tg\_cuenta\_cierre} & \texttt{cuenta} & Una cuenta solo se cierra sin adeudo y con sus comandas terminadas \\
-        \texttt{tg\_producto\_variante} & \texttt{producto} & Una variante no puede tener variantes \\
-        \texttt{ct\_usuario\_total}, \texttt{ct\_mesero\_total}, \texttt{ct\_bar\_cocina\_total}, \texttt{ct\_cajero\_admin\_total} & usuario y cada subclase & Todo usuario tiene su fila en la subclase de su rol (diferidos) \\
-        \texttt{tg\_producto\_auditoria} & \texttt{producto} & Cada alta, cambio o baja queda en la bitácora (migración 007) \\
+        \texttt{tg\_\allowbreak{}comanda\_\allowbreak{}precio} & \texttt{comanda} & El precio cobrado se copia del catálogo al levantar la comanda y ya no cambia; desde la migración 003 también fija el tipo de cobro y descuenta lo incluido en el paquete \\
+        \texttt{tg\_\allowbreak{}comanda\_\allowbreak{}estado} & \texttt{comanda} & Una comanda solo avanza de estado y una cancelada ya no cambia \\
+        \texttt{tg\_\allowbreak{}comanda\_\allowbreak{}estacion} & \texttt{comanda} & Cada comanda la prepara la estación de su categoría: bebidas en bar, lo demás en cocina \\
+        \texttt{tg\_\allowbreak{}comanda\_\allowbreak{}evento} & \texttt{comanda} & No se levantan comandas en un evento finalizado \\
+        \texttt{tg\_\allowbreak{}comanda\_\allowbreak{}cuenta\_\allowbreak{}abierta} & \texttt{comanda} & No se levantan comandas en una cuenta cerrada \\
+        \texttt{tg\_\allowbreak{}comanda\_\allowbreak{}stock} & \texttt{comanda} & Al preparar una comanda se descuenta la receta del inventario \\
+        \texttt{tg\_\allowbreak{}pago\_\allowbreak{}saldo} & \texttt{pago} & Un pago no puede exceder el saldo de la cuenta \\
+        \texttt{tg\_\allowbreak{}cuenta\_\allowbreak{}cierre} & \texttt{cuenta} & Una cuenta solo se cierra sin adeudo y con sus comandas terminadas \\
+        \texttt{tg\_\allowbreak{}producto\_\allowbreak{}variante} & \texttt{producto} & Una variante no puede tener variantes \\
+        \texttt{ct\_\allowbreak{}usuario\_\allowbreak{}total}, \texttt{ct\_\allowbreak{}mesero\_\allowbreak{}total}, \texttt{ct\_\allowbreak{}bar\_\allowbreak{}cocina\_\allowbreak{}total}, \texttt{ct\_\allowbreak{}cajero\_\allowbreak{}admin\_\allowbreak{}total} & usuario y cada subclase & Todo usuario tiene su fila en la subclase de su rol (diferidos) \\
+        \texttt{tg\_\allowbreak{}producto\_\allowbreak{}auditoria} & \texttt{producto} & Cada alta, cambio o baja queda en la bitácora (migración 007) \\
         \bottomrule
     \end{tabularx}
     \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
@@ -123,7 +123,7 @@ $$;
 
 \subsection{Vistas}
 
-Los atributos derivados del modelo se calculan en seis vistas \parencite{postgres_createview}, una por cada tabla que los necesita. La más importante es \texttt{v\_cuenta}: calcula el total acumulado de las comandas no canceladas, el total pagado sin propinas y el saldo pendiente. Tanto el disparador del cobro como el del cierre de cuenta la consultan, de modo que la regla y el reporte usan el mismo cálculo; por eso, cuando la migración 003 cambió cómo se cobra un paquete, bastó redefinir la vista sin tocar esos disparadores. Las otras calculan el número de mesas de cada evento, la edad de cada usuario, las propinas de cada mesero, el precio vigente del producto de cada comanda y la disponibilidad de cada producto según su receta y el inventario. La migración 005 agregó después tres vistas de reporte, de seguridad y de edición.
+Los atributos derivados del modelo se calculan en seis vistas \parencite{postgres_createview}, una por cada tabla que los necesita. La más importante es \texttt{v\_\allowbreak{}cuenta}: calcula el total acumulado de las comandas no canceladas, el total pagado sin propinas y el saldo pendiente. Tanto el disparador del cobro como el del cierre de cuenta la consultan, de modo que la regla y el reporte usan el mismo cálculo; por eso, cuando la migración 003 cambió cómo se cobra un paquete, bastó redefinir la vista sin tocar esos disparadores. Las otras calculan el número de mesas de cada evento, la edad de cada usuario, las propinas de cada mesero, el precio vigente del producto de cada comanda y la disponibilidad de cada producto según su receta y el inventario. La migración 005 agregó después tres vistas de reporte, de seguridad y de edición.
 
 \subsection{Usuarios y permisos}
 
@@ -140,9 +140,9 @@ Una base que siempre se usa con el administrador no está protegida: cualquier e
         \toprule
         \textbf{Rol} & \textbf{Para qué existe y qué puede hacer} \\
         \midrule
-        \texttt{comandas\_app} & Lo usan el servidor del sistema y el script de carga. Opera el salón, pero no puede borrar comandas, eventos, mesas ni cuentas, porque cambian de estado en lugar de borrarse; los pagos y anticipos solo los inserta, nunca los modifica; y no altera la estructura. \\
-        \texttt{comandas\_consulta} & Para reportes. Solo lee, y no ve el \textit{hash} de las contraseñas: su permiso sobre \texttt{usuario} se otorgó columna por columna (desde la migración 005 lee los usuarios por una vista). \\
-        \texttt{comandas\_admin} & Para correcciones manuales. Puede leer y modificar todas las tablas, pero no es su dueño, así que no puede borrarlas ni crear roles. \\
+        \texttt{comandas\_\allowbreak{}app} & Lo usan el servidor del sistema y el script de carga. Opera el salón, pero no puede borrar comandas, eventos, mesas ni cuentas, porque cambian de estado en lugar de borrarse; los pagos y anticipos solo los inserta, nunca los modifica; y no altera la estructura. \\
+        \texttt{comandas\_\allowbreak{}consulta} & Para reportes. Solo lee, y no ve el \textit{hash} de las contraseñas: su permiso sobre \texttt{usuario} se otorgó columna por columna (desde la migración 005 lee los usuarios por una vista). \\
+        \texttt{comandas\_\allowbreak{}admin} & Para correcciones manuales. Puede leer y modificar todas las tablas, pero no es su dueño, así que no puede borrarlas ni crear roles. \\
         \bottomrule
     \end{tabularx}
     \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
@@ -150,10 +150,10 @@ Una base que siempre se usa con el administrador no está protegida: cualquier e
     \label{tab:roles}
 \end{table}
 
-Los disparadores corren con los permisos de quien opera. Levantar una comanda exige, además de \texttt{INSERT}, poder bloquear la cuenta, consultar el evento y descontar el inventario; sin eso el gestor responde \texttt{permission denied for table cuenta}. Decidimos conceder esos permisos al rol de la aplicación, que de todos modos los necesita para cerrar cuentas, cambiar el estado de los eventos y resurtir ingredientes, en lugar de declarar las funciones con los privilegios de su dueño, que no habría dado ninguna protección. Cada rol se probó con operaciones permitidas y negadas (por ejemplo, borrar una comanda con el rol de la aplicación da \texttt{permission denied for table comanda}), y también que un \texttt{REVOKE} detiene una operación y un \texttt{GRANT} la devuelve. Resultado: \texttt{sql/carga/probar\_permisos.sh} $\rightarrow$ \texttt{evidencias/practica4/permisos.txt}.
+Los disparadores corren con los permisos de quien opera. Levantar una comanda exige, además de \texttt{INSERT}, poder bloquear la cuenta, consultar el evento y descontar el inventario; sin eso el gestor responde \texttt{permission denied for table cuenta}. Decidimos conceder esos permisos al rol de la aplicación, que de todos modos los necesita para cerrar cuentas, cambiar el estado de los eventos y resurtir ingredientes, en lugar de declarar las funciones con los privilegios de su dueño, que no habría dado ninguna protección. Cada rol se probó con operaciones permitidas y negadas (por ejemplo, borrar una comanda con el rol de la aplicación da \texttt{permission denied for table comanda}), y también que un \texttt{REVOKE} detiene una operación y un \texttt{GRANT} la devuelve. Resultado: \texttt{sql/\allowbreak{}carga/\allowbreak{}probar\_\allowbreak{}permisos\allowbreak{}.sh} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica4/\allowbreak{}permisos\allowbreak{}.txt}.
 
-En la Práctica~11 la aplicación dejó de poder insertar directamente en \texttt{pago}: ahora cobra con el procedimiento \texttt{registrar\_pago} (Capítulo~\ref{sec:disparadores}).
+En la Práctica~11 la aplicación dejó de poder insertar directamente en \texttt{pago}: ahora cobra con el procedimiento \texttt{registrar\_\allowbreak{}pago} (Capítulo~\ref{sec:disparadores}).
 
 \subsection{Pruebas de las restricciones}
 
-Cada restricción se comprobó con una instrucción diseñada para violarla, y cada regla con un caso válido que debe aceptarse. El conjunto reúne treinta y seis instrucciones que el gestor debe rechazar y quince casos válidos que debe aceptar, y corre con un solo comando que se detiene si alguna prueba no da lo esperado. De ellas, diez casos documentan con detalle las restricciones de dominio (\texttt{NOT NULL}, \texttt{DEFAULT}, \texttt{UNIQUE} simple y compuesta, y \texttt{CHECK} de rango, de formato y entre columnas), cada uno con la operación intentada, el mensaje del gestor y la regla protegida. En la última ejecución las treinta y seis instrucciones fueron rechazadas y los quince casos válidos se aceptaron. Resultado: \texttt{sql/inserts-rechazados.sql} y \texttt{sql/pruebas-validas.sql} $\rightarrow$ \texttt{docs/practica4/pruebas-dominio.md}.
+Cada restricción se comprobó con una instrucción diseñada para violarla, y cada regla con un caso válido que debe aceptarse. El conjunto reúne treinta y seis instrucciones que el gestor debe rechazar y quince casos válidos que debe aceptar, y corre con un solo comando que se detiene si alguna prueba no da lo esperado. De ellas, diez casos documentan con detalle las restricciones de dominio (\texttt{NOT NULL}, \texttt{DEFAULT}, \texttt{UNIQUE} simple y compuesta, y \texttt{CHECK} de rango, de formato y entre columnas), cada uno con la operación intentada, el mensaje del gestor y la regla protegida. En la última ejecución las treinta y seis instrucciones fueron rechazadas y los quince casos válidos se aceptaron. Resultado: \texttt{sql/\allowbreak{}inserts-\allowbreak{}rechazados\allowbreak{}.sql} y \texttt{sql/\allowbreak{}pruebas-\allowbreak{}validas\allowbreak{}.sql} $\rightarrow$ \texttt{docs/\allowbreak{}practica4/\allowbreak{}pruebas-\allowbreak{}dominio\allowbreak{}.md}.

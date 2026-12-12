@@ -7,6 +7,9 @@
 \input{Configuracion.tex}
 \usepackage{longtable}
 
+% Margen extra para que los párrafos con rutas largas puedan cortarse
+\setlength{\emergencystretch}{3em}
+
 % Reunión externa izquierda del álgebra relacional (pdflatex no trae el carácter ⟕)
 \newcommand{\leftouterjoin}{\mathbin{\rule[.47ex]{.25em}{.4pt}\llap{\rule[1.03ex]{.25em}{.4pt}}\!\bowtie}}
 
@@ -53,6 +56,24 @@
 
 	% Integridad referencial y manipulación de datos
 	\input{Secciones/Proyecto/Integridad.tex}
+
+	% Normalización (Práctica 6)
+	\input{Secciones/Proyecto/Normalizacion.tex}
+
+	% Álgebra relacional y contenedor (Prácticas 7 y 8)
+	\input{Secciones/Proyecto/Algebra.tex}
+
+	% Cálculo relacional, vistas y consultas (Prácticas 9 y 10)
+	\input{Secciones/Proyecto/CalculoConsultas.tex}
+
+	% Disparadores, procedimientos y permisos (Práctica 11)
+	\input{Secciones/Proyecto/Disparadores.tex}
+
+	% Pruebas e integración continua (Práctica 12)
+	\input{Secciones/Proyecto/Pruebas.tex}
+
+	% El sistema de comandas y la demo
+	\input{Secciones/Proyecto/SistemaDemo.tex}
 
 	% Resultados y conclusiones
 	\input{Secciones/Proyecto/Conclusiones.tex}

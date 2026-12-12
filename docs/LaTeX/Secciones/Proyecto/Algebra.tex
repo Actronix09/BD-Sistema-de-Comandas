@@ -7,9 +7,9 @@ En las Prácticas~7 y~8 escribimos trece consultas en álgebra relacional sobre 
 
 \subsection{Los datos en RelaX}
 
-RelaX no se conecta a PostgreSQL: lee un grupo de relaciones en texto que se pega en su \textit{Group Editor}. Para no editarlo a mano, \texttt{sql/practica6-8/relax/grupo.txt} sale de la base con un solo comando (\texttt{exportar-grupo.sh}). El script \texttt{exportar-grupo.sql} copia una muestra al esquema \texttt{relax} de la misma base, revisa que ninguna de las 27 claves foráneas deje filas huérfanas y escribe el grupo con las columnas que lee del catálogo. Las consultas corren sobre ese mismo esquema, así que RelaX y PostgreSQL ven exactamente las mismas filas. El grupo tiene 18 relaciones, y las fechas van como texto en la hora del salón y los nulos como \texttt{null}.
+RelaX no se conecta a PostgreSQL: lee un grupo de relaciones en texto que se pega en su \textit{Group Editor}. Para no editarlo a mano, \texttt{sql/\allowbreak{}practica6-\allowbreak{}8/\allowbreak{}relax/\allowbreak{}grupo\allowbreak{}.txt} sale de la base con un solo comando (\texttt{exportar-\allowbreak{}grupo\allowbreak{}.sh}). El script \texttt{exportar-\allowbreak{}grupo\allowbreak{}.sql} copia una muestra al esquema \texttt{relax} de la misma base, revisa que ninguna de las 27 claves foráneas deje filas huérfanas y escribe el grupo con las columnas que lee del catálogo. Las consultas corren sobre ese mismo esquema, así que RelaX y PostgreSQL ven exactamente las mismas filas. El grupo tiene 18 relaciones, y las fechas van como texto en la hora del salón y los nulos como \texttt{null}.
 
-Elegimos diez eventos y bajamos por las claves foráneas para que cada fila tenga a quién apuntar (Tabla~\ref{tab:muestra}). Casi todas las relaciones quedan entre 10 y 30 filas; cinco quedan abajo porque así es la base: \texttt{estacion} (2), \texttt{paquete} (2), \texttt{paquete\_producto} (2), \texttt{acuerdo} (8) y \texttt{bar\_cocina} (9).
+Elegimos diez eventos y bajamos por las claves foráneas para que cada fila tenga a quién apuntar (Tabla~\ref{tab:muestra}). Casi todas las relaciones quedan entre 10 y 30 filas; cinco quedan abajo porque así es la base: \texttt{estacion} (2), \texttt{paquete} (2), \texttt{paquete\_\allowbreak{}producto} (2), \texttt{acuerdo} (8) y \texttt{bar\_\allowbreak{}cocina} (9).
 
 \begin{table}[H]
     \centering
@@ -35,7 +35,7 @@ Elegimos diez eventos y bajamos por las claves foráneas para que cada fila teng
     \label{tab:muestra}
 \end{table}
 
-Pegamos el grupo, cargó sin errores y una consulta de prueba devolvió los 8 eventos de diciembre (Figura~\ref{fig:grupo}). Resultado: \texttt{exportar-grupo.sh} $\rightarrow$ \texttt{evidencias/practica6-8/2.1-relax-grupo.png}.
+Pegamos el grupo, cargó sin errores y una consulta de prueba devolvió los 8 eventos de diciembre (Figura~\ref{fig:grupo}). Resultado: \texttt{exportar-\allowbreak{}grupo\allowbreak{}.sh} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica6-\allowbreak{}8/\allowbreak{}2.1-\allowbreak{}relax-\allowbreak{}grupo\allowbreak{}.png}.
 
 \begin{figure}[H]
     \centering
@@ -47,7 +47,7 @@ Pegamos el grupo, cargó sin errores y una consulta de prueba devolvió los 8 ev
 
 \subsection{Las trece consultas}
 
-Cada consulta es un archivo de \texttt{sql/practica6-8/consultas/} con la pregunta, la expresión y el SQL. La expresión se escribe una sola vez, en las líneas con sangría del \texttt{\textbackslash echo}, y de ahí la toman los dos scripts de la comprobación. La Tabla~\ref{tab:consultas} lista las trece.
+Cada consulta es un archivo de \texttt{sql/\allowbreak{}practica6-\allowbreak{}8/\allowbreak{}consultas/} con la pregunta, la expresión y el SQL. La expresión se escribe una sola vez, en las líneas con sangría del \texttt{\textbackslash echo}, y de ahí la toman los dos scripts de la comprobación. La Tabla~\ref{tab:consultas} lista las trece.
 
 \begin{table}[H]
     \centering
@@ -160,7 +160,7 @@ SELECT i.id_ingrediente, i.nombre
 
 \subsection{Comprobación automática}
 
-\texttt{comprobar-consultas.js} pega cada expresión en RelaX, guarda la captura, lee todas las páginas del resultado y las compara con las filas que devuelve PostgreSQL. Las 13 coinciden (Figura~\ref{fig:comprobacion}). Resultado: \texttt{comprobar-consultas.js} $\rightarrow$ \texttt{evidencias/practica6-8/2.2-comprobacion.txt}. Al comprobarlas aprendimos tres cosas de RelaX:
+\texttt{comprobar-\allowbreak{}consultas\allowbreak{}.js} pega cada expresión en RelaX, guarda la captura, lee todas las páginas del resultado y las compara con las filas que devuelve PostgreSQL. Las 13 coinciden (Figura~\ref{fig:comprobacion}). Resultado: \texttt{comprobar-\allowbreak{}consultas\allowbreak{}.js} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica6-\allowbreak{}8/\allowbreak{}2.2-\allowbreak{}comprobacion\allowbreak{}.txt}. Al comprobarlas aprendimos tres cosas de RelaX:
 
 \begin{itemize}
     \item El producto se escribe con el símbolo propio de RelaX, no con el $\times$ de multiplicación, que marca error de sintaxis.
@@ -184,7 +184,7 @@ La Práctica~8 pedía un contenedor con la base normalizada. Lo armamos para que
 docker compose -f entorno/practica6-8/compose.yaml up --exit-code-from consultas
 \end{lstlisting}
 
-El archivo \texttt{entorno/practica6-8/compose.yaml} define dos servicios (Tabla~\ref{tab:servicios}). El comando termina solo y devuelve \texttt{0} si todo salió bien; la primera vez tarda unos minutos porque carga unas 62,000 filas (en nuestra máquina, cerca de tres minutos y medio).
+El archivo \texttt{entorno/\allowbreak{}practica6-\allowbreak{}8/\allowbreak{}compose\allowbreak{}.yaml} define dos servicios (Tabla~\ref{tab:servicios}). El comando termina solo y devuelve \texttt{0} si todo salió bien; la primera vez tarda unos minutos porque carga unas 62,000 filas (en nuestra máquina, cerca de tres minutos y medio).
 
 \begin{table}[H]
     \centering
@@ -198,8 +198,8 @@ El archivo \texttt{entorno/practica6-8/compose.yaml} define dos servicios (Tabla
         \toprule
         \textbf{Servicio} & \textbf{Contenedor} & \textbf{Qué hace} \\
         \midrule
-        \texttt{db} & \texttt{comandas-p68-db} & PostgreSQL 16.4 en el puerto 5434. Con el volumen vacío corre el esquema, las migraciones 001 a 003 y 099, la carga de las Prácticas 4 y 5 y, al último, la migración 004 \\
-        \texttt{consultas} & \texttt{comandas-p68-consultas} & Espera a que \texttt{db} esté sana, regenera \texttt{grupo.txt} desde la base y corre las 13 consultas mostrando pregunta, expresión y resultado \\
+        \texttt{db} & \texttt{comandas-\allowbreak{}p68-\allowbreak{}db} & PostgreSQL 16.4 en el puerto 5434. Con el volumen vacío corre el esquema, las migraciones 001 a 003 y 099, la carga de las Prácticas 4 y 5 y, al último, la migración 004 \\
+        \texttt{consultas} & \texttt{comandas-\allowbreak{}p68-\allowbreak{}consultas} & Espera a que \texttt{db} esté sana, regenera \texttt{grupo.txt} desde la base y corre las 13 consultas mostrando pregunta, expresión y resultado \\
         \bottomrule
     \end{tabularx}
     \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
@@ -207,13 +207,13 @@ El archivo \texttt{entorno/practica6-8/compose.yaml} define dos servicios (Tabla
     \label{tab:servicios}
 \end{table}
 
-La migración 004 corre sobre la base ya cargada, y el script imprime \texttt{bar\_cocina} antes y después, para que se vea que las filas se movieron y no se cargaron otra vez: 45 personas y las mismas 36,906 comandas preparadas. La salida termina con \texttt{Listo: 13 consultas sin errores y grupo de RelaX regenerado} y \texttt{exited with code 0}. Resultado: el comando $\rightarrow$ \texttt{evidencias/practica6-8/4-contenedor.txt}.
+La migración 004 corre sobre la base ya cargada, y el script imprime \texttt{bar\_\allowbreak{}cocina} antes y después, para que se vea que las filas se movieron y no se cargaron otra vez: 45 personas y las mismas 36,906 comandas preparadas. La salida termina con \texttt{Listo: 13 consultas sin errores y grupo de RelaX regenerado} y \texttt{exited with code 0}. Resultado: el comando $\rightarrow$ \texttt{evidencias/\allowbreak{}practica6-\allowbreak{}8/\allowbreak{}4-\allowbreak{}contenedor\allowbreak{}.txt}.
 
-Como el contenedor tenía que funcionar en cualquier máquina, Samuel lo probó en un clon limpio del repositorio el 11 de diciembre de 2026 (commit \texttt{9dba7d6}): terminó con código 0, cargó 61,809 filas con 0 rechazadas, completó las 13 consultas y la migración 004 conservó a las 45 personas y las 36,906 comandas preparadas. Los datos viven en el volumen \texttt{comandas-p68\_datos}, así que un segundo \texttt{up} se salta la inicialización y solo vuelve a correr las consultas; con \texttt{down -v} se arma desde cero.
+Como el contenedor tenía que funcionar en cualquier máquina, Samuel lo probó en un clon limpio del repositorio el 11 de diciembre de 2026 (commit \texttt{9dba7d6}): terminó con código 0, cargó 61,809 filas con 0 rechazadas, completó las 13 consultas y la migración 004 conservó a las 45 personas y las 36,906 comandas preparadas. Los datos viven en el volumen \texttt{comandas-\allowbreak{}p68\_\allowbreak{}datos}, así que un segundo \texttt{up} se salta la inicialización y solo vuelve a correr las consultas; con \texttt{down -v} se arma desde cero.
 
 \subsection{Trabajo por integrante}
 
-Cada uno hizo tres consultas más, distintas de las trece (Tabla~\ref{tab:individuales}). Las de Adrian usan la misma muestra y el mismo script de comprobación (\texttt{CONSULTAS=sql/practica6-8/integrantes/adrian \dots}): RelaX y PostgreSQL devolvieron las mismas filas en las tres, y sus capturas están en \texttt{evidencias/practica6-8/integrantes/}. Las de Samuel son preguntas sobre el cruce del catálogo del SSN con USGS ComCat; las preparó para el almacén de datos de Sismos del proyecto asignado, así que no son sobre Comandas y su SQL y evidencia están en el repositorio \texttt{Actronix09/fuentes-alternas} (rama \texttt{practica6-8}).
+Cada uno hizo tres consultas más, distintas de las trece (Tabla~\ref{tab:individuales}). Las de Adrian usan la misma muestra y el mismo script de comprobación (\texttt{CONSULTAS=sql/\allowbreak{}practica6-8/\allowbreak{}integrantes/\allowbreak{}adrian \dots}): RelaX y PostgreSQL devolvieron las mismas filas en las tres, y sus capturas están en \texttt{evidencias/\allowbreak{}practica6-\allowbreak{}8/\allowbreak{}integrantes/}. Las de Samuel son preguntas sobre el cruce del catálogo del SSN con USGS ComCat; las preparó para el almacén de datos de Sismos del proyecto asignado, así que no son sobre Comandas y su SQL y evidencia están en el repositorio \texttt{Actronix09/\allowbreak{}fuentes-\allowbreak{}alternas} (rama \texttt{practica6-8}).
 
 \begin{table}[H]
     \centering

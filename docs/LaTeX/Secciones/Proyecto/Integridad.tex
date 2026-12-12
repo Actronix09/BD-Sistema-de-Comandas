@@ -58,7 +58,7 @@ NOTICE:  Error esperado: insert or update on table "mesa" violates
 \end{lstlisting}
 \end{minipage}
 
-Resultado: \texttt{sql/\allowbreak practica5/\allowbreak pruebas-\allowbreak referenciales.sql} $\rightarrow$ \texttt{evidencias/\allowbreak practica5/\allowbreak pruebas-\allowbreak referenciales.txt}.
+Resultado: \texttt{sql/\allowbreak{}practica5/\allowbreak{}pruebas-\allowbreak{}referenciales\allowbreak{}.sql} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica5/\allowbreak{}pruebas-\allowbreak{}referenciales\allowbreak{}.txt}.
 
 \subsection{Manipulación de datos}
 
@@ -140,7 +140,7 @@ ROLLBACK;
 \end{lstlisting}
 \end{minipage}
 
-Resultado: \texttt{sql/\allowbreak practica5/\allowbreak edicion-\allowbreak de-\allowbreak valores.sql} $\rightarrow$ \texttt{evidencias/\allowbreak practica5/\allowbreak edicion-\allowbreak de-\allowbreak valores.txt}.
+Resultado: \texttt{sql/\allowbreak{}practica5/\allowbreak{}edicion-\allowbreak{}de-\allowbreak{}valores\allowbreak{}.sql} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica5/\allowbreak{}edicion-\allowbreak{}de-\allowbreak{}valores\allowbreak{}.txt}.
 
 \subsection{Experimentos individuales}
 
@@ -172,4 +172,4 @@ Cada uno eligió una clave foránea distinta, cambió su acción de \texttt{REST
 
 Del primer experimento nos llamó la atención que el efecto de una cascada no se queda en la tabla que se modifica: como la cuenta ya se borraba en cascada con su evento, cambiar la acción de las comandas abre un camino para que borrar un evento sin pagos ni anticipos se lleve también todas sus cuentas y comandas. El segundo mostró que una cascada puede alterar el menú y el inventario sin que nadie lo note, porque el producto sigue existiendo pero ya no descuenta el ingrediente borrado. Los dos llegaron a lo mismo: \texttt{CASCADE} corresponde cuando la fila hija no tiene sentido sin su padre, y una comanda o una fila de receta sí lo tienen, porque la primera prueba un consumo que debe cobrarse y la segunda define un producto que sigue en el menú.
 
-Resultado: \texttt{sql/\allowbreak practica5/\allowbreak experimento-\allowbreak 2.6-\allowbreak adrian.sql} y \texttt{experimento-\allowbreak 2.6-\allowbreak samy.sql} $\rightarrow$ \texttt{evidencias/\allowbreak practica5/\allowbreak experimento-\allowbreak 2.6-\allowbreak adrian.txt} y \texttt{experimento-\allowbreak 2.6-\allowbreak samy.txt}.
+Resultado: \texttt{sql/\allowbreak{}practica5/\allowbreak{}experimento-\allowbreak{}2.6-\allowbreak{}adrian\allowbreak{}.sql} y \texttt{experimento-\allowbreak 2.6-\allowbreak samy.sql} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica5/\allowbreak{}experimento-\allowbreak{}2.6-\allowbreak{}adrian\allowbreak{}.txt} y \texttt{experimento-\allowbreak 2.6-\allowbreak samy.txt}.

@@ -75,9 +75,9 @@ Los atributos derivados no los guardamos: si una copia de un dato calculado no s
 
 \subsubsection{Relaciones}
 
-Las catorce relaciones uno a muchos son una clave foránea en la tabla del lado de muchos, con \texttt{NOT NULL} cuando la participación mínima es obligatoria. Las dos relaciones muchos a muchos, \textit{Receta} e \textit{Incluye}, produjeron las tablas \texttt{receta} y \texttt{paquete\_producto}, cuyas claves combinan las de las dos entidades y que conservan los atributos de la relación, como la cantidad por porción.
+Las catorce relaciones uno a muchos son una clave foránea en la tabla del lado de muchos, con \texttt{NOT NULL} cuando la participación mínima es obligatoria. Las dos relaciones muchos a muchos, \textit{Receta} e \textit{Incluye}, produjeron las tablas \texttt{receta} y \texttt{paquete\_\allowbreak{}producto}, cuyas claves combinan las de las dos entidades y que conservan los atributos de la relación, como la cantidad por porción.
 
-La relación ternaria \textit{Acuerda} produjo la tabla \texttt{acuerdo}, cuya clave primaria combina las claves del evento, del paquete y del producto, porque ningún par de ellas determina al tercero. Decidimos que no tuviera clave foránea hacia \texttt{paquete\_producto}: el contenido del paquete es una base y no una lista cerrada, y esa clave haría que el gestor rechazara justo lo que el negocio permite, acordar en un evento un producto que el paquete no traía.
+La relación ternaria \textit{Acuerda} produjo la tabla \texttt{acuerdo}, cuya clave primaria combina las claves del evento, del paquete y del producto, porque ningún par de ellas determina al tercero. Decidimos que no tuviera clave foránea hacia \texttt{paquete\_\allowbreak{}producto}: el contenido del paquete es una base y no una lista cerrada, y esa clave haría que el gestor rechazara justo lo que el negocio permite, acordar en un evento un producto que el paquete no traía.
 
 \subsubsection{Entidades débiles}
 
@@ -105,13 +105,13 @@ La transformación produjo diecisiete tablas y seis vistas. La Tabla~\ref{tab:ta
         \textbf{Tabla} & \textbf{Origen en el modelo extendido} \\
         \midrule
         \texttt{evento} & Entidad fuerte Evento \\
-        \texttt{evento\_organizador} & Atributo multivaluado de Evento \\
+        \texttt{evento\_\allowbreak{}organizador} & Atributo multivaluado de Evento \\
         \texttt{usuario} & Superclase Usuario \\
-        \texttt{mesero}, \texttt{bar\_cocina}, \texttt{cajero\_admin} & Subclases de Usuario \\
+        \texttt{mesero}, \texttt{bar\_\allowbreak{}cocina}, \texttt{cajero\_\allowbreak{}admin} & Subclases de Usuario \\
         \texttt{mesa}, \texttt{cuenta} & Entidades débiles, con las relaciones \textit{Atiende} y \textit{Tiene} \\
         \texttt{producto} & Entidad fuerte Producto, con la relación \textit{Variante} \\
         \texttt{ingrediente}, \texttt{paquete} & Entidades fuertes \\
-        \texttt{receta}, \texttt{paquete\_producto} & Relaciones muchos a muchos \textit{Receta} e \textit{Incluye} \\
+        \texttt{receta}, \texttt{paquete\_\allowbreak{}producto} & Relaciones muchos a muchos \textit{Receta} e \textit{Incluye} \\
         \texttt{acuerdo} & Relación ternaria \textit{Acuerda} \\
         \texttt{comanda} & Entidad fuerte Comanda, con \textit{Genera}, \textit{Levanta}, \textit{Referencia}, \textit{Prepara} y \textit{Cancela} \\
         \texttt{pago} & Entidad fuerte Pago, con \textit{Recibe}, \textit{Maneja} y \textit{Recibe propina} \\
@@ -147,9 +147,9 @@ Todo lo anterior es la Práctica~3 tal como fue. El diagrama de la Figura~\ref{f
 
 {\emergencystretch=3em
 \begin{itemize}
-    \item La migración \texttt{001-dominios.sql} pasó los importes y las cantidades a los dominios \texttt{dinero} y \texttt{cantidad} (Capítulo~\ref{sec:implementacion}).
-    \item La \texttt{003-cobro-paquetes.sql} agregó \texttt{acuerdo.modo\_cobro}, \texttt{comanda.tipo\_cobro} y \texttt{evento.secuencial\_anfitrion}, con una clave foránea compuesta de \texttt{evento} hacia la cuenta del anfitrión: la vigesimosexta.
-    \item La \texttt{004-estacion.sql}, motivada por la normalización (Capítulo~\ref{sec:normalizacion}), cambió \texttt{bar\_cocina}: su columna \texttt{estado} describía a la estación y no a la persona, así que salió a la tabla nueva \texttt{estacion} y \texttt{bar\_cocina.estacion\_asignada} pasó a ser clave foránea hacia ella, la vigesimoséptima. Con ella el esquema original suma dieciocho tablas y veintisiete claves foráneas.
-    \item Las migraciones \texttt{006-historico.sql} y \texttt{007-auditoria.sql} agregaron las tablas \texttt{comanda\_historica} y \texttt{bitacora}, y la \texttt{005-vistas.sql}, tres vistas más. No aparecen en el diagrama.
+    \item La migración \texttt{001-\allowbreak{}dominios\allowbreak{}.sql} pasó los importes y las cantidades a los dominios \texttt{dinero} y \texttt{cantidad} (Capítulo~\ref{sec:implementacion}).
+    \item La \texttt{003-\allowbreak{}cobro-\allowbreak{}paquetes\allowbreak{}.sql} agregó \texttt{acuerdo.modo\_\allowbreak{}cobro}, \texttt{comanda.tipo\_\allowbreak{}cobro} y \texttt{evento.secuencial\_\allowbreak{}anfitrion}, con una clave foránea compuesta de \texttt{evento} hacia la cuenta del anfitrión: la vigesimosexta.
+    \item La \texttt{004-\allowbreak{}estacion\allowbreak{}.sql}, motivada por la normalización (Capítulo~\ref{sec:normalizacion}), cambió \texttt{bar\_\allowbreak{}cocina}: su columna \texttt{estado} describía a la estación y no a la persona, así que salió a la tabla nueva \texttt{estacion} y \texttt{bar\_\allowbreak{}cocina.estacion\_\allowbreak{}asignada} pasó a ser clave foránea hacia ella, la vigesimoséptima. Con ella el esquema original suma dieciocho tablas y veintisiete claves foráneas.
+    \item Las migraciones \texttt{006-\allowbreak{}historico\allowbreak{}.sql} y \texttt{007-\allowbreak{}auditoria\allowbreak{}.sql} agregaron las tablas \texttt{comanda\_\allowbreak{}historica} y \texttt{bitacora}, y la \texttt{005-\allowbreak{}vistas\allowbreak{}.sql}, tres vistas más. No aparecen en el diagrama.
 \end{itemize}
 }

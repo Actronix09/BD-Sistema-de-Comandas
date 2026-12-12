@@ -26,7 +26,7 @@ Seguimos las etapas del ciclo de vida que vimos en el marco teórico. Cada prác
         3 & Diseño lógico e implementación & Inventario del modelo extendido, reglas de transformación, esquema en PostgreSQL, diccionario de datos y pruebas de restricciones \\
         4 & Implementación y población & Tipos y dominios, fuente de datos, script de carga, pruebas de dominio, usuarios y permisos \\
         5 & Pruebas de integridad & Claves foráneas y acciones referenciales, edición de valores, transacciones y experimentos individuales \\
-        6, 7 y 8 & Diseño lógico y consultas & Dependencias funcionales, formas normales, la migración que normaliza \texttt{bar\_cocina}, trece consultas en álgebra y un contenedor que lo arma todo \\
+        6, 7 y 8 & Diseño lógico y consultas & Dependencias funcionales, formas normales, la migración que normaliza \texttt{bar\_\allowbreak{}cocina}, trece consultas en álgebra y un contenedor que lo arma todo \\
         9 a 12 & Consultas, objetos programables y pruebas & Cálculo relacional, vistas, histórico, treinta consultas, disparadores, procedimientos, permisos por procedimiento e integración continua \\
         Proyecto final & Operación & Servidor en C, cliente y demo publicada en internet \\
         \bottomrule
@@ -48,15 +48,15 @@ Por eso, desde la Práctica~4 decidimos no volver a editar el esquema original. 
         \textbf{Migración} & \textbf{Qué cambia} & \textbf{Práctica} \\
         \midrule
         \texttt{001-dominios} & Dominios y restricciones de columna & 4 \\
-        \texttt{002-formato-usuario} & Formato del nombre de usuario & 4 \\
-        \texttt{003-cobro-paquetes} & Cómo se cobran los productos de un paquete & Proyecto final \\
-        \texttt{004-estacion} & Saca el estado de la estación de \texttt{bar\_cocina} (3FN) & 6 \\
+        \texttt{002-\allowbreak{}formato-\allowbreak{}usuario} & Formato del nombre de usuario & 4 \\
+        \texttt{003-\allowbreak{}cobro-\allowbreak{}paquetes} & Cómo se cobran los productos de un paquete & Proyecto final \\
+        \texttt{004-estacion} & Saca el estado de la estación de \texttt{bar\_\allowbreak{}cocina} (3FN) & 6 \\
         \texttt{005-vistas} & Una vista de reporte, una de seguridad y una actualizable & 10 \\
         \texttt{006-historico} & Tabla para archivar comandas de eventos viejos & 10 \\
         \texttt{007-auditoria} & Bitácora de cambios con un disparador & 11 \\
-        \texttt{008-procedimientos} & \texttt{registrar\_pago} y \texttt{cerrar\_evento} & 11 \\
+        \texttt{008-\allowbreak{}procedimientos} & \texttt{registrar\_\allowbreak{}pago} y \texttt{cerrar\_\allowbreak{}evento} & 11 \\
         \texttt{099-permisos} & Roles de la aplicación, de consulta y de administración & 4 \\
-        \texttt{100-permisos-procedimientos} & La aplicación cobra por el procedimiento, no por la tabla & 11 \\
+        \texttt{100-\allowbreak{}permisos-\allowbreak{}procedimientos} & La aplicación cobra por el procedimiento, no por la tabla & 11 \\
         \bottomrule
     \end{tabularx}
     \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
@@ -102,7 +102,7 @@ Revisar antes de integrar nos ayudó a encontrar errores, a proteger la rama pri
 
 El gestor corre en un contenedor de Docker. Un contenedor empaqueta una aplicación con todo lo que necesita y la aísla del sistema, así que se comporta igual en cualquier equipo \parencite{docker_what_is_container}. Eso resolvió un problema muy común al trabajar en equipo: que la base funcione en la computadora de uno y en la del otro no, por una versión o una configuración distinta.
 
-Todos los contenedores usan la misma imagen, \texttt{postgres:16.4-alpine}, con UTF-8 y la zona horaria \texttt{America/Mexico\_City}. Lo que cambia es para qué sirve cada uno, como se ve en la Tabla~\ref{tab:entorno}.
+Todos los contenedores usan la misma imagen, \texttt{postgres:16.4-\allowbreak{}alpine}, con UTF-8 y la zona horaria \texttt{America/\allowbreak{}Mexico\_\allowbreak{}City}. Lo que cambia es para qué sirve cada uno, como se ve en la Tabla~\ref{tab:entorno}.
 
 \begin{table}[H]
     \centering
@@ -116,9 +116,9 @@ Todos los contenedores usan la misma imagen, \texttt{postgres:16.4-alpine}, con 
         \toprule
         \textbf{Archivo} & \textbf{Contenedor} & \textbf{Para qué} \\
         \midrule
-        \texttt{entorno/compose.yml} & \texttt{practica1-postgres} & El entorno de desarrollo desde la Práctica~1, en el puerto 5432, con el volumen \texttt{practica1-pgdata} \\
-        \texttt{entorno/practica6-8/} & \texttt{comandas-p68-db} & Arma la base normalizada y corre las trece consultas del álgebra con un solo comando \\
-        \texttt{entorno/practica9-12/} & \texttt{comandas-p912-db} & Arma la base con todas las migraciones, carga la universidad y corre las consultas y las pruebas de las Prácticas~9 a~12 \\
+        \texttt{entorno/\allowbreak{}compose\allowbreak{}.yml} & \texttt{practica1-\allowbreak{}postgres} & El entorno de desarrollo desde la Práctica~1, en el puerto 5432, con el volumen \texttt{practica1-\allowbreak{}pgdata} \\
+        \texttt{entorno/\allowbreak{}practica6-\allowbreak{}8/} & \texttt{comandas-\allowbreak{}p68-\allowbreak{}db} & Arma la base normalizada y corre las trece consultas del álgebra con un solo comando \\
+        \texttt{entorno/\allowbreak{}practica9-\allowbreak{}12/} & \texttt{comandas-\allowbreak{}p912-\allowbreak{}db} & Arma la base con todas las migraciones, carga la universidad y corre las consultas y las pruebas de las Prácticas~9 a~12 \\
         Servidor de la demo & \texttt{comandas-db} & La base de la demo en nuestro servidor, que se reinicia sola cada noche (Capítulo~\ref{sec:sistema-demo}) \\
         \bottomrule
     \end{tabularx}
