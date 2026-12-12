@@ -1,0 +1,394 @@
+# Resultados de las consultas individuales de Samy
+# Fecha: 2026-12-11
+# Base: clon limpio de main en 60d346d; PostgreSQL 16.4
+# Consulta ejecutada con psql -X -v ON_ERROR_STOP=1 contra comandas-p912-db.
+# Resultado del proceso: PSQL_EXIT=0
+---
+--- 01-propinas-sobre-promedio ---
+ numero_evento | tipo_evento | pagos_sobre_promedio | promedio_de_los_pagos_filtrados 
+---------------+-------------+----------------------+---------------------------------
+             1 | XV años     |                   19 |                           40.09
+            48 | Graduación  |                   19 |                           38.38
+           186 | XV años     |                   19 |                           30.22
+            27 | Empresarial |                   18 |                           36.32
+            19 | Boda        |                   17 |                           32.39
+            30 | Empresarial |                   17 |                           38.17
+            56 | Bautizo     |                   17 |                           49.06
+            58 | Baile       |                   17 |                           41.83
+            75 | Bautizo     |                   17 |                           26.33
+           171 | Empresarial |                   17 |                           48.71
+            60 | Bautizo     |                   16 |                           36.69
+            88 | Cumpleaños  |                   16 |                           36.30
+           138 | Graduación  |                   16 |                           29.63
+           151 | Cumpleaños  |                   16 |                           23.93
+           156 | Posada      |                   16 |                           38.72
+           176 | Posada      |                   16 |                           39.54
+           220 | Posada      |                   16 |                           41.78
+            42 | Bautizo     |                   15 |                           26.72
+            46 | Posada      |                   15 |                           33.78
+            50 | Graduación  |                   15 |                           30.77
+            59 | Bautizo     |                   15 |                           37.36
+            62 | Cumpleaños  |                   15 |                           32.06
+            66 | Empresarial |                   15 |                           49.63
+           130 | Boda        |                   15 |                           42.82
+           141 | Posada      |                   15 |                           38.57
+           160 | XV años     |                   15 |                           34.65
+           167 | Bautizo     |                   15 |                           41.82
+           215 | Empresarial |                   15 |                           37.85
+             5 | Baile       |                   14 |                           40.03
+            10 | Posada      |                   14 |                           39.91
+            23 | Bautizo     |                   14 |                           38.80
+           108 | Posada      |                   14 |                           31.12
+           120 | Boda        |                   14 |                           43.27
+           122 | Baile       |                   14 |                           38.22
+           129 | Posada      |                   14 |                           40.70
+           139 | Graduación  |                   14 |                           43.92
+           142 | Empresarial |                   14 |                           43.53
+           154 | Bautizo     |                   14 |                           35.61
+           193 | Cumpleaños  |                   14 |                           36.40
+            22 | Empresarial |                   13 |                           47.19
+            32 | Boda        |                   13 |                           36.47
+            37 | Bautizo     |                   13 |                           41.14
+            82 | Baile       |                   13 |                           32.45
+            90 | Boda        |                   13 |                           44.05
+           100 | Baile       |                   13 |                           33.39
+           110 | Baile       |                   13 |                           44.64
+           192 | Graduación  |                   13 |                           37.95
+           196 | XV años     |                   13 |                           39.70
+           207 | Boda        |                   13 |                           32.29
+           219 | Graduación  |                   13 |                           44.14
+             4 | Cumpleaños  |                   12 |                           44.95
+            25 | Cumpleaños  |                   12 |                           46.76
+            63 | Empresarial |                   12 |                           44.66
+            68 | Empresarial |                   12 |                           34.76
+            93 | Baile       |                   12 |                           37.29
+           109 | Boda        |                   12 |                           43.79
+           112 | Bautizo     |                   12 |                           46.75
+           127 | XV años     |                   12 |                           44.03
+           134 | XV años     |                   12 |                           31.54
+           157 | Posada      |                   12 |                           36.76
+           161 | Empresarial |                   12 |                           42.32
+           195 | Empresarial |                   12 |                           38.62
+           197 | Bautizo     |                   12 |                           29.22
+           201 | XV años     |                   12 |                           37.67
+           212 | Empresarial |                   12 |                           42.73
+           227 | Graduación  |                   12 |                           42.16
+            35 | Boda        |                   11 |                           39.19
+           123 | Empresarial |                   11 |                           42.47
+           137 | Graduación  |                   11 |                           43.93
+           150 | Graduación  |                   11 |                           26.44
+           213 | Empresarial |                   11 |                           37.02
+           214 | Bautizo     |                   11 |                           42.81
+             2 | XV años     |                   10 |                           36.10
+            11 | Boda        |                   10 |                           38.28
+            14 | XV años     |                   10 |                           39.43
+            31 | Posada      |                   10 |                           44.51
+            40 | Bautizo     |                   10 |                           30.91
+            61 | Bautizo     |                   10 |                           35.50
+            80 | Posada      |                   10 |                           36.37
+           102 | Boda        |                   10 |                           33.73
+           165 | Graduación  |                   10 |                           48.24
+           185 | Bautizo     |                   10 |                           42.98
+           188 | Empresarial |                   10 |                           41.54
+           194 | Posada      |                   10 |                           32.12
+           198 | XV años     |                   10 |                           34.20
+           200 | Baile       |                   10 |                           32.72
+           203 | Baile       |                   10 |                           49.37
+           206 | Cumpleaños  |                   10 |                           36.90
+           211 | XV años     |                   10 |                           42.12
+           218 | Posada      |                   10 |                           44.29
+           225 | Empresarial |                   10 |                           36.04
+           228 | Posada      |                   10 |                           36.98
+           230 | Boda        |                   10 |                           48.50
+             3 | Posada      |                    9 |                           53.88
+             8 | XV años     |                    9 |                           31.35
+            24 | Empresarial |                    9 |                           43.89
+            36 | Graduación  |                    9 |                           31.62
+            47 | Bautizo     |                    9 |                           45.87
+            51 | Empresarial |                    9 |                           35.98
+            67 | Posada      |                    9 |                           45.33
+            76 | Bautizo     |                    9 |                           44.67
+           105 | Bautizo     |                    9 |                           49.76
+           106 | Empresarial |                    9 |                           41.74
+           124 | Posada      |                    9 |                           32.18
+           128 | Baile       |                    9 |                           36.71
+           144 | Cumpleaños  |                    9 |                           33.94
+           168 | Baile       |                    9 |                           29.42
+           169 | Bautizo     |                    9 |                           35.91
+           172 | XV años     |                    9 |                           36.57
+            13 | Posada      |                    8 |                           32.90
+            15 | Graduación  |                    8 |                           28.08
+            69 | Graduación  |                    8 |                           40.55
+            84 | XV años     |                    8 |                           41.06
+            91 | Cumpleaños  |                    8 |                           25.82
+            96 | Bautizo     |                    8 |                           41.67
+           101 | Cumpleaños  |                    8 |                           32.06
+           111 | Bautizo     |                    8 |                           39.78
+           117 | Baile       |                    8 |                           36.83
+           126 | XV años     |                    8 |                           37.62
+           145 | Baile       |                    8 |                           35.08
+           155 | Bautizo     |                    8 |                           31.51
+           184 | Baile       |                    8 |                           43.42
+           216 | Posada      |                    8 |                           37.98
+            12 | Graduación  |                    7 |                           33.36
+            33 | Boda        |                    7 |                           29.79
+            49 | Posada      |                    7 |                           26.79
+            52 | Bautizo     |                    7 |                           40.31
+            54 | Cumpleaños  |                    7 |                           37.11
+            79 | XV años     |                    7 |                           38.51
+            95 | Cumpleaños  |                    7 |                           32.48
+           107 | Cumpleaños  |                    7 |                           45.71
+           125 | Posada      |                    7 |                           36.42
+           133 | Posada      |                    7 |                           40.70
+           162 | Cumpleaños  |                    7 |                           34.99
+           178 | Graduación  |                    7 |                           30.64
+           189 | Empresarial |                    7 |                           40.08
+           202 | XV años     |                    7 |                           38.61
+           204 | Graduación  |                    7 |                           50.26
+           217 | Posada      |                    7 |                           41.46
+             9 | Baile       |                    6 |                           55.84
+            16 | Graduación  |                    6 |                           42.85
+            20 | XV años     |                    6 |                           47.18
+            26 | Baile       |                    6 |                           53.92
+            34 | Baile       |                    6 |                           42.53
+            73 | Baile       |                    6 |                           35.90
+            74 | Bautizo     |                    6 |                           48.78
+            99 | Posada      |                    6 |                           40.25
+           121 | Graduación  |                    6 |                           41.13
+           140 | XV años     |                    6 |                           29.04
+           147 | Posada      |                    6 |                           39.03
+           152 | Baile       |                    6 |                           23.20
+           164 | Bautizo     |                    6 |                           35.71
+           180 | Graduación  |                    6 |                           28.51
+           182 | Baile       |                    6 |                           35.46
+           183 | Cumpleaños  |                    6 |                           43.74
+           209 | Graduación  |                    6 |                           39.12
+           226 | Baile       |                    6 |                           39.71
+           229 | Empresarial |                    6 |                           30.44
+             6 | Boda        |                    5 |                           31.78
+            17 | Boda        |                    5 |                           44.72
+            41 | Baile       |                    5 |                           32.51
+            44 | Cumpleaños  |                    5 |                           48.68
+            71 | Posada      |                    5 |                           32.62
+            72 | Graduación  |                    5 |                           34.10
+            81 | Bautizo     |                    5 |                           29.94
+            85 | Posada      |                    5 |                           39.72
+            86 | Cumpleaños  |                    5 |                           41.58
+            89 | XV años     |                    5 |                           48.04
+            97 | Boda        |                    5 |                           52.21
+           113 | Posada      |                    5 |                           35.49
+           115 | Boda        |                    5 |                           40.83
+           146 | Posada      |                    5 |                           33.95
+           153 | Bautizo     |                    5 |                           41.76
+           158 | Empresarial |                    5 |                           31.92
+           159 | Baile       |                    5 |                           26.52
+           174 | Boda        |                    5 |                           50.46
+           190 | Graduación  |                    5 |                           35.14
+           223 | Bautizo     |                    5 |                           36.43
+            18 | XV años     |                    4 |                           27.11
+            29 | Baile       |                    4 |                           38.57
+            53 | Boda        |                    4 |                           32.93
+            57 | Graduación  |                    4 |                           31.77
+            70 | Boda        |                    4 |                           39.81
+            78 | Posada      |                    4 |                           48.49
+            87 | Cumpleaños  |                    4 |                           45.06
+            94 | Bautizo     |                    4 |                           27.15
+           103 | Empresarial |                    4 |                           29.58
+           114 | Empresarial |                    4 |                           28.99
+           116 | Cumpleaños  |                    4 |                           35.24
+           136 | Bautizo     |                    4 |                           37.04
+           143 | XV años     |                    4 |                           33.83
+           148 | Empresarial |                    4 |                           25.50
+           166 | Bautizo     |                    4 |                           38.06
+           170 | Cumpleaños  |                    4 |                           54.30
+           175 | Graduación  |                    4 |                           54.51
+           179 | Posada      |                    4 |                           37.71
+           181 | XV años     |                    4 |                           57.21
+           208 | Cumpleaños  |                    4 |                           59.68
+           221 | Posada      |                    4 |                           40.02
+           224 | Bautizo     |                    4 |                           36.49
+             7 | Posada      |                    3 |                           49.67
+            39 | Baile       |                    3 |                           38.67
+            45 | Cumpleaños  |                    3 |                           32.59
+            98 | XV años     |                    3 |                           47.68
+           104 | Empresarial |                    3 |                           45.99
+           118 | XV años     |                    3 |                           32.94
+           119 | Bautizo     |                    3 |                           19.33
+           132 | Cumpleaños  |                    3 |                           45.80
+           163 | Graduación  |                    3 |                           20.03
+           187 | Empresarial |                    3 |                           37.50
+           191 | Boda        |                    3 |                           22.57
+           222 | Cumpleaños  |                    3 |                           23.76
+            28 | Graduación  |                    2 |                           57.88
+            64 | XV años     |                    2 |                           31.68
+            65 | Bautizo     |                    2 |                           32.97
+            77 | XV años     |                    2 |                           32.53
+           135 | Boda        |                    2 |                           32.88
+           149 | Cumpleaños  |                    2 |                           38.02
+           173 | Boda        |                    2 |                           56.83
+           177 | Empresarial |                    2 |                           63.70
+           205 | Cumpleaños  |                    2 |                           29.55
+            43 | Boda        |                    1 |                           56.00
+            55 | Boda        |                    1 |                           77.35
+            92 | Cumpleaños  |                    1 |                           29.10
+(224 rows)
+
+--- 02-ventas-por-mes-y-categoria ---
+ anio | mes | categoria | comandas | importe_vendido 
+------+-----+-----------+----------+-----------------
+ 2023 |   1 | bebidas   |      597 |        38435.00
+ 2023 |   1 | alimentos |      380 |        26070.00
+ 2023 |   1 | dulceria  |       77 |         2100.00
+ 2023 |   2 | bebidas   |      402 |        24565.00
+ 2023 |   2 | alimentos |      260 |        17690.00
+ 2023 |   2 | dulceria  |       55 |         1560.00
+ 2023 |   3 | bebidas   |      515 |        33455.00
+ 2023 |   3 | alimentos |      337 |        22610.00
+ 2023 |   3 | dulceria  |       77 |         1990.00
+ 2023 |   4 | bebidas   |      422 |        25525.00
+ 2023 |   4 | alimentos |      252 |        17430.00
+ 2023 |   4 | dulceria  |       65 |         1710.00
+ 2023 |   5 | bebidas   |      415 |        26430.00
+ 2023 |   5 | alimentos |      245 |        15880.00
+ 2023 |   5 | dulceria  |       52 |         1405.00
+ 2023 |   6 | bebidas   |      444 |        28765.00
+ 2023 |   6 | alimentos |      283 |        19440.00
+ 2023 |   6 | dulceria  |       74 |         2010.00
+ 2023 |   7 | bebidas   |      520 |        32880.00
+ 2023 |   7 | alimentos |      336 |        23470.00
+ 2023 |   7 | dulceria  |       72 |         1870.00
+ 2023 |   8 | bebidas   |      361 |        22985.00
+ 2023 |   8 | alimentos |      222 |        14135.00
+ 2023 |   8 | dulceria  |       53 |         1405.00
+ 2023 |   9 | bebidas   |      280 |        18720.00
+ 2023 |   9 | alimentos |      249 |        16230.00
+ 2023 |   9 | dulceria  |       56 |         1355.00
+ 2023 |  10 | bebidas   |      404 |        26505.00
+ 2023 |  10 | alimentos |      317 |        21590.00
+ 2023 |  10 | dulceria  |       69 |         1865.00
+ 2023 |  11 | bebidas   |      545 |        34920.00
+ 2023 |  11 | alimentos |      296 |        19680.00
+ 2023 |  11 | dulceria  |       72 |         1780.00
+ 2023 |  12 | bebidas   |      746 |        48840.00
+ 2023 |  12 | alimentos |      400 |        27070.00
+ 2023 |  12 | dulceria  |      113 |         3020.00
+ 2024 |   1 | bebidas   |      412 |        26030.00
+ 2024 |   1 | alimentos |      263 |        17500.00
+ 2024 |   1 | dulceria  |       61 |         1665.00
+ 2024 |   2 | bebidas   |      459 |        28875.00
+ 2024 |   2 | alimentos |      289 |        19640.00
+ 2024 |   2 | dulceria  |       62 |         1635.00
+ 2024 |   3 | bebidas   |      421 |        28330.00
+ 2024 |   3 | alimentos |      291 |        19565.00
+ 2024 |   3 | dulceria  |       72 |         1785.00
+ 2024 |   4 | bebidas   |      323 |        20965.00
+ 2024 |   4 | alimentos |      181 |        12820.00
+ 2024 |   4 | dulceria  |       30 |          840.00
+ 2024 |   5 | bebidas   |      449 |        29690.00
+ 2024 |   5 | alimentos |      265 |        17750.00
+ 2024 |   5 | dulceria  |       59 |         1560.00
+ 2024 |   6 | bebidas   |      463 |        29665.00
+ 2024 |   6 | alimentos |      307 |        20555.00
+ 2024 |   6 | dulceria  |       69 |         1795.00
+ 2024 |   7 | bebidas   |      290 |        18450.00
+ 2024 |   7 | alimentos |      175 |        12095.00
+ 2024 |   7 | dulceria  |       42 |         1045.00
+ 2024 |   8 | bebidas   |      471 |        30360.00
+ 2024 |   8 | alimentos |      296 |        20295.00
+ 2024 |   8 | dulceria  |       58 |         1475.00
+ 2024 |   9 | bebidas   |      391 |        25550.00
+ 2024 |   9 | alimentos |      213 |        13540.00
+ 2024 |   9 | dulceria  |       46 |         1325.00
+ 2024 |  10 | bebidas   |      637 |        41390.00
+ 2024 |  10 | alimentos |      368 |        24270.00
+ 2024 |  10 | dulceria  |       86 |         2205.00
+ 2024 |  11 | bebidas   |      312 |        20355.00
+ 2024 |  11 | alimentos |      190 |        12940.00
+ 2024 |  11 | dulceria  |       46 |         1125.00
+ 2024 |  12 | bebidas   |      345 |        21255.00
+ 2024 |  12 | alimentos |      184 |        12285.00
+ 2024 |  12 | dulceria  |       41 |         1030.00
+ 2025 |   1 | bebidas   |      463 |        28585.00
+ 2025 |   1 | alimentos |      328 |        21390.00
+ 2025 |   1 | dulceria  |       62 |         1540.00
+ 2025 |   2 | bebidas   |      638 |        41000.00
+ 2025 |   2 | alimentos |      436 |        28495.00
+ 2025 |   2 | dulceria  |       92 |         2575.00
+ 2025 |   3 | bebidas   |      271 |        16235.00
+ 2025 |   3 | alimentos |      176 |        11335.00
+ 2025 |   3 | dulceria  |       30 |          775.00
+ 2025 |   4 | bebidas   |      468 |        30060.00
+ 2025 |   4 | alimentos |      288 |        18665.00
+ 2025 |   4 | dulceria  |       72 |         1670.00
+ 2025 |   5 | bebidas   |      579 |        37545.00
+ 2025 |   5 | alimentos |      338 |        21900.00
+ 2025 |   5 | dulceria  |       70 |         1755.00
+ 2025 |   6 | bebidas   |      304 |        19300.00
+ 2025 |   6 | alimentos |      177 |        11360.00
+ 2025 |   6 | dulceria  |       48 |         1305.00
+ 2025 |   7 | bebidas   |      451 |        29250.00
+ 2025 |   7 | alimentos |      291 |        19270.00
+ 2025 |   7 | dulceria  |       70 |         1950.00
+ 2025 |   8 | bebidas   |      516 |        32605.00
+ 2025 |   8 | alimentos |      316 |        21555.00
+ 2025 |   8 | dulceria  |       58 |         1560.00
+ 2025 |   9 | bebidas   |      383 |        24125.00
+ 2025 |   9 | alimentos |      240 |        16660.00
+ 2025 |   9 | dulceria  |       57 |         1510.00
+ 2025 |  10 | bebidas   |      398 |        25225.00
+ 2025 |  10 | alimentos |      216 |        15135.00
+ 2025 |  10 | dulceria  |       51 |         1430.00
+ 2025 |  11 | bebidas   |      401 |        25480.00
+ 2025 |  11 | alimentos |      271 |        18335.00
+ 2025 |  11 | dulceria  |       41 |         1055.00
+ 2025 |  12 | bebidas   |      374 |        24515.00
+ 2025 |  12 | alimentos |      226 |        15105.00
+ 2025 |  12 | dulceria  |       51 |         1330.00
+ 2026 |   1 | bebidas   |      439 |        28715.00
+ 2026 |   1 | alimentos |      291 |        20145.00
+ 2026 |   1 | dulceria  |       68 |         1795.00
+ 2026 |   2 | bebidas   |      506 |        31630.00
+ 2026 |   2 | alimentos |      302 |        19960.00
+ 2026 |   2 | dulceria  |       56 |         1460.00
+ 2026 |   3 | bebidas   |      445 |        27960.00
+ 2026 |   3 | alimentos |      302 |        20190.00
+ 2026 |   3 | dulceria  |       56 |         1410.00
+ 2026 |   4 | bebidas   |      462 |        28755.00
+ 2026 |   4 | alimentos |      247 |        17070.00
+ 2026 |   4 | dulceria  |       46 |         1315.00
+ 2026 |   5 | bebidas   |      453 |        30280.00
+ 2026 |   5 | alimentos |      284 |        18805.00
+ 2026 |   5 | dulceria  |       50 |         1255.00
+ 2026 |   6 | bebidas   |      390 |        24790.00
+ 2026 |   6 | alimentos |      230 |        15820.00
+ 2026 |   6 | dulceria  |       56 |         1370.00
+ 2026 |   7 | bebidas   |      632 |        40795.00
+ 2026 |   7 | alimentos |      401 |        26805.00
+ 2026 |   7 | dulceria  |       82 |         2050.00
+ 2026 |   8 | bebidas   |      644 |        40105.00
+ 2026 |   8 | alimentos |      342 |        23030.00
+ 2026 |   8 | dulceria  |       78 |         1935.00
+ 2026 |   9 | bebidas   |      263 |        16405.00
+ 2026 |   9 | alimentos |      153 |        10655.00
+ 2026 |   9 | dulceria  |       34 |          855.00
+ 2026 |  10 | bebidas   |      499 |        31950.00
+ 2026 |  10 | alimentos |      343 |        22850.00
+ 2026 |  10 | dulceria  |       85 |         2370.00
+ 2026 |  11 | bebidas   |      104 |         6255.00
+ 2026 |  11 | alimentos |       50 |         3335.00
+ 2026 |  11 | dulceria  |       16 |          435.00
+(141 rows)
+
+--- 03-productos-mas-pedidos-por-categoria ---
+ categoria |           nombre           | veces_pedido | importe_vendido | puesto 
+-----------+----------------------------+--------------+-----------------+--------
+ alimentos | Choripán                   |          224 |        11200.00 |      1
+ alimentos | Torta de bistec            |          224 |        11200.00 |      1
+ alimentos | Sincronizadas, media orden |          218 |         5450.00 |      3
+ bebidas   | Modelo Especial            |          346 |        13840.00 |      1
+ bebidas   | Caguama León preparada     |          330 |        33000.00 |      2
+ bebidas   | Squirt de 3 L al tiempo    |          330 |        33000.00 |      2
+ dulceria  | Papas con limón            |          223 |         6690.00 |      1
+ dulceria  | Churritos naturales        |          213 |         5325.00 |      2
+ dulceria  | Papas con queso            |          206 |         6180.00 |      3
+(9 rows)

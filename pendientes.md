@@ -1,6 +1,6 @@
 # Pendientes del proyecto
 
-**Actualizado:** 11-Diciembre-2026, en la tarde: rama `practica6-8` al día, cambio de la Práctica 3 subido y dos versiones del trabajo individual de Adrian
+**Actualizado:** 11-Diciembre-2026, después de fusionar el #52, verificar el contenedor 9–12 en un clon limpio y documentar el trabajo individual de Samy
 
 | | |
 | :-- | :-- |
@@ -25,8 +25,10 @@
 | Prácticas 4 y 5 en el proyecto asignado | ◐ | Samy | Restricciones de dominio, auditorías y `integridad-almacen.md` |
 | Prácticas 6, 7 y 8 · proyecto asignado | ◐ | Samy | Prueba en un clon limpio, su trabajo individual y la desnormalización aterrizada en Comandas |
 | Prácticas 9 a 12 · proyecto asignado | ✘ | Samy | El ejercicio 3.4 |
-| Trabajo por integrante de las 6-8 | ◐ | Los dos | El de Samy está listo. El de Adrian tiene dos versiones: una en el PR #51 (`practica6-8-integrantes`) y otra en `practica6-8`. Hay que quedarse con una |
-| PR de `practica6-8` | ✘ | Adrian | La rama tiene el trabajo de Samy, la prueba del contenedor, la comparación de F con otro equipo y la exposición del primer parcial, pero no tiene PR abierto |
+| Trabajo individual de las 9–12 · proyecto propio | ✔ | Samy | Tres consultas propias, una correlacionada, y explicación de `tg_producto_auditoria` en [`docs/practica9-12/integrantes/Hernandez_Barrios_Samuel_Rodrigo.md`](<docs/practica9-12/integrantes/Hernandez_Barrios_Samuel_Rodrigo.md>) |
+| Prueba del contenedor 9–12 en clon limpio | ✔ | Samy | Commit `60d346d`, seis pruebas aprobadas; captura y salida en `evidencias/practica9-12/5-clon-limpio.*` |
+| Trabajo por integrante de las 6–8 | ✔ | Los dos | Ambos archivos quedaron en `main` al fusionarse el PR #52 |
+| PR de `practica6-8` | ✔ | Los dos | Fusionado en `main` como [#52](https://github.com/Actronix09/BD-Sistema-de-Comandas/pull/52) |
 | Presentación | ✔ | Los dos | En [`docs/exposicion/Exposicion-final.pdf`](docs/exposicion/Exposicion-final.pdf) |
 | Exposición | ◐ | Los dos | Confirmar qué pide la final y ensayar |
 
@@ -36,13 +38,14 @@
 
 | Qué | Dónde |
 | :-- | :-- |
-| PR #47, #48 y #49 aprobados por Samy y fusionados en `main` | [Pull Requests cerrados](https://github.com/Actronix09/BD-Sistema-de-Comandas/pulls?q=is%3Apr+is%3Aclosed) |
+| PR #47, #48, #49 y #52 fusionados en `main` | [Pull Requests cerrados](https://github.com/Actronix09/BD-Sistema-de-Comandas/pulls?q=is%3Apr+is%3Aclosed) |
 | PR que pasa (#49) y PR que falla (#50), con sus capturas | `evidencias/practica9-12/5-*.png` |
 | Landing con el título «Proyecto final» y el proyecto asignado en fuentes alternas | `web/index.html` |
 | Bloque del proyecto asignado y «Cambios en el equipo» en el README | `README.md` |
 | Filas del proyecto asignado de las 6-8 ligadas al trabajo de Samy | `README.md`, tabla de las Prácticas 6, 7 y 8 |
 | Trabajo individual de Adrian: tres consultas de Comandas comprobadas en RelaX y PostgreSQL, y la descomposición de `bar_cocina` | [`docs/practica6-8/integrantes/Damas_Garnica_Adrian.md`](<docs/practica6-8/integrantes/Damas_Garnica_Adrian.md>) |
 | Trabajo individual de Samy y prueba limpia del contenedor de Comandas | [`docs/practica6-8/integrantes/Hernandez_Barrios_Samuel_Rodrigo.md`](<docs/practica6-8/integrantes/Hernandez_Barrios_Samuel_Rodrigo.md>) y [`entorno/practica6-8/README.md`](<entorno/practica6-8/README.md#verification-on-a-clean-clone>) |
+| Trabajo individual 9–12 y clon limpio del contenedor 9–12 | [`docs/practica9-12/integrantes/Hernandez_Barrios_Samuel_Rodrigo.md`](<docs/practica9-12/integrantes/Hernandez_Barrios_Samuel_Rodrigo.md>), [`entorno/practica9-12/README.md`](<entorno/practica9-12/README.md#verification-on-a-clean-clone>) y `evidencias/practica9-12/5-clon-limpio.*` |
 | Versión estática de los tres tableros, con su README y la sección de prácticas | [fuentes alternas](https://github.com/Actronix09/fuentes-alternas) |
 | Presentación final: diagramas al día, normalización, arquitectura, demo, fuentes alternas y artículos | [`docs/exposicion/Exposicion-final.pdf`](docs/exposicion/Exposicion-final.pdf) y Canva, `EXPO_BD` |
 
