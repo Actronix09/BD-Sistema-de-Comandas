@@ -23,7 +23,7 @@
 | Proyecto asignado en el README y la landing | ✔ | Samy | Ya apuntan a fuentes alternas y su versión publicada |
 | GitHub Pages de fuentes alternas | ✔ | Adrian | Publicado |
 | Prácticas 4 y 5 en el proyecto asignado | ◐ | Samy | Restricciones de dominio, auditorías y `integridad-almacen.md` |
-| Prácticas 6, 7 y 8 · proyecto asignado | ◐ | Samy | Prueba en un clon limpio, su trabajo individual y la desnormalización aterrizada en Comandas |
+| Prácticas 6, 7 y 8 · proyecto asignado | ◐ | Samy y Adrian | Samy ya subió su trabajo individual, la desnormalización en Comandas y `integridad-almacen.md`. Falta la prueba en un clon limpio, que la corre **Adrian** (el otro integrante) y anota con fecha y commit |
 | Prácticas 9 a 12 · proyecto asignado | ✘ | Samy | El ejercicio 3.4 |
 | Trabajo por integrante de las 6-8 | ◐ | Los dos | El de Samy está listo. El de Adrian tiene dos versiones: una en el PR #51 (`practica6-8-integrantes`) y otra en `practica6-8`. Hay que quedarse con una |
 | PR de `practica6-8` | ✘ | Adrian | La rama tiene el trabajo de Samy, la prueba del contenedor, la comparación de F con otro equipo y la exposición del primer parcial, pero no tiene PR abierto |
@@ -85,7 +85,7 @@
 | 1.4 Cuándo desnormalizar y qué vigilar **en el sistema de comandas** | ◐ | Habla de desnormalizar en general |
 | 2.3 Tres consultas en álgebra con árbol y SQL | ✔ | `consultas-sistema.md` |
 | Contenedor con un solo comando | ✔ | `docker compose up -d --build` en `sismos-usgs/` |
-| Prueba en un clon limpio por el otro integrante, con fecha y commit | ✘ | |
+| Prueba en un clon limpio por el otro integrante (Adrian), con fecha y commit | ✘ | Samuel ya probó el contenedor de Comandas; este lo prueba Adrian |
 | Individual: tres consultas en RelaX | ◐ | `consultas-individuales.md`; falta pasarlo a `integrantes/<Nombre>.md` firmado |
 | Individual: explicar una descomposición | ✘ | |
 
