@@ -56,6 +56,7 @@ Cada práctica tiene su sección abajo, con una tabla que enlaza a sus documento
 - [Prácticas 9, 10, 11 y 12. Cálculo, vistas, consultas, pruebas y flujo de integración](#prácticas-9-10-11-y-12-cálculo-vistas-consultas-pruebas-y-flujo-de-integración)
 - [Documento de desarrollo](#documento-de-desarrollo)
 - [Exposiciones](#exposiciones)
+- [Enunciados](#enunciados)
 - [Diagramas](#diagramas)
 - [Datos](#datos)
 
@@ -360,7 +361,7 @@ El reporte del proyecto se encuentra en:
 
 **[Proyecto BD.pdf](<docs/LaTeX/Proyecto BD.pdf>)** (fuente LaTeX en [docs/LaTeX](<docs/LaTeX>))
 
-Recopila de manera formal el desarrollo de las prácticas 1 a 5. Los documentos de la Práctica 1 están en Markdown: [Introducción](<docs/practica1/Introduccion.md>), [Marco Teórico](<docs/practica1/MarcoTeorico.md>) y [Caso de Estudio](<docs/practica1/CasoDeEstudio.md>), y la entrevista completa en [Entrevista con el Cliente](<docs/practica1/Entrevista.md>). El PDF original de la Práctica 1 se conserva en el [historial del repositorio](https://github.com/Actronix09/BD-Sistema-de-Comandas/blob/676a8ce75e86d5d341c4220d39607c6e51b79997/docs/LaTeX/Practica%201.pdf).
+Reúne todo el desarrollo, de la Práctica 1 a la 12, más el sistema y su demo publicada, con los esquemas, las capturas y las evidencias de cada práctica. Los documentos de la Práctica 1 están en Markdown: [Introducción](<docs/practica1/Introduccion.md>), [Marco Teórico](<docs/practica1/MarcoTeorico.md>) y [Caso de Estudio](<docs/practica1/CasoDeEstudio.md>), y la entrevista completa en [Entrevista con el Cliente](<docs/practica1/Entrevista.md>). El PDF original de la Práctica 1 se conserva en el [historial del repositorio](https://github.com/Actronix09/BD-Sistema-de-Comandas/blob/676a8ce75e86d5d341c4220d39607c6e51b79997/docs/LaTeX/Practica%201.pdf).
 
 1. Introducción
 2. Marco teórico
@@ -371,7 +372,13 @@ Recopila de manera formal el desarrollo de las prácticas 1 a 5. Los documentos 
 7. Implementación
 8. Población de la base de datos
 9. Integridad referencial y manipulación de datos
-10. Resultados y conclusiones
+10. Normalización (Práctica 6)
+11. Álgebra relacional y contenedor (Prácticas 7 y 8)
+12. Cálculo relacional, vistas y consultas (Prácticas 9 y 10)
+13. Disparadores, procedimientos y permisos (Práctica 11)
+14. Pruebas e integración continua (Práctica 12)
+15. El sistema y la demo publicada
+16. Resultados y conclusiones, con las conclusiones personales de cada integrante
 - Referencias
 - Anexo 1. Diccionario de datos
 - Anexo 2. Matriz de permisos
@@ -381,6 +388,16 @@ Recopila de manera formal el desarrollo de las prácticas 1 a 5. Los documentos 
 La presentación del primer parcial está en **[Exposicion-primer-parcial.pdf](<docs/exposicion/Exposicion-primer-parcial.pdf>)**. Son 18 diapositivas: el problema y la entrevista, la propuesta, los tres diagramas, la landing y el prototipo, el proyecto asignado de entonces (*Seismic Data Visualization System for Mexico*, con lo que nos costó levantarlo), su modelo ER, los tres artículos y un anexo con una consulta.
 
 La presentación de la exposición final (12 de diciembre) está en **[Exposicion-final.pdf](<docs/exposicion/Exposicion-final.pdf>)**. Son 16 diapositivas: el problema y la entrevista, la propuesta, los diagramas ER, EER y relacional, la normalización de `bar_cocina`, la landing, la arquitectura, la demo en línea, el proyecto asignado (fuentes alternas) y los artículos de cada integrante.
+
+## Enunciados
+
+Los enunciados de las prácticas y de los proyectos parciales, tal como los publicó el profesor, están en [`docs/enunciados/`](<docs/enunciados>):
+
+- [Prácticas 4 y 5](<docs/enunciados/Prácticas 4 y 5.md>)
+- [Prácticas 6, 7 y 8](<docs/enunciados/Prácticas 6, 7 y 8.md>)
+- [Prácticas 9, 10, 11 y 12](<docs/enunciados/Prácticas 9, 10, 11 y 12.md>)
+- [Proyecto del primer parcial](<docs/enunciados/Proyecto parcial 1.md>)
+- [Proyecto del segundo parcial](<docs/enunciados/Proyecto parcial 2.md>)
 
 ## Diagramas
 
