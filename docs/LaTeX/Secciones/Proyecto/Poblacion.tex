@@ -3,17 +3,17 @@
 \section{Población de la base de datos}
 \label{sec:poblacion}
 
-En esta sección se describe cómo se obtuvieron los datos con los que se pobló la base y el script con el que se cargan. Este trabajo corresponde a la Práctica~4, cuyo requisito era contar con al menos doscientos renglones en cada tabla principal, provenientes de una fuente documentada y cargados con un solo comando.
+En este capítulo contamos de dónde sacamos los datos para llenar la base y cómo los cargamos con un solo comando. Es la Práctica~4, que pedía al menos doscientos renglones en cada tabla principal, de una fuente documentada y con una carga repetible.
 
 \subsection{Búsqueda de una fuente de datos}
 
-Las tablas de la base se dividen en dos grupos con necesidades distintas: el catálogo, formado por los productos, los ingredientes y las recetas, requiere platillos y bebidas con las cantidades de sus ingredientes; la operación, formada por los eventos, las mesas, las cuentas, las comandas, los pagos y los anticipos, requiere pedidos registrados uno por uno, con su mesa, su mesero, su estado y su pago.
+Las tablas se dividen en dos grupos que necesitan cosas distintas. El catálogo (productos, ingredientes y recetas) pide platillos y bebidas con las cantidades de sus ingredientes. La operación (eventos, mesas, cuentas, comandas, pagos y anticipos) pide pedidos registrados uno por uno, con su mesa, su mesero, su estado y su pago.
 
-Para cada grupo se buscaron conjuntos de datos publicados en los portales de datos abiertos de la Ciudad de México y del gobierno federal, en el repositorio DataMX y en buscadores generales, con términos como \textit{comandas}, \textit{recetas}, \textit{restaurantes} y \textit{banquetes}. Para la operación no se encontró ningún conjunto con pedidos de un salón de eventos: los resultados eran directorios de negocios, estadísticas agregadas o conjuntos de pedidos declarados como ficticios por sus propios autores. El resultado es razonable, porque los pedidos son datos internos de cada negocio y contienen información de sus clientes y empleados. Para el catálogo, el único conjunto que ofrecía recetas con cantidades y una licencia que permite su uso fue la base de datos de alimentos y nutrientes del Departamento de Agricultura de los Estados Unidos \parencite{usda_fndds}, publicada en el dominio público.
+Para ambos grupos buscamos en los portales de datos abiertos de la Ciudad de México y del gobierno federal, en DataMX y en buscadores generales, con términos como \textit{comandas}, \textit{recetas}, \textit{restaurantes} y \textit{banquetes}. De la operación de un salón no encontramos nada: había directorios de negocios, estadísticas agregadas y conjuntos de pedidos que sus propios autores declaraban ficticios. Nos pareció lógico, porque los pedidos son información interna de cada negocio y traen datos de clientes y empleados. Para el catálogo, lo único con recetas, cantidades y una licencia que permite usarlas fue la base de alimentos y nutrientes del Departamento de Agricultura de los Estados Unidos \parencite{usda_fndds}, de dominio público.
 
 \subsection{Fuente elegida}
 
-Siguiendo el orden que pide la práctica, los datos se buscaron primero en el propio caso de estudio. El salón de eventos permitió publicar su menú vigente \parencite{menu_salon}, pero no cuenta con recetas fijas ni con registros de pedidos que compartir. Por ello, cada tabla se pobló con la mejor fuente disponible, como se resume en la Tabla~\ref{tab:fuentes}.
+La práctica pide buscar primero en el propio caso de estudio. El salón nos permitió publicar su menú vigente \parencite{menu_salon}, pero no tiene recetas fijas ni registros de pedidos que compartir. Así que poblamos cada tabla con la mejor fuente que había, como resume la Tabla~\ref{tab:fuentes}.
 
 \begin{table}[H]
     \centering
@@ -40,21 +40,21 @@ Siguiendo el orden que pide la práctica, los datos se buscaron primero en el pr
 
 \subsubsection{Menú del salón}
 
-El menú se obtuvo en dos fotografías, que se transcribieron a mano porque no son datos estructurados. Antes de publicarlas se taparon el nombre, el logotipo y los datos de contacto del salón, cuya identidad se omite a petición del equipo. La transcripción requirió varias decisiones: los renglones que agrupaban varias opciones, como unos tacos de distintos guisos, se convirtieron en un producto principal con una variante por opción; los extras con costo adicional se registraron como variantes con el precio ya sumado; y los precios que el menú no indicaba, como los de las medias órdenes, los confirmó un integrante del equipo que trabajó en el salón. Ningún dato del menú corresponde a una persona.
+El menú llegó en dos fotografías y lo transcribimos a mano, porque no son datos estructurados. Antes de publicarlas tapamos el nombre, el logotipo y los datos de contacto del salón: su identidad se omite a petición del equipo. Al transcribir tomamos tres decisiones. Un renglón que agrupa varias opciones, como unos tacos de distintos guisos, pasó a ser un producto principal con una variante por opción. Los extras con costo adicional se registraron como variantes con el precio ya sumado. Y los precios que el menú no decía, como los de las medias órdenes, los confirmó un integrante del equipo que trabajó en el salón. Ningún dato del menú corresponde a una persona.
 
 \subsubsection{Recetas estimadas}
 
-Como el salón no tiene recetas fijas, las recetas de sus productos son una estimación. Cuando un platillo del menú coincide con un alimento de FNDDS, se tomaron las proporciones de sus ingredientes y se escalaron a la porción del salón; en los demás casos, la receta se estimó directamente. Cada fila de receta conserva una columna que indica de dónde proviene, de modo que las estimaciones pueden distinguirse de los datos reales.
+Como el salón no tiene recetas fijas, las de sus productos son una estimación. Cuando un platillo coincide con un alimento de FNDDS, tomamos las proporciones de sus ingredientes y las escalamos a la porción del salón; en los demás casos las estimamos directamente. Cada fila de receta guarda una columna con su origen, así que las estimaciones se distinguen de los datos reales.
 
 \subsubsection{Productos e ingredientes inventados}
 
-El menú real tiene 122 productos, y sus recetas utilizan 85 ingredientes. Para superar los doscientos renglones en esas tablas, el generador agrega 92 productos y 123 ingredientes inventados, con sus recetas, que no existen en el salón. Se distinguen de los reales por su rango de identificadores, por una columna de origen en los archivos fuente y por una descripción que lo indica dentro de la propia base.
+El menú real tiene 122 productos y sus recetas usan 85 ingredientes, muy por debajo de lo que pedía la práctica. Para pasar de doscientos renglones, el generador agrega 92 productos y 123 ingredientes inventados, con sus recetas. Se distinguen de los reales por su rango de identificadores, por una columna de origen en los archivos fuente y por una descripción que lo dice dentro de la propia base.
 
 \subsection{Datos sintéticos}
 
-Los datos de operación se generan con un script en Python que utiliza una semilla fija, de modo que dos ejecuciones producen exactamente los mismos archivos. El generador simula 240 eventos entre enero de 2023 y diciembre de 2026, de los cuales 224 están finalizados, 6 cancelados, uno en curso y nueve programados. Los nombres de las personas se forman al azar a partir de listas comunes y no corresponden a personas reales, y las contraseñas son un texto fijo con el que ningún usuario generado puede entrar al sistema.
+La operación la genera un script en Python (\texttt{sql/\allowbreak{}carga/\allowbreak{}generar\_\allowbreak{}datos\allowbreak{}.py}) con semilla fija, de modo que dos ejecuciones producen exactamente los mismos archivos. Simula 240 eventos entre enero de 2023 y diciembre de 2026: 224 finalizados, 6 cancelados, uno en curso y nueve programados. Los nombres de las personas salen al azar de listas comunes y no corresponden a nadie real, y la contraseña es un texto fijo con el que ningún usuario generado puede entrar.
 
-El generador debe respetar las reglas del esquema, porque de lo contrario la carga sería rechazada. Así, las bebidas las prepara el bar y los alimentos la cocina; cada cuenta de un evento finalizado se paga exacta, en uno o dos pagos, para que pueda cerrarse; la mitad de los pagos incluye una propina de entre el 5 y el 15~por~ciento con su mesero; el 3~por~ciento de las comandas se cancela, con el cajero que lo hizo; y la existencia inicial de cada ingrediente es lo que se consume más un remanente, de modo que ninguna queda negativa. La Tabla~\ref{tab:volumen} muestra el volumen resultante de las tablas principales.
+El generador tiene que respetar las reglas del esquema, porque si no la carga se rechaza. Las bebidas las prepara el bar y los alimentos la cocina. Cada cuenta de un evento finalizado se paga exacta, en uno o dos pagos, para poder cerrarse. La mitad de los pagos lleva propina de entre 5 y 15~por~ciento para su mesero. El 3~por~ciento de las comandas se cancela, con el cajero que lo hizo. Y la existencia inicial de cada ingrediente es lo que se consume más un remanente, para que ninguna quede negativa. La Tabla~\ref{tab:volumen} muestra el volumen de las tablas principales.
 
 \begin{table}[H]
     \centering
@@ -84,22 +84,40 @@ El generador debe respetar las reglas del esquema, porque de lo contrario la car
 
 \subsection{Script de carga}
 
-La base se puebla con un solo comando, que crea la base si no existe, aplica el esquema y las migraciones, y carga los archivos generados. La práctica establecía seis requisitos para el script, que se cumplieron como se describe a continuación.
+Un solo comando (\texttt{sql/\allowbreak{}carga/\allowbreak{}poblar\allowbreak{}.sh}, que arma la conexión y corre \texttt{sql/\allowbreak{}carga/\allowbreak{}poblar\allowbreak{}.sql}) crea la base si no existe, aplica el esquema y las migraciones y carga los archivos generados. La práctica fijaba seis requisitos y los cumplimos así:
 
 \begin{itemize}
-    \item \textbf{Repetible.} Cada tabla filtra los renglones que ya existen antes de insertar, por lo que una segunda ejecución no duplica datos ni termina en error. No se utilizó la cláusula \texttt{ON CONFLICT DO NOTHING}, porque los disparadores se ejecutan antes de que el gestor detecte el conflicto: al repetir un pago ya registrado, el disparador del cobro lo compararía contra una cuenta ya pagada y rechazaría la carga.
-    \item \textbf{Ordenado.} Las tablas se cargan después de aquellas de las que dependen, y además en el orden que exigen los disparadores: los eventos entran como programados y las cuentas como abiertas, para que acepten comandas; después se cargan las comandas, que descuentan el inventario, y los pagos, que se comparan contra el saldo; y al final se actualiza el estado definitivo de cuentas y eventos.
-    \item \textbf{Todo o nada.} La carga completa se ejecuta en una sola transacción. Si un renglón falla, se revierte todo y el script informa la tabla, el renglón, la restricción y el mensaje del gestor.
-    \item \textbf{Con cuentas.} Al terminar, el script informa por tabla cuántos renglones leyó, cuántos insertó, cuántos ya existían y cuántos se rechazaron.
-    \item \textbf{Sin credenciales.} La conexión y las contraseñas se toman de variables de entorno, y la carga se realiza con el usuario del rol de la aplicación, no con el administrador.
-    \item \textbf{Eficiente.} Los archivos se leen con la carga masiva \texttt{\textbackslash copy} \parencite{postgres_copy} hacia tablas temporales cuyas columnas son todas de texto, para que un dato con un tipo incorrecto no detenga la lectura. Desde ahí pasan a las tablas reales en tandas de mil renglones, cada una en una subtransacción; solo si una tanda falla, se repite renglón por renglón para identificar cuál rechazó el gestor.
+    \item \textbf{Repetible.} Cada tabla filtra los renglones que ya existen antes de insertar, así que una segunda ejecución no duplica ni falla. No usamos \texttt{ON CONFLICT DO NOTHING}, porque los disparadores se ejecutan antes de que el gestor detecte el conflicto: al repetir un pago ya registrado, el disparador del cobro lo compararía con una cuenta ya pagada y rechazaría la carga.
+    \item \textbf{Ordenado.} Cada tabla entra después de aquellas de las que depende, y además en el orden que exigen los disparadores: los eventos entran como programados y las cuentas como abiertas, para que acepten comandas; luego van las comandas, que descuentan el inventario, y los pagos, que se comparan con el saldo; al final se actualiza el estado definitivo de cuentas y eventos.
+    \item \textbf{Todo o nada.} La carga completa va en una sola transacción. Si un renglón falla, se revierte todo y el script informa la tabla, el renglón, la restricción y el mensaje del gestor.
+    \item \textbf{Con cuentas.} Al terminar informa, por tabla, cuántos renglones leyó, insertó, ya existían o rechazó.
+    \item \textbf{Sin credenciales en el código.} La conexión y las contraseñas vienen de variables de entorno, y la carga usa el rol de la aplicación, no el del administrador.
+    \item \textbf{Eficiente.} Los archivos se leen con \texttt{\textbackslash copy} \parencite{postgres_copy} hacia tablas temporales de columnas de texto, para que un dato de tipo incorrecto no detenga la lectura. De ahí pasan a las tablas reales en tandas de mil renglones, cada una en una subtransacción; solo si una tanda falla se repite renglón por renglón para saber cuál rechazó el gestor.
 \end{itemize}
 
 \subsection{Resultados de la carga}
 
-La primera ejecución, sobre una base recién creada, insertó los 61,809 renglones sin ningún rechazo en 356 segundos. La segunda ejecución, sobre la misma base, no insertó ningún renglón, reportó los 61,809 como existentes y terminó en un segundo; la suma de las existencias de los ingredientes fue la misma después de ambas, lo que confirma que el inventario no se descontó dos veces.
+La primera ejecución, sobre una base recién creada, insertó los 61,809 renglones sin rechazos en 356 segundos (Figura~\ref{fig:carga-primera}). La segunda, sobre la misma base, no insertó nada, reportó los 61,809 como existentes y terminó en un segundo (Figura~\ref{fig:carga-segunda}). Además, la suma de las existencias de los ingredientes fue la misma después de ambas, así que el inventario no se descontó dos veces.
 
-Para medir el efecto de la carga masiva, se cargaron las 37,528 comandas en una tabla sin restricciones ni disparadores con tres métodos distintos, con los resultados de la Tabla~\ref{tab:tiempos}. La carga masiva resultó más de setenta veces más rápida que insertar renglón por renglón con confirmación automática. En la carga real, casi todo el tiempo se dedica a los disparadores de las comandas, que descuentan del inventario la receta de cada pedido: es el costo de que la base proteja sus reglas.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth, keepaspectratio]{../../evidencias/practica4/carga-primera-ejecucion.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Primera ejecución de la carga sobre una base nueva}
+    \label{fig:carga-primera}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth, keepaspectratio]{../../evidencias/practica4/carga-segunda-ejecucion.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Segunda ejecución: todos los renglones ya existían}
+    \label{fig:carga-segunda}
+\end{figure}
+
+\subsubsection{Comparación con otras formas de cargar}
+
+Para medir cuánto ayuda la carga masiva, cargamos las 37,528 comandas en una tabla sin restricciones ni disparadores con tres métodos (Tabla~\ref{tab:tiempos} y Figura~\ref{fig:tiempos}). \texttt{\textbackslash copy} resultó más de setenta veces más rápido que insertar renglón por renglón con confirmación automática. En la carga real, casi todo el tiempo se va en los disparadores de las comandas, que descuentan del inventario la receta de cada pedido: es lo que cuesta que la base proteja sus reglas.
 
 \begin{table}[H]
     \centering
@@ -118,4 +136,26 @@ Para medir el efecto de la carga masiva, se cargaron las 37,528 comandas en una 
     \label{tab:tiempos}
 \end{table}
 
-La práctica pedía también registrar qué renglones rechazaban las restricciones y decidir, en cada caso, si el error estaba en el dato o en la restricción. Con los datos reales, la carga final no tuvo rechazos; el único conflicto apareció antes, al transcribir el menú, donde un grupo de productos y una marca tenían el mismo nombre, lo que habría violado la unicidad del nombre del producto, y se corrigió el dato. Para comprobar que las restricciones protegen la carga, se agregaron once renglones incorrectos a una copia de los archivos, cada uno diseñado para violar una restricción distinta: una unidad de medida no permitida, un precio negativo, un producto duplicado, una fecha inexistente o un pago mayor al saldo, entre otros. El gestor rechazó los once, la carga se revirtió por completo y las tablas quedaron vacías. En ningún caso el error estaba en la restricción, por lo que no fue necesaria ninguna migración.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth, keepaspectratio]{../../evidencias/practica4/comparacion-de-tiempos.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Salida de la comparación de tiempos}
+    \label{fig:tiempos}
+\end{figure}
+
+\subsubsection{Rechazos}
+
+La práctica pedía registrar qué renglones rechazaban las restricciones y decidir, en cada caso, si el error estaba en el dato o en la restricción. Con los datos reales la carga final no tuvo rechazos. El único conflicto apareció antes, al transcribir el menú: un grupo de productos y una marca tenían el mismo nombre, lo que violaba la unicidad del nombre del producto, y corregimos el dato.
+
+Para comprobar que las restricciones sí protegen la carga, \texttt{sql/\allowbreak{}carga/\allowbreak{}probar\_\allowbreak{}rechazos\allowbreak{}.sh} agrega once renglones incorrectos a una copia de los archivos, cada uno diseñado para violar una restricción distinta: una unidad de medida no permitida, un precio negativo, un producto duplicado, una fecha inexistente o un pago mayor al saldo, entre otros. El gestor rechazó los once, la carga se revirtió por completo y las tablas quedaron vacías (Figura~\ref{fig:rechazos}). En ningún caso el error estaba en la restricción, por lo que no hizo falta ninguna migración.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth, keepaspectratio]{../../evidencias/practica4/carga-con-rechazos.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Carga con renglones incorrectos: rechazos por restricción y reversión total}
+    \label{fig:rechazos}
+\end{figure}
+
+Resultado: \texttt{sql/\allowbreak{}carga/\allowbreak{}poblar\allowbreak{}.sh} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica4/\allowbreak{}carga-\allowbreak{}primera-\allowbreak{}ejecucion\allowbreak{}.txt}; \texttt{comparar\_\allowbreak{}tiempos\allowbreak{}.sh} y \texttt{probar\_\allowbreak{}rechazos\allowbreak{}.sh} $\rightarrow$ las demás salidas de la misma carpeta.

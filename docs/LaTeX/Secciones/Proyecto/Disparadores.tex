@@ -1,0 +1,290 @@
+\newpage
+
+\section{Disparadores, procedimientos y permisos}
+\label{sec:disparadores}
+
+En la parte 4 de las Prácticas 9 a 12 pusimos a la base a trabajar sola: mantuvimos un dato derivado con un disparador (4.1), dejamos una bitácora de auditoría (4.2), escribimos los procedimientos de la caja (4.3) y le quitamos a la aplicación el permiso de escribir pagos a mano (4.4).
+
+Un disparador es un procedimiento que el gestor ejecuta solo cuando ocurre un \texttt{INSERT}, un \texttt{UPDATE} o un \texttt{DELETE} \parencite{postgres_triggers}. Su ventaja es que hace cumplir una regla sin importar qué programa escriba en la base; su costo es que esconde la regla, porque quien lea la aplicación no la verá. Por eso solo lo usamos cuando una restricción declarativa no alcanza, y en cada caso decimos por qué. Todas las pruebas están en \texttt{sql/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}pruebas/}, las corre \texttt{correr.sh} y cada una termina en \texttt{ROLLBACK}, así que se pueden repetir.
+
+\subsection{Un dato derivado con disparadores (4.1)}
+
+En \texttt{universidad\_\allowbreak{}avanzada}, la base de la Práctica~5.1, la columna \texttt{grupos.inscritos} se cargó a mano y no se actualiza cuando alguien se inscribe. Es un dato derivado: debería ser el número de filas de \texttt{inscripciones} de cada grupo. Trabajamos en una copia, como pide el enunciado. Los 24 grupos estaban descuadrados (el grupo 2 decía 40 inscritos y tenía 0), y después de recalcular el conteo real quedó en cero descuadrados (\texttt{4.1-\allowbreak{}recalcular-\allowbreak{}inscritos\allowbreak{}.sql}).
+
+Para mantenerlo escribimos un solo disparador, \texttt{tg\_\allowbreak{}inscripciones\_\allowbreak{}inscritos}, \texttt{AFTER INSERT OR DELETE OR UPDATE OF id\_\allowbreak{}grupo ON inscripciones FOR EACH ROW} (\texttt{4.1-\allowbreak{}disparadores-\allowbreak{}inscritos\allowbreak{}.sql}). Decidimos que en vez de sumar o restar uno recalculara con un \texttt{count(*)} el grupo viejo y el nuevo. Sumar y restar falla en un caso: \texttt{fk\_\allowbreak{}insc\_\allowbreak{}grupo} tiene \texttt{ON UPDATE CASCADE}, y si alguien cambia \texttt{grupos.id\_\allowbreak{}grupo} la cascada actualiza las inscripciones cuando la fila de \texttt{grupos} ya tiene su clave nueva; un «+1» se sumaría encima de un valor que ya estaba bien. Contar siempre da lo correcto.
+
+La Tabla~\ref{tab:inscritos-pruebas} resume lo que devolvió la base. En todos los casos la consulta de control (cuántos grupos tienen \texttt{inscritos} distinto del conteo real) dio 0.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{4.8cm} >{\RaggedRight\arraybackslash}p{2.4cm} >{\RaggedRight\arraybackslash}X >{\centering\arraybackslash}p{2.4cm}}
+        \toprule
+        \textbf{Operación} & \textbf{Grupo(s)} & \textbf{\texttt{inscritos}, antes y después} & \textbf{Descuadrados} \\
+        \midrule
+        Alta de una inscripción & 1 & 2 a 3 & 0 \\
+        Cambio de grupo & 1 y 24 & 3 a 2 y 1 a 2 & 0 \\
+        Baja de la inscripción & 24 & 2 a 1 & 0 \\
+        Cambiar una calificación & todos & sin cambio & 0 \\
+        Cambiar \texttt{grupos.id\_\allowbreak{}grupo} (cascada) & 1 a 9000 & 2 a 2 & 0 \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Pruebas del disparador de \texttt{grupos.inscritos}}
+    \label{tab:inscritos-pruebas}
+\end{table}
+
+\subsubsection{El experimento d: borrar un estudiante}
+
+El experimento d de la 5.1 preguntaba qué pasa con los contadores cuando se borra un estudiante, cuyas inscripciones se van con \texttt{ON DELETE CASCADE}. En PostgreSQL los borrados en cascada \textbf{sí} activan los disparadores, y lo comprobamos con dos estudiantes (Tabla~\ref{tab:inscritos-borrado}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{3.4cm} >{\RaggedRight\arraybackslash}X}
+        \toprule
+        \textbf{Estudiante} & \textbf{Qué pasó} \\
+        \midrule
+        \texttt{2021-003} (sin tutorías) & Estaba en los grupos 8 (2 inscritos) y 22 (1 inscrito). Al borrarlo quedaron en 1 y 0: la suma bajó 2 y no hubo grupos descuadrados \\
+        \texttt{2022-001} (con tutoría) & No se deja borrar: \texttt{fk\_\allowbreak{}tut\_\allowbreak{}est} es \texttt{ON DELETE RESTRICT} y el gestor rechaza todo el borrado (\texttt{update or delete on table "estudiantes" violates foreign key constraint "fk\_\allowbreak{}tut\_\allowbreak{}est" on table "tutorias"}). Las 31 inscripciones siguieron intactas \\
+        \texttt{2022-001}, borrando antes su tutoría & Ahora sí se borra y el resultado también cuadró \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Borrar estudiantes con el disparador activo}
+    \label{tab:inscritos-borrado}
+\end{table}
+
+Resultado: \texttt{sql/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}pruebas/\allowbreak{}41-\allowbreak{}inscritos\allowbreak{}.sql} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}4.1-\allowbreak{}inscritos\allowbreak{}.txt}.
+
+\subsection{La bitácora de auditoría (4.2)}
+
+Para el ejercicio 4.2 documentamos tres disparadores del Sistema de Comandas, uno por cada tipo que pide el enunciado (Tabla~\ref{tab:disparadores-tipos}). Los de pago y de stock ya existían; el de auditoría es nuevo y lo creó la migración \texttt{007-\allowbreak{}auditoria\allowbreak{}.sql}. Aquí nos detenemos en este último y resumimos los otros dos.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{3.6cm} >{\RaggedRight\arraybackslash}p{3.6cm} >{\RaggedRight\arraybackslash}p{3.2cm} >{\RaggedRight\arraybackslash}X}
+        \toprule
+        \textbf{Disparador} & \textbf{Tipo} & \textbf{Tabla} & \textbf{Para qué} \\
+        \midrule
+        \texttt{tg\_\allowbreak{}pago\_\allowbreak{}saldo} & BEFORE INSERT, rechaza & \texttt{pago} & Un pago no puede pasar del saldo \\
+        \texttt{tg\_\allowbreak{}producto\_\allowbreak{}auditoria} & AFTER INSERT, UPDATE y DELETE, audita & \texttt{producto} & Quién cambió qué y cuándo \\
+        \texttt{tg\_\allowbreak{}comanda\_\allowbreak{}stock} & AFTER INSERT y UPDATE OF estado, dato derivado & \texttt{comanda} y \texttt{ingrediente} & El inventario se descuenta solo \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Los tres disparadores del ejercicio 4.2; los tres son por fila}
+    \label{tab:disparadores-tipos}
+\end{table}
+
+\subsubsection{Auditoría de productos con un disparador AFTER}
+
+Un cambio en el menú, sobre todo de precio, afecta lo que se cobra, y el administrador lo hace desde la aplicación. Si alguien lo cambia por error o con mala intención, antes no quedaba rastro. La tabla \texttt{bitacora} guarda \texttt{usuario\_\allowbreak{}bd} (con qué usuario entró a la base), \texttt{usuario\_\allowbreak{}app} (el de la aplicación), \texttt{tabla}, \texttt{operacion}, \texttt{clave}, \texttt{antes} y \texttt{despues} en \texttt{jsonb}, y \texttt{fecha\_\allowbreak{}hora}. En un \texttt{UPDATE} solo guarda las columnas que cambiaron.
+
+Un \texttt{CHECK} o una clave foránea no pueden escribir en otra tabla, y hacerlo desde la aplicación dejaría fuera a cualquiera que entre con \texttt{psql}; el disparador se activa venga de donde venga el cambio. Tomamos dos decisiones:
+
+\begin{itemize}
+    \item \textbf{Usuario de la aplicación.} El servidor entra con un solo usuario (\texttt{app\_\allowbreak{}comandas}), así que sin más todos los cambios dirían lo mismo. La sesión declara quién es con \texttt{SET app.usuario = '...'} y el disparador lo lee.
+    \item \textbf{\texttt{SECURITY DEFINER} y \texttt{session\_\allowbreak{}user}.} Para que nadie escriba en la bitácora salvo el disparador, la función corre con los permisos de su dueño y nadie más recibe \texttt{INSERT} sobre la tabla. El precio es que dentro de una función así \texttt{current\_\allowbreak{}user} es el dueño, y por eso registramos \texttt{session\_\allowbreak{}user}, que sigue siendo quien abrió la conexión.
+\end{itemize}
+
+La función \texttt{auditar()} sirve para cualquier tabla, porque la clave primaria se le pasa como argumento del disparador. La Tabla~\ref{tab:auditoria-pruebas} muestra las pruebas (\texttt{42-\allowbreak{}disparadores\allowbreak{}.sql}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{5.6cm} >{\RaggedRight\arraybackslash}X}
+        \toprule
+        \textbf{Caso} & \textbf{Resultado} \\
+        \midrule
+        Debe actuar: \texttt{UPDATE} del precio del producto 1 (30.00 a 40.00) con \texttt{app.usuario = 'adminDemo'} & Un renglón: \texttt{UPDATE}, clave \texttt{\{"id\_producto": 1\}}, antes \texttt{\{"precio": 30.00\}}, después \texttt{\{"precio": 40.00\}}, \texttt{usuario\_\allowbreak{}app = adminDemo} \\
+        Debe actuar: alta y baja de un producto & Dos renglones, con la fila completa en \texttt{despues} y en \texttt{antes} \\
+        No debe actuar: \texttt{UPDATE producto SET precio = precio} & La bitácora no cambia, porque no hubo cambio real \\
+        No debe actuar: \texttt{UPDATE} sobre \texttt{ingrediente} & La bitácora no cambia, es otra tabla \\
+        Sin \texttt{SET app.usuario} & \texttt{usuario\_\allowbreak{}app} queda nulo \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Pruebas de \texttt{tg\_producto\_auditoria}}
+    \label{tab:auditoria-pruebas}
+\end{table}
+
+Lo hicimos por fila porque necesita el \texttt{OLD} y el \texttt{NEW} de cada una. También medimos cuánto cuesta con 100,000 altas en una tabla temporal (Tabla~\ref{tab:auditoria-costo}): el disparador por sentencia, con tabla de transición (\texttt{REFERENCING NEW TABLE}), hace un solo \texttt{INSERT ... SELECT} y es casi tres veces más rápido. Dejamos el de fila porque el menú se edita de uno en uno; con cargas masivas convendría el de sentencia o desactivar la auditoría durante la carga.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}X >{\centering\arraybackslash}p{2.6cm} >{\centering\arraybackslash}p{4cm}}
+        \toprule
+        \textbf{Variante (100,000 altas)} & \textbf{Tiempo} & \textbf{Renglones en la bitácora} \\
+        \midrule
+        Sin disparador & 83 ms & 0 \\
+        Por fila (\texttt{auditar()}) & 2,236 ms & 100,000 \\
+        Por sentencia, con tabla de transición & 808 ms & 100,000 \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Costo de auditar 100,000 altas}
+    \label{tab:auditoria-costo}
+\end{table}
+
+\subsubsection{Los otros dos disparadores}
+
+\textbf{\texttt{tg\_\allowbreak{}pago\_\allowbreak{}saldo}.} Lo pagado de consumo (monto menos propina) no puede exceder el saldo de la cuenta. Un \texttt{CHECK} solo ve la fila que se inserta y aquí hay que sumar comandas y pagos anteriores, así que no bastaba. En la cuenta 28 del evento 231, con saldo de 560.00, un pago de 561.00 se rechazó (\texttt{el pago excede el saldo de la cuenta (560.00)}) y uno de 280.00 se aceptó. Bloquea la cuenta con \texttt{FOR UPDATE} para que dos cajeros no gasten el mismo saldo. Con 100,000 pagos tardó 7,033 ms contra 90 ms sin disparador.
+
+\textbf{\texttt{tg\_\allowbreak{}comanda\_\allowbreak{}stock}.} Al pasar una comanda a preparación descuenta del stock de cada ingrediente la cantidad de la receta, una sola vez y sin dejarlo negativo. Lo guardamos en vez de calcularlo porque el stock también sube al resurtir y se corrige a mano: no hay tabla de movimientos que sumar, así que \texttt{ingrediente.stock\_\allowbreak{}actual} es el dato primario. En la comanda 37369 el stock pasó de 1,126.420 a 1,125.420, no se descontó otra vez al pasar a lista, no cambió al cancelar una pendiente y se rechazó preparar con el stock en 0. Su punto débil es actualizar la misma fila muchas veces: 10,000 comandas tardaron 3,758 ms contra 8 ms sin disparador, y 100,000 tardaron 197 s, porque cada actualización deja una versión nueva de la fila. En el salón las comandas llegan de ingredientes distintos y no se nota.
+
+Resultado: \texttt{sql/\allowbreak{}migraciones/\allowbreak{}007-\allowbreak{}auditoria\allowbreak{}.sql} y \texttt{42-\allowbreak{}disparadores\allowbreak{}.sql} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}4.2-\allowbreak{}disparadores\allowbreak{}.txt}.
+
+\subsection{Procedimientos de la caja (4.3)}
+
+Los disparadores ya impedían un pago mayor que el saldo y el cierre de una cuenta con deuda, pero cuando saltan el mensaje dice qué está mal y no qué hacer, y el cajero tiene que acordarse de cerrar la cuenta después. Un procedimiento almacenado agrupa varias sentencias en una sola llamada \parencite{postgres_createprocedure}. Escribimos dos en PL/pgSQL en la migración \texttt{008-\allowbreak{}procedimientos\allowbreak{}.sql}, y los disparadores siguen ahí como última defensa (Tabla~\ref{tab:procedimientos}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{5.2cm} >{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}p{2.6cm}}
+        \toprule
+        \textbf{Procedimiento} & \textbf{Qué hace} & \textbf{Tablas} \\
+        \midrule
+        \texttt{registrar\_\allowbreak{}pago(evento, secuencial, monto, forma, cajero, [mesero, propina])} & Valida y registra un pago; si la cuenta queda sin saldo y sin comandas pendientes, la cierra & \texttt{pago}, \texttt{cuenta} \\
+        \texttt{cerrar\_\allowbreak{}evento(evento)} & Cierra las cuentas ya liquidadas y finaliza el evento & \texttt{cuenta}, \texttt{evento} \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Procedimientos de la migración 008}
+    \label{tab:procedimientos}
+\end{table}
+
+\subsubsection{\texttt{registrar\_\allowbreak{}pago}}
+
+Antes de escribir revisa, en este orden: monto mayor que cero, forma de pago válida, propina completa (mesero y monto juntos, o ninguno) y no mayor que el pago, que el cajero sea cajero y el mesero sea mesero, y que la cuenta exista y esté abierta. Bloquea la cuenta con \texttt{FOR UPDATE}, compara el consumo contra el saldo de \texttt{v\_\allowbreak{}cuenta}, inserta el pago y cierra la cuenta si el saldo quedó en 0. Si queda en 0 pero todavía tiene comandas sin terminar, no la cierra y avisa: cerrarla haría fallar a \texttt{tg\_\allowbreak{}cuenta\_\allowbreak{}cierre} y se perdería el pago. El Listado~\ref{cod:registrar-pago} muestra lo esencial.
+
+\begin{lstlisting}[style=codigoC, language=SQL, caption={Lo esencial de \texttt{registrar\_pago} (008-procedimientos.sql, recortado)}, label=cod:registrar-pago]
+CREATE PROCEDURE registrar_pago(p_evento INTEGER, p_secuencial SMALLINT,
+    p_monto NUMERIC, p_forma_pago VARCHAR, p_cajero INTEGER,
+    p_mesero_propina INTEGER DEFAULT NULL, p_monto_propina NUMERIC DEFAULT NULL)
+LANGUAGE plpgsql AS $$
+BEGIN
+    IF p_monto IS NULL OR p_monto <= 0 THEN
+        RAISE EXCEPTION 'el monto del pago debe ser mayor que cero (llego %)', p_monto;
+    END IF;
+    -- ... forma de pago, propina, cajero y mesero ...
+    SELECT estado INTO v_estado FROM cuenta
+     WHERE numero_evento = p_evento AND secuencial = p_secuencial FOR UPDATE;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'la cuenta % del evento % no existe', p_secuencial, p_evento;
+    END IF;
+    SELECT saldo INTO v_saldo FROM v_cuenta WHERE ...;
+    v_consumo := p_monto - COALESCE(p_monto_propina, 0);
+    IF v_consumo > v_saldo THEN
+        RAISE EXCEPTION 'el pago de consumo (%) excede el saldo (%)', v_consumo, v_saldo;
+    END IF;
+    INSERT INTO pago (monto, forma_pago, numero_evento, secuencial, id_cajero,
+                      id_mesero_propina, monto_propina)
+    VALUES (p_monto, p_forma_pago, p_evento, p_secuencial, p_cajero,
+            p_mesero_propina, p_monto_propina);
+    IF v_saldo - v_consumo = 0 THEN
+        -- si no hay comandas pendientes: UPDATE cuenta SET estado = 'cerrada'
+    END IF;
+END; $$;
+\end{lstlisting}
+
+Un \texttt{CALL} es una sola sentencia: si algo falla a la mitad, PostgreSQL deshace todo lo que el procedimiento alcanzó a hacer \parencite{postgres_transactions}, así que no ponemos \texttt{COMMIT} dentro. La Tabla~\ref{tab:registrar-pago-pruebas} recorre la prueba sobre la cuenta 12 del evento 231 (saldo 160.00, con dos comandas pendientes); los conteos son los que devolvió la base.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{4.4cm} >{\centering\arraybackslash}p{1.1cm} >{\centering\arraybackslash}p{1.3cm} >{\centering\arraybackslash}p{1.3cm} >{\RaggedRight\arraybackslash}X}
+        \toprule
+        \textbf{Paso} & \textbf{Pagos} & \textbf{Abiertas} & \textbf{Cerradas} & \textbf{Resultado} \\
+        \midrule
+        Antes de todo & 9,640 & 29 & 7,486 & \\
+        1. Pago de 161.00 (saldo + 1) & 9,640 & 29 & 7,486 & Rechazado: \texttt{el pago de consumo (161.00) excede el saldo de la cuenta (160.00)} \\
+        2. Forma de pago \texttt{cheque} & 9,640 & 29 & 7,486 & Rechazado: \texttt{la forma de pago "cheque" no existe; use efectivo, tarjeta o transferencia} \\
+        3. Cuenta 9999 & 9,640 & 29 & 7,486 & Rechazado: \texttt{la cuenta 9999 del evento 231 no existe} \\
+        4. Mesero sin monto de propina & 9,640 & 29 & 7,486 & Rechazado: \texttt{la propina va completa: ...} \\
+        5. Pago parcial de 80.00 & 9,641 & 29 & 7,486 & Aceptado; saldo pendiente 80.00 \\
+        6. Se paga el resto, con 5.00 de propina & 9,642 & 29 & 7,486 & Aceptado; saldo 0, pero sigue abierta por las 2 comandas sin terminar \\
+        7. Cuenta 1, sin comandas pendientes, pagada completa & 9,643 & 28 & 7,487 & Aceptado y cerrada \\
+        8. Pagar la cuenta 1 ya cerrada & 9,643 & 28 & 7,487 & Rechazado: \texttt{la cuenta 1 del evento 231 está cerrada y no recibe pagos} \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Pruebas de \texttt{registrar\_pago}}
+    \label{tab:registrar-pago-pruebas}
+\end{table}
+
+En el paso 7 sacamos antes la cuenta de sus comandas pendientes cancelándolas dentro de la transacción de prueba, porque en los datos todas las cuentas abiertas las tienen.
+
+\subsubsection{\texttt{cerrar\_\allowbreak{}evento}}
+
+Solo cierra un evento \texttt{en\_\allowbreak{}curso}. Recorre las cuentas abiertas dejando la del anfitrión al final, porque su saldo incluye lo que cubre del resto, y cierra las que ya están en 0 y sin comandas pendientes. Si alguna debe dinero o tiene comandas pendientes, no cambia nada y dice cuántas son y las primeras cinco. Al terminar finaliza el evento (Tabla~\ref{tab:cerrar-evento-pruebas}).
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{5cm} >{\centering\arraybackslash}p{1.3cm} >{\centering\arraybackslash}p{1.3cm} >{\centering\arraybackslash}p{1.3cm} >{\RaggedRight\arraybackslash}X}
+        \toprule
+        \textbf{Paso} & \textbf{Abiertas} & \textbf{Cerradas} & \textbf{En curso} & \textbf{Resultado} \\
+        \midrule
+        \texttt{CALL cerrar\_\allowbreak{}evento(231)} con deudas & 28 & 7,487 & 1 & Rechazado: \texttt{no se puede cerrar el evento 231: 28 cuentas con problemas (231-1-2 debe 300.00; ...)} \\
+        \texttt{CALL cerrar\_\allowbreak{}evento(1)}, ya finalizado & & & & Rechazado: \texttt{el evento 1 está "finalizado": solo se puede cerrar un evento en curso} \\
+        Desde el estado original (29 abiertas): se cancelan las pendientes, se cobra todo y \texttt{CALL cerrar\_\allowbreak{}evento(231)} & 0 & 7,515 & 0 & Aceptado: \texttt{evento 231 finalizado; se cerraron 10 cuentas} \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Pruebas de \texttt{cerrar\_evento}}
+    \label{tab:cerrar-evento-pruebas}
+\end{table}
+
+Las otras 19 cuentas ya las había cerrado \texttt{registrar\_\allowbreak{}pago} al cobrarlas. Después del \texttt{ROLLBACK} la base vuelve a 9,640 pagos, 29 cuentas abiertas y 1 evento en curso.
+
+Resultado: \texttt{sql/\allowbreak{}migraciones/\allowbreak{}008-\allowbreak{}procedimientos\allowbreak{}.sql} y \texttt{43-\allowbreak{}procedimientos\allowbreak{}.sql} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}4.3-\allowbreak{}procedimientos\allowbreak{}.txt}.
+
+\subsection{Permisos por procedimiento (4.4)}
+
+Hasta aquí \texttt{comandas\_\allowbreak{}app} podía hacer \texttt{INSERT} directo en \texttt{pago}, y con eso se brincaba todas las validaciones del procedimiento. Antes de aplicar la migración lo comprobamos: el \texttt{INSERT} pasaba (9,640 a 9,641 pagos, revertido). La migración \texttt{100-\allowbreak{}permisos-\allowbreak{}procedimientos\allowbreak{}.sql} hace tres cosas \parencite{postgres_privileges}:
+
+\begin{enumerate}
+    \item Declara \texttt{registrar\_\allowbreak{}pago} como \texttt{SECURITY DEFINER} con \texttt{SET search\_\allowbreak{}path = public, pg\_\allowbreak{}temp}.
+    \item Le da \texttt{EXECUTE} a \texttt{comandas\_\allowbreak{}app} y a \texttt{comandas\_\allowbreak{}admin}, y se lo quita a \texttt{PUBLIC}, que lo recibe por omisión.
+    \item Le quita a \texttt{comandas\_\allowbreak{}app} el \texttt{INSERT} sobre \texttt{pago}.
+\end{enumerate}
+
+\textbf{Por qué \texttt{SECURITY DEFINER}.} Un procedimiento normal corre con los permisos de quien lo llama, y \texttt{comandas\_\allowbreak{}app} ya no puede escribir en \texttt{pago}. Con \texttt{SECURITY DEFINER} corre con los de su dueño. Es como el cajero que no tiene llave de la caja fuerte y le pide al gerente que guarde el dinero.
+
+\textbf{Por qué fijar el \texttt{search\_\allowbreak{}path}.} Como corre con los permisos del dueño, un usuario podría crear en su propio esquema una tabla con el nombre de otra y ponerlo primero en la ruta para que el procedimiento la use. Con la ruta fija eso no pasa; \texttt{pg\_\allowbreak{}temp} va al final porque si no el gestor lo busca primero.
+
+\textbf{Quién es el dueño.} Quien corre las migraciones es el superusuario, y un procedimiento con sus permisos es más de lo que hace falta. La migración le cambia el dueño a \texttt{comandas\_\allowbreak{}admin} (\texttt{ALTER PROCEDURE ... OWNER TO}), que ya tiene todo sobre las tablas por la migración 099 y alcanza para lo que hace: insertar en \texttt{pago}, actualizar \texttt{cuenta} y leer lo demás. \texttt{cerrar\_\allowbreak{}evento} queda con los permisos de quien lo llama, porque solo toca \texttt{cuenta} y \texttt{evento}, donde \texttt{comandas\_\allowbreak{}app} ya puede escribir; solo se le da \texttt{EXECUTE}.
+
+La Tabla~\ref{tab:permisos-pruebas} muestra las pruebas con \texttt{SET ROLE comandas\_\allowbreak{}app} (\texttt{44-\allowbreak{}permisos\allowbreak{}.sql}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{6cm} >{\RaggedRight\arraybackslash}X}
+        \toprule
+        \textbf{Operación} & \textbf{Resultado} \\
+        \midrule
+        \texttt{INSERT INTO pago ...} & \texttt{permission denied for table pago} \\
+        \texttt{UPDATE pago ...} & \texttt{permission denied for table pago} \\
+        \texttt{DELETE FROM pago} & \texttt{permission denied for table pago} \\
+        \texttt{CALL registrar\_\allowbreak{}pago(...)} con la mitad del saldo & Funciona: pagos de 9,640 a 9,641 \\
+        \texttt{CALL registrar\_\allowbreak{}pago(...)} con saldo + 100 & Rechazado por el procedimiento: \texttt{el pago de consumo (590.00) excede el saldo de la cuenta (245.00)}; no deja pagos \\
+        \texttt{comandas\_\allowbreak{}consulta} llama al procedimiento & Sin \texttt{EXECUTE} \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Lo que puede y no puede hacer \texttt{comandas\_app} después de la migración 100}
+    \label{tab:permisos-pruebas}
+\end{table}
+
+El catálogo lo confirma: para \texttt{comandas\_\allowbreak{}app}, \texttt{INSERT}, \texttt{UPDATE} y \texttt{DELETE} sobre \texttt{pago} son falsos, \texttt{EXECUTE} sobre \texttt{registrar\_\allowbreak{}pago} es verdadero, y el procedimiento es \texttt{SECURITY DEFINER} con \texttt{search\_\allowbreak{}path=public, pg\_\allowbreak{}temp}. La matriz de permisos de la Práctica~4 ya refleja el cambio. Como la migración 100 corre al final, la carga de datos debe cargar los pagos antes de ella; el orden por nombre ya lo cumple.
+
+Resultado: \texttt{sql/\allowbreak{}migraciones/\allowbreak{}100-\allowbreak{}permisos-\allowbreak{}procedimientos\allowbreak{}.sql} y \texttt{44-\allowbreak{}permisos\allowbreak{}.sql} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}4.4-\allowbreak{}permisos\allowbreak{}.txt}.
+
+\subsection{Lo que cambió en el servidor}
+
+Cualquier programa que entrara como \texttt{comandas\_\allowbreak{}app} y hiciera \texttt{INSERT INTO pago} dejó de funcionar con la migración 100. El 11 de diciembre de 2026 cambiamos el servidor en C del sistema para que cobre con \texttt{CALL registrar\_\allowbreak{}pago(...)} en vez del \texttt{INSERT} directo, porque con la migración 100 el \texttt{INSERT} ya no está permitido. Los mensajes de \texttt{RAISE EXCEPTION} del procedimiento llegan a la caja tal cual, así que el cajero ve, por ejemplo, que el pago excede el saldo de la cuenta. Los detalles están en el Capítulo~\ref{sec:sistema-demo}.

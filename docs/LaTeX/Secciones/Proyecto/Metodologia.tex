@@ -3,43 +3,76 @@
 \section{Metodología y entorno de trabajo}
 \label{sec:metodologia}
 
-En esta sección se describe la forma en que se organizó el desarrollo del proyecto, las herramientas con las que el equipo coordinó su trabajo y el entorno en que se ejecutó el gestor de bases de datos.
+En este capítulo contamos cómo nos organizamos: qué etapa trabajamos en cada práctica, cómo nos coordinamos con Git y GitHub, y en qué entornos corrió la base.
 
 \subsection{Desarrollo por etapas}
 
-El proyecto se desarrolló siguiendo las etapas del ciclo de vida de una base de datos descritas en el marco teórico. Cada práctica de la materia correspondió a una o varias de esas etapas, y su resultado fue la entrada de la práctica siguiente, como se resume en la Tabla~\ref{tab:etapas}.
+Seguimos las etapas del ciclo de vida que vimos en el marco teórico. Cada práctica cubrió una o varias, y lo que entregaba una era el punto de partida de la siguiente, como se ve en la Tabla~\ref{tab:etapas}.
 
 \begin{table}[H]
     \centering
     \small
     \begin{tabularx}{\textwidth}
         {
-            >{\RaggedRight\arraybackslash}p{1.7cm}
-            >{\RaggedRight\arraybackslash}p{3.6cm}
+            >{\RaggedRight\arraybackslash}p{1.9cm}
+            >{\RaggedRight\arraybackslash}p{3.4cm}
             >{\RaggedRight\arraybackslash}X
         }
         \toprule
-        \textbf{Práctica} & \textbf{Etapa} & \textbf{Productos} \\
+        \textbf{Práctica} & \textbf{Etapa} & \textbf{Qué entregamos} \\
         \midrule
-        1 & Requerimientos y diseño conceptual & Marco teórico, entrevista con el cliente, requerimientos, diagrama entidad-relación y entorno de trabajo con Git y Docker. \\
-        2 & Diseño conceptual & Modelo entidad-relación extendido en notación de Peter Chen y análisis de los artículos del proyecto asignado. \\
-        3 & Diseño lógico e implementación & Inventario del modelo extendido, reglas de transformación, esquema relacional ejecutado en PostgreSQL, diccionario de datos y pruebas de las restricciones. \\
-        4 & Implementación y población & Tipos de dato y dominios, restricciones de columna, fuente de datos, script de carga, pruebas de dominio, usuarios y permisos. \\
-        5 & Pruebas de integridad & Claves foráneas y acciones referenciales, pruebas de integridad, edición de valores, transacciones y experimentos individuales. \\
+        1 & Requerimientos y diseño conceptual & Marco teórico, entrevista con el cliente, requerimientos, diagrama entidad-relación y entorno con Git y Docker \\
+        2 & Diseño conceptual & Modelo entidad-relación extendido y análisis de los artículos del proyecto asignado \\
+        3 & Diseño lógico e implementación & Inventario del modelo extendido, reglas de transformación, esquema en PostgreSQL, diccionario de datos y pruebas de restricciones \\
+        4 & Implementación y población & Tipos y dominios, fuente de datos, script de carga, pruebas de dominio, usuarios y permisos \\
+        5 & Pruebas de integridad & Claves foráneas y acciones referenciales, edición de valores, transacciones y experimentos individuales \\
+        6, 7 y 8 & Diseño lógico y consultas & Dependencias funcionales, formas normales, la migración que normaliza \texttt{bar\_\allowbreak{}cocina}, trece consultas en álgebra y un contenedor que lo arma todo \\
+        9 a 12 & Consultas, objetos programables y pruebas & Cálculo relacional, vistas, histórico, treinta consultas, disparadores, procedimientos, permisos por procedimiento e integración continua \\
+        Proyecto final & Operación & Servidor en C, cliente y demo publicada en internet \\
         \bottomrule
     \end{tabularx}
     \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
-    \caption{Etapas del ciclo de vida trabajadas en cada práctica}
+    \caption{Qué etapa trabajamos en cada práctica y qué entregamos}
     \label{tab:etapas}
 \end{table}
 
-El desarrollo no fue estrictamente lineal. Cada etapa permitió detectar omisiones de la anterior y corregirlas antes de continuar: al construir el modelo extendido se reconsideraron los requerimientos de la entrevista; al transformar el modelo al relacional se levantó primero un inventario de entidades, relaciones y atributos especiales; y al implementar las restricciones de dominio se encontraron reglas que el esquema todavía no protegía. A partir de la Práctica~4, todo cambio al esquema ya ejecutado se registró como una migración numerada con sentencias \texttt{ALTER TABLE}, en lugar de editar el script original, de modo que la historia del esquema quedara documentada y pudiera reproducirse en cualquier base.
+No fue un camino en línea recta. Cada etapa nos hizo ver algo que se nos había pasado en la anterior: al construir el modelo extendido volvimos a la entrevista; antes de pasar al modelo relacional levantamos un inventario de entidades, relaciones y atributos especiales; y al poner las restricciones de dominio encontramos reglas que el esquema todavía no protegía.
+
+Por eso, desde la Práctica~4 decidimos no volver a editar el esquema original. Todo cambio a una base que ya existe va en una \textbf{migración numerada} con \texttt{ALTER TABLE}, y las migraciones se corren en orden. Así queda la historia del esquema y cualquiera puede llegar al mismo estado. Hoy son diez, como muestra la Tabla~\ref{tab:migraciones}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{4.6cm} >{\RaggedRight\arraybackslash}X >{\centering\arraybackslash}p{1.6cm}}
+        \toprule
+        \textbf{Migración} & \textbf{Qué cambia} & \textbf{Práctica} \\
+        \midrule
+        \texttt{001-dominios} & Dominios y restricciones de columna & 4 \\
+        \texttt{002-\allowbreak{}formato-\allowbreak{}usuario} & Formato del nombre de usuario & 4 \\
+        \texttt{003-\allowbreak{}cobro-\allowbreak{}paquetes} & Cómo se cobran los productos de un paquete & Proyecto final \\
+        \texttt{004-estacion} & Saca el estado de la estación de \texttt{bar\_\allowbreak{}cocina} (3FN) & 6 \\
+        \texttt{005-vistas} & Una vista de reporte, una de seguridad y una actualizable & 10 \\
+        \texttt{006-historico} & Tabla para archivar comandas de eventos viejos & 10 \\
+        \texttt{007-auditoria} & Bitácora de cambios con un disparador & 11 \\
+        \texttt{008-\allowbreak{}procedimientos} & \texttt{registrar\_\allowbreak{}pago} y \texttt{cerrar\_\allowbreak{}evento} & 11 \\
+        \texttt{099-permisos} & Roles de la aplicación, de consulta y de administración & 4 \\
+        \texttt{100-\allowbreak{}permisos-\allowbreak{}procedimientos} & La aplicación cobra por el procedimiento, no por la tabla & 11 \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Migraciones del esquema, en el orden en que se aplican}
+    \label{tab:migraciones}
+\end{table}
+
+\subsection{El equipo}
+
+El equipo cambió durante el semestre. En la Práctica~2 cada uno analizó un proyecto asignado por su cuenta. El 14 de octubre se integraron Esparza Ramón Fernando Adán y Ramos Padrón Jesús Emmanuel, y el 3 de noviembre dejaron el equipo. Desde las Prácticas~4 y~5 somos dos: Damas Garnica Adrian y Hernandez Barrios Samuel Rodrigo. Por eso varias prácticas tienen una parte por integrante, con el trabajo firmado de cada uno.
 
 \subsection{Control de versiones}
 
-El código, la documentación y las evidencias del proyecto se administran con Git en un repositorio compartido en GitHub. Git registra cada cambio como una confirmación con su autor y su fecha, lo que permite reconstruir la historia del proyecto y recuperar cualquier versión anterior \parencite{chacon_progit}; GitHub agrega un repositorio remoto común y la revisión de cambios mediante \textit{pull requests} \parencite{github_repositories}.
+El código, la documentación y las evidencias viven en un repositorio de Git compartido en GitHub. Git guarda cada cambio como una confirmación con su autor y su fecha, así que podemos reconstruir la historia y regresar a cualquier versión \parencite{chacon_progit}; GitHub agrega el repositorio remoto común y la revisión de cambios con \textit{pull requests} \parencite{github_repositories}.
 
-El equipo adoptó un flujo de trabajo basado en ramas \parencite{atlassian_feature_branch}, representado en la Figura~\ref{fig:flujo-ramas}. La rama \texttt{main} contiene únicamente el trabajo revisado y entregado. Al iniciar una práctica se crea a partir de ella una rama de práctica, y cada sección de la práctica se desarrolla en una rama propia que sale de la rama de práctica. Al terminar una sección, sus cambios se integran a la rama de práctica mediante un \textit{pull request}, y al cerrar la práctica, la rama de práctica se integra a \texttt{main} con un \textit{pull request} revisado por otro integrante del equipo.
+Trabajamos con un flujo basado en ramas \parencite{atlassian_feature_branch}, como el de la Figura~\ref{fig:flujo-ramas}. En \texttt{main} solo está lo revisado y entregado. Al empezar una práctica sale de ahí una rama de práctica, y cada sección grande se trabaja en una rama propia que sale de la de práctica. Al terminar una sección se integra a la rama de práctica con un \textit{pull request}, y al cerrar la práctica, la rama de práctica se integra a \texttt{main} con un \textit{pull request} que revisa el otro integrante.
 
 \begin{figure}[H]
     \centering
@@ -63,46 +96,44 @@ El equipo adoptó un flujo de trabajo basado en ramas \parencite{atlassian_featu
     \label{fig:flujo-ramas}
 \end{figure}
 
-La revisión entre pares antes de cada integración permite detectar errores, proteger la rama principal y compartir el conocimiento entre los integrantes \parencite{github_pr_reviews}. A lo largo del proyecto se integraron cerca de cuarenta \textit{pull requests}, y cada integrante registró sus propias confirmaciones, de modo que el historial del repositorio funciona también como evidencia de la participación de cada uno.
+Revisar antes de integrar nos ayudó a encontrar errores, a proteger la rama principal y a que los dos supiéramos qué hizo el otro \parencite{github_pr_reviews}. A lo largo del semestre integramos más de cuarenta \textit{pull requests}, y cada quien hizo sus propias confirmaciones, así que el historial también es la evidencia de lo que aportó cada uno. Desde la Práctica~12, además, cada \textit{pull request} se prueba solo con integración continua, como contamos en el Capítulo~\ref{sec:pruebas-ci}.
 
 \subsection{Contenedores y gestor de bases de datos}
 
-El gestor de bases de datos se ejecuta en un contenedor de Docker. Un contenedor empaqueta una aplicación con todo lo que necesita para funcionar y la aísla del sistema anfitrión, de manera que se comporta igual en cualquier equipo \parencite{docker_what_is_container}. Esto resuelve un problema habitual en el trabajo en equipo: que la base funcione en la computadora de un integrante y no en la de otro por diferencias de versión o de configuración.
+El gestor corre en un contenedor de Docker. Un contenedor empaqueta una aplicación con todo lo que necesita y la aísla del sistema, así que se comporta igual en cualquier equipo \parencite{docker_what_is_container}. Eso resolvió un problema muy común al trabajar en equipo: que la base funcione en la computadora de uno y en la del otro no, por una versión o una configuración distinta.
 
-La definición del contenedor se encuentra en un archivo de Docker Compose que forma parte del repositorio y que se ha reutilizado sin cambios desde la Práctica~1. Sus parámetros principales se presentan en la Tabla~\ref{tab:entorno}.
+Todos los contenedores usan la misma imagen, \texttt{postgres:16.4-\allowbreak{}alpine}, con UTF-8 y la zona horaria \texttt{America/\allowbreak{}Mexico\_\allowbreak{}City}. Lo que cambia es para qué sirve cada uno, como se ve en la Tabla~\ref{tab:entorno}.
 
 \begin{table}[H]
     \centering
     \small
     \begin{tabularx}{\textwidth}
         {
-            >{\RaggedRight\arraybackslash}p{4cm}
+            >{\RaggedRight\arraybackslash}p{3.6cm}
+            >{\RaggedRight\arraybackslash}p{2.6cm}
             >{\RaggedRight\arraybackslash}X
         }
         \toprule
-        \textbf{Parámetro} & \textbf{Valor} \\
+        \textbf{Archivo} & \textbf{Contenedor} & \textbf{Para qué} \\
         \midrule
-        Gestor & PostgreSQL 16.4, sobre la imagen oficial \texttt{postgres:16.4-alpine} \\
-        Contenedor & \texttt{practica1-postgres} \\
-        Puerto publicado & \texttt{5432} en el anfitrión y en el contenedor \\
-        Volumen & \texttt{practica1-pgdata}, montado en el directorio de datos del gestor \\
-        Codificación & UTF-8 \\
-        Zona horaria & \texttt{America/Mexico\_City} \\
-        Credenciales & Variables de entorno, con valores por omisión para el entorno de desarrollo \\
+        \texttt{entorno/\allowbreak{}compose\allowbreak{}.yml} & \texttt{practica1-\allowbreak{}postgres} & El entorno de desarrollo desde la Práctica~1, en el puerto 5432, con el volumen \texttt{practica1-\allowbreak{}pgdata} \\
+        \texttt{entorno/\allowbreak{}practica6-\allowbreak{}8/} & \texttt{comandas-\allowbreak{}p68-\allowbreak{}db} & Arma la base normalizada y corre las trece consultas del álgebra con un solo comando \\
+        \texttt{entorno/\allowbreak{}practica9-\allowbreak{}12/} & \texttt{comandas-\allowbreak{}p912-\allowbreak{}db} & Arma la base con todas las migraciones, carga la universidad y corre las consultas y las pruebas de las Prácticas~9 a~12 \\
+        Servidor de la demo & \texttt{comandas-db} & La base de la demo en nuestro servidor, que se reinicia sola cada noche (Capítulo~\ref{sec:sistema-demo}) \\
         \bottomrule
     \end{tabularx}
     \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
-    \caption{Configuración del contenedor del gestor}
+    \caption{Contenedores del proyecto}
     \label{tab:entorno}
 \end{table}
 
-Los datos de un contenedor se pierden cuando este se elimina, salvo que se guarden en un volumen, que es un espacio de almacenamiento administrado por Docker e independiente del ciclo de vida del contenedor \parencite{docker_volumes}. Por ello, el directorio de datos de PostgreSQL se monta en un volumen con nombre. En la Práctica~1 se comprobó que la base y sus datos se conservan después de eliminar y volver a crear el contenedor. El puerto publicado permite, además, que las herramientas del equipo anfitrión, como el cliente \texttt{psql} o un administrador gráfico, se conecten al gestor como si estuviera instalado localmente \parencite{docker_publishing_ports}.
+Los datos de un contenedor se pierden cuando se borra, a menos que se guarden en un volumen, un espacio que administra Docker y que no depende del contenedor \parencite{docker_volumes}. Por eso el directorio de datos de PostgreSQL va en un volumen con nombre. En la Práctica~1 comprobamos que la base y sus datos siguen ahí después de borrar y volver a crear el contenedor. El puerto publicado deja que \texttt{psql} o un administrador gráfico se conecten al gestor como si estuviera instalado en la computadora \parencite{docker_publishing_ports}.
 
 \subsection{Automatización y organización del repositorio}
 
-Para que cualquier integrante pudiera reproducir el estado de la base y verificar que las reglas del esquema se cumplen, las tareas repetitivas se automatizaron con un archivo \texttt{Makefile}. Un solo comando levanta el contenedor, recrea una base de pruebas, ejecuta el esquema, las migraciones y los datos de ejemplo, y corre todas las pruebas: las instrucciones que deben ser rechazadas, los casos válidos y las pruebas de integridad referencial. Si alguna prueba no da el resultado esperado, el proceso se detiene e informa cuál falló. La carga de la base completa, las pruebas de permisos y los ejercicios de manipulación de datos cuentan con sus propios scripts, que leen las credenciales de variables de entorno y nunca las guardan en el repositorio.
+Para que cualquiera de los dos pudiera reproducir la base y comprobar que las reglas se cumplen, automatizamos lo repetitivo con un \texttt{Makefile}. Con \texttt{make -C sql pruebas} se levanta el contenedor, se recrea una base de pruebas con el esquema, las migraciones y los datos de ejemplo, y se corren todas las pruebas: las sentencias que deben rechazarse, los casos válidos y las de integridad referencial. Si alguna no da lo esperado, se detiene y dice cuál. La carga completa, los permisos y los ejercicios de manipulación tienen sus propios scripts, que leen las contraseñas de variables de entorno y nunca las guardan en el repositorio.
 
-El repositorio se organiza por tipo de contenido, como se muestra en la Tabla~\ref{tab:repositorio}. Además, desde la carpeta \texttt{web} se publica un sitio del proyecto mediante GitHub Pages.
+El repositorio se organiza por tipo de contenido, con una subcarpeta por práctica, como se ve en la Tabla~\ref{tab:repositorio}. Desde la carpeta \texttt{web} se publica, además, el sitio del proyecto con GitHub Pages.
 
 \begin{table}[H]
     \centering
@@ -115,12 +146,13 @@ El repositorio se organiza por tipo de contenido, como se muestra en la Tabla~\r
         \toprule
         \textbf{Carpeta} & \textbf{Contenido} \\
         \midrule
-        \texttt{docs} & Documentación de cada práctica en Markdown, enunciados y este documento en \LaTeX \\
-        \texttt{sql} & Esquema, migraciones, pruebas, script de carga, datos y sentencias de la Práctica~5 \\
+        \texttt{docs} & La documentación de cada práctica en Markdown, los enunciados, las presentaciones y este documento en \LaTeX \\
+        \texttt{sql} & Esquema, migraciones, pruebas, carga, datos y las consultas de cada práctica \\
         \texttt{modelo} & Diagramas entidad-relación, entidad-relación extendido y relacional \\
         \texttt{evidencias} & Capturas y salidas de la terminal de cada práctica \\
-        \texttt{entorno} & Definición del contenedor del gestor \\
+        \texttt{entorno} & Los contenedores del gestor \\
         \texttt{web} & Sitio del proyecto \\
+        \texttt{.github} & Los flujos de integración continua y de publicación del sitio \\
         \bottomrule
     \end{tabularx}
     \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}

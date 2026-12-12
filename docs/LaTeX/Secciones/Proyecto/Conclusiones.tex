@@ -63,3 +63,14 @@ El proyecto tiene las siguientes limitaciones, que conviene considerar al interp
 La base de datos es el primer componente de la versión profesional del sistema de comandas. El siguiente paso es la aplicación que la utiliza, cuyo diseño contempla un servidor y un cliente desarrollados en C++ con Qt: el servidor se ejecutará en el equipo de caja, junto al gestor, y atenderá a los clientes de meseros, cocina, bar y caja desde computadoras o teléfonos dentro de la red del salón, sin depender de internet. Como las reglas del negocio ya viven en la base, el servidor no debe duplicarlas, sino conectarse con el rol de la aplicación y traducir los errores del gestor en mensajes para el usuario.
 
 Además, quedan por resolver algunas decisiones de diseño que el desarrollo identificó: si la cocina debe agrupar los pedidos por ronda mediante una entidad propia, dónde se registrará la bitácora de operaciones del sistema y cómo se manejará el historial de roles si los cambios de puesto se vuelven frecuentes. Por último, las prácticas siguientes de la materia trabajarán sobre esta misma base las consultas de recuperación de datos, como combinaciones, subconsultas, agregaciones y análisis de rendimiento, que darán forma a los reportes de ventas e ingresos por evento y a la comparación entre el consumo real y lo presupuestado que pidió el cliente.
+
+\subsection{Conclusiones Personales}
+
+\subsubsection{Conclusión Damas Garnica Adrian}
+
+El desarrollo de este proyecto me permitió el entendimiento del desarrollo de una base de datos relacional, desde identificar los requerimientos de la base de datos, hasta la implementación de la misma por medio de un sistema gestor de base de datos. Durante el desarrollo del proyecto presentamos diversos problemas, al igual de oportunidades que nos llevaron a mejorar con cada práctica nuestro sistema hasta el punto de tener un trabajo final que cumpliera con los requerimientos de la materia, pero también llegar a tener un trabajo profesional que nos permita tener algo más que un trabajo escolar y más bien un proyecto que pueda ser utilizado en la vida real.
+
+\subsubsection{Conclusión Hernandez Barrios Samuel Rodrigo}
+
+El desarrollo de este proyecto me permitió comprender que una base de datos no se limita a almacenar información: también debe representar las reglas del negocio y permitir que se compruebe su cumplimiento. La normalización, las restricciones y los disparadores ayudaron a mantener la consistencia de los datos, mientras que las consultas analíticas y las pruebas reproducibles permitieron revisar el comportamiento del sistema desde distintos ángulos. La carga sintética fue útil para probar el esquema y sus operaciones, aunque no permite inferir patrones reales de consumo. Como siguiente paso, considero necesario conectar la base con la aplicación y contrastar sus reportes con datos reales del salón.
+

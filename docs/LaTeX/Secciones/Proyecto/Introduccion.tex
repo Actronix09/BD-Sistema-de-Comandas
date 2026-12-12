@@ -3,44 +3,52 @@
 \section{Introducción}
 \label{sec:introduccion}
 
-En esta sección se presenta el problema que da origen al proyecto, las razones que justifican el diseño de una base de datos para atenderlo, los objetivos que guiaron su desarrollo, los trabajos relacionados que se revisaron y el alcance del documento.
+Este documento junta en un solo lugar todo lo que hicimos durante el semestre para la base de datos del Sistema de Comandas Profesional: desde la entrevista con el cliente hasta la base que hoy corre en nuestro servidor y que cualquiera puede modificar desde el navegador. Cada capítulo corresponde a una o varias prácticas, y el detalle completo, con los scripts y las evidencias, está en el repositorio del equipo.
 
 \subsection{Planteamiento del problema}
 
-Los salones de eventos que ofrecen servicio de banquetes gestionan la toma y el seguimiento de las comandas, es decir, los pedidos de alimentos y bebidas que realiza cada mesa durante un evento, con comandas de papel, hojas de cálculo o aplicaciones genéricas que no fueron diseñadas para este giro. Con esta forma de operar, la información de los pedidos se duplica o se pierde entre el área de meseros, la cocina y la caja; no queda un registro histórico confiable de lo que se sirvió en cada evento ni de su costo; el inventario de insumos se controla de manera aproximada, lo que provoca faltantes o compras innecesarias; y la cuenta final de cada evento se elabora conciliando a mano varias comandas, lo que la vuelve lenta y propensa a errores.
+Los salones de eventos con servicio de banquetes suelen llevar las comandas (los pedidos de alimentos y bebidas de cada mesa durante un evento) en papel, en hojas de cálculo o en aplicaciones genéricas que no se hicieron para este giro. Eso trae problemas concretos:
 
-El salón que se tomó como caso de estudio atiende alrededor de quince eventos al mes, con unas veinte mesas por evento y dos o tres cuentas por mesa. Para atenderlo, el equipo contaba con un sistema de comandas desarrollado en un semestre anterior en la materia de Sistemas Operativos: una interfaz de terminal escrita en C que guardaba la información en archivos de texto. Ese sistema carecía de relaciones bien definidas, de normalización y de reglas de integridad, de modo que cualquier cambio en el negocio obligaba a modificar el programa y nada impedía que los archivos quedaran en un estado inconsistente.
+\begin{itemize}
+    \item La información de los pedidos se duplica o se pierde entre meseros, cocina y caja.
+    \item No queda un historial confiable de qué se sirvió en cada evento ni de cuánto costó.
+    \item Las existencias de insumos se llevan a ojo, así que hay faltantes o compras de más.
+    \item La cuenta final es lenta y se presta a errores, porque hay que juntar a mano varias comandas.
+\end{itemize}
 
-Por lo anterior, el problema que se atiende no consiste solamente en digitalizar la toma de comandas, sino en diseñar e implementar, con una metodología formal, la base de datos que sustente una versión profesional de ese sistema, capaz de representar eventos, mesas, cuentas, comandas, productos, ingredientes, personal y pagos sin perder la consistencia de la información.
+El salón que tomamos como caso de estudio atiende alrededor de quince eventos al mes, con unas veinte mesas por evento y dos o tres cuentas por mesa. Para atenderlo ya teníamos un sistema de comandas que hicimos en un semestre anterior, en Sistemas Operativos: una interfaz de terminal en C que guardaba todo en archivos de texto. No tenía relaciones bien definidas, ni normalización, ni reglas de integridad, así que cualquier cambio en el negocio obligaba a tocar el programa y nada impedía que los archivos quedaran en un estado inconsistente.
+
+Por eso el problema no era solo digitalizar la toma de comandas. Había que diseñar, con una metodología formal, la base de datos que sostuviera una versión profesional de ese sistema, capaz de representar eventos, mesas, cuentas, comandas, productos, ingredientes, personal y pagos sin perder la consistencia.
 
 \subsection{Justificación}
 
-El sistema de comandas constituye el núcleo operativo de un salón de eventos: de él dependen la asignación de mesas, el seguimiento de los pedidos, la disponibilidad de insumos y el cobro al cliente. Un modelo de datos mal estructurado produce inconsistencias que el personal descubre hasta el cierre del evento, cuando ya no es posible corregirlas, y limita la capacidad del sistema para adaptarse a nuevos requerimientos, como los paquetes contratados, las variantes de los productos o los reportes administrativos.
+El sistema de comandas es el núcleo del salón: de él dependen la asignación de mesas, el seguimiento de los pedidos, los insumos y el cobro. Con un modelo de datos mal hecho, los errores se descubren hasta el cierre del evento, cuando ya no hay forma de corregirlos. Pensemos en una mesa que pidió seis refrescos, de los que cocina solo vio cinco y caja cobró cuatro: con papel, nadie sabe cuál de los tres números es el bueno.
 
-Desde el punto de vista académico, el proyecto permite aplicar de forma integral los contenidos de la materia sobre un caso real y conocido por el equipo: el modelado entidad-relación y su versión extendida, la transformación al modelo relacional, la definición de datos con restricciones de dominio y de integridad referencial, el control de acceso y la manipulación de datos mediante transacciones. Contar con el sistema anterior como punto de comparación facilita identificar los errores de diseño que se cometieron y comprobar que el nuevo modelo los resuelve.
+En lo académico, el proyecto nos permitió aplicar toda la materia sobre un caso que ya conocíamos: el modelo entidad-relación y su versión extendida, el paso al modelo relacional, las restricciones de dominio y de integridad, los permisos, las transacciones, la normalización, el álgebra y el cálculo relacional, las vistas, los disparadores y los procedimientos. Tener el sistema anterior como punto de comparación nos ayudó a ver los errores de diseño que habíamos cometido y a comprobar que el nuevo modelo los resuelve.
 
-Desde el punto de vista práctico, una base de datos que hace cumplir por sí misma las reglas del negocio reduce los errores en la toma de comandas, permite conocer con precisión el consumo y las existencias de insumos y entrega cuentas correctas sin conciliación manual. Además, al concentrar las reglas en el gestor y no en el programa, cualquier aplicación que se conecte a la base, ya sea de escritorio, móvil o web, queda sujeta a las mismas validaciones.
+En lo práctico, una base que hace cumplir por sí misma las reglas del negocio reduce los errores al tomar comandas, dice con precisión cuánto queda de cada insumo y entrega cuentas correctas sin cuadrarlas a mano. Además, como las reglas viven en el gestor y no en el programa, cualquier aplicación que se conecte, de escritorio, de celular o web, queda sujeta a las mismas validaciones.
 
 \subsection{Objetivo general}
 
-Diseñar, implementar y comprobar una base de datos relacional para el sistema de comandas de un salón de eventos, que gestione de manera íntegra y consistente la información de eventos, mesas, cuentas, comandas, productos, ingredientes, personal y pagos, y que sirva de sustento a la versión profesional del sistema desarrollado previamente.
+Diseñar, implementar y comprobar una base de datos relacional para el sistema de comandas de un salón de eventos, que gestione de manera íntegra y consistente la información de eventos, mesas, cuentas, comandas, productos, ingredientes, personal y pagos, y que sostenga la versión profesional del sistema que habíamos hecho antes.
 
 \subsection{Objetivos específicos}
 
 \begin{enumerate}[label=\arabic*.]
-    \item Identificar los requerimientos de información del salón de eventos mediante una entrevista con el cliente y fundamentar los conceptos de bases de datos que guían el diseño.
-    \item Construir el modelo entidad-relación del sistema y extenderlo con los conceptos del modelo entidad-relación extendido que el caso requiere.
-    \item Transformar el modelo extendido en un esquema relacional mediante las reglas de transformación y ejecutarlo en PostgreSQL dentro de un contenedor de Docker.
-    \item Declarar los tipos de dato, dominios, restricciones y permisos que protejan las reglas del negocio desde el propio gestor.
-    \item Poblar la base de datos a partir de una fuente documentada, mediante un script de carga repetible y eficiente.
-    \item Comprobar la integridad referencial y el comportamiento de las operaciones de manipulación de datos mediante pruebas y transacciones.
+    \item Identificar los requerimientos del salón con una entrevista al cliente y fundamentar los conceptos de bases de datos que guían el diseño.
+    \item Construir el modelo entidad-relación del sistema y extenderlo con los conceptos del modelo entidad-relación extendido que el caso necesita.
+    \item Pasar el modelo extendido a un esquema relacional con las reglas de transformación y ejecutarlo en PostgreSQL dentro de un contenedor de Docker.
+    \item Declarar los tipos, dominios, restricciones y permisos que protegen las reglas del negocio desde el propio gestor.
+    \item Poblar la base a partir de una fuente documentada, con un script de carga repetible.
+    \item Comprobar la integridad referencial y las operaciones de manipulación de datos con pruebas y transacciones.
+    \item Normalizar el esquema a partir de sus dependencias funcionales y expresar consultas en álgebra y en cálculo relacional.
+    \item Agregar vistas, disparadores, procedimientos almacenados y permisos por procedimiento, y probarlos con integración continua.
+    \item Conectar la base a la aplicación del sistema de comandas y publicarla en una demo que se pueda usar desde cualquier navegador.
 \end{enumerate}
-
-\clearpage
 
 \subsection{Estado del arte}
 
-Para ubicar el proyecto respecto de trabajos recientes se revisaron tres estudios relacionados con los modelos de datos, la elección de un sistema gestor y la seguridad de la información. La Tabla~\ref{tab:estado-del-arte} resume cada uno y su relación con el proyecto.
+Para ubicar el proyecto revisamos tres estudios recientes sobre modelos de datos, la elección de un gestor y la seguridad de la información. La Tabla~\ref{tab:estado-del-arte} resume cada uno y qué tiene que ver con nuestro sistema.
 
 \begin{table}[H]
     \centering
@@ -62,21 +70,21 @@ Para ubicar el proyecto respecto de trabajos recientes se revisaron tres estudio
         \textcite{aguilar2023} &
         Revisión sistemática de la literatura sobre el modelado y la gestión de bases de datos NoSQL, sus tipos de datos y sus herramientas. &
         Identifica cuatro modelos NoSQL: clave-valor, documentos, columnas y grafos; el orientado a documentos es el más flexible y el más usado. &
-        Permite contrastar los modelos NoSQL con el modelo relacional que exigen las cuentas, los pagos y las comandas. \\
+        Nos sirvió para contrastar los modelos NoSQL con el modelo relacional que piden las cuentas, los pagos y las comandas. \\
 
         \midrule
 
         \textcite{taipalus2024} &
         Revisión de 117 estudios que comparan el desempeño de 44 sistemas gestores, junto con su rigor metodológico y su reproducibilidad. &
         Hay pocas comparaciones rigurosas y reproducibles; en general, los gestores NoSQL superan a los NewSQL en lectura y escritura. &
-        Sustenta que la elección del gestor considere la integridad y las transacciones, y no solo el desempeño. \\
+        Respalda que el gestor se elija por la integridad y las transacciones, y no solo por la velocidad. \\
 
         \midrule
 
         \textcite{machuca2022} &
         Revisión de catorce artículos publicados entre 2016 y 2021 sobre las metodologías de seguridad en bases de datos. &
-        El control de acceso es la estrategia más utilizada, seguida del cifrado y de la protección de bases de datos en la nube. &
-        Respalda la definición de roles y permisos distintos para la aplicación, la consulta y la administración. \\
+        El control de acceso es la estrategia más usada, seguida del cifrado y de la protección de bases de datos en la nube. &
+        Respalda que la aplicación, la consulta y la administración tengan roles y permisos distintos. \\
 
         \bottomrule
 
@@ -86,14 +94,36 @@ Para ubicar el proyecto respecto de trabajos recientes se revisaron tres estudio
     \label{tab:estado-del-arte}
 \end{table}
 
-Los tres trabajos son revisiones sistemáticas y coinciden en que ninguna tecnología de bases de datos es superior en términos absolutos: la elección depende de las necesidades del sistema. \textcite{taipalus2024} reporta que los gestores NoSQL superan a otras familias en velocidad de lectura y escritura; sin embargo, en un sistema de comandas una cuenta que no cuadra o un pago registrado dos veces afectan directamente la operación del salón, por lo que la integridad y la consistencia pesan más que la velocidad. Por esa razón se eligió PostgreSQL, un gestor relacional con soporte completo de transacciones y restricciones de integridad. De igual forma, lo reportado por \textcite{machuca2022} sobre el control de acceso se tradujo en roles con el mínimo privilegio, de modo que cada usuario de la base pueda realizar únicamente las operaciones que le corresponden.
+Lo primero que notamos es que los tres son revisiones sistemáticas: no proponen un sistema nuevo, sino que ordenan lo que otros ya publicaron. Y coinciden en algo: no existe una tecnología de bases de datos mejor en términos absolutos, la elección depende de lo que necesita cada sistema.
+
+\textcite{taipalus2024} reporta que los gestores NoSQL son más rápidos para leer y escribir. Pero en un sistema de comandas la velocidad no es lo que más pesa: un pago registrado dos veces o una cuenta que no cuadra al cierre afectan directamente al salón y a la confianza del cliente. Por eso decidimos priorizar la integridad y elegimos PostgreSQL, un gestor relacional con transacciones y restricciones de integridad. De la misma forma, lo que reportan \textcite{machuca2022} sobre el control de acceso lo aterrizamos en roles con el mínimo privilegio: cada usuario de la base solo puede hacer lo que le toca.
 
 \subsection{Alcance}
 
-El documento abarca la base de datos del sistema de comandas en todas sus etapas: el análisis del caso de estudio, el diseño conceptual con los modelos entidad-relación y entidad-relación extendido, el diseño lógico con el modelo relacional, la implementación física en PostgreSQL, la población con datos y las pruebas de integridad y de manipulación de datos. Cada etapa corresponde a una o varias de las prácticas de la materia, y su documentación detallada, junto con los scripts y las evidencias, se encuentra en el repositorio del equipo.
+El documento cubre la base de datos en todas sus etapas, una o varias prácticas por capítulo, como se ve en la Tabla~\ref{tab:alcance}. También incluye la aplicación que usa la base, porque es donde se ve que las reglas funcionan: el servidor, el cliente y la demo web.
 
-Quedan fuera de este documento la aplicación que utiliza la base de datos, cuyo cliente y servidor se desarrollan por separado, y el proyecto asignado por la materia, que se documenta de forma independiente.
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{2.6cm} >{\RaggedRight\arraybackslash}X}
+        \toprule
+        \textbf{Prácticas} & \textbf{Qué cubre} \\
+        \midrule
+        1 & Investigación, caso de estudio, entrevista con el cliente y modelo entidad-relación \\
+        2 y 3 & Modelo entidad-relación extendido, modelo relacional y primera implementación en PostgreSQL \\
+        4 y 5 & Dominios, permisos, población con datos e integridad referencial \\
+        6, 7 y 8 & Normalización, álgebra relacional y contenedor reproducible \\
+        9 a 12 & Cálculo relacional, vistas, consultas, disparadores, procedimientos, pruebas e integración continua \\
+        Proyecto final & El servidor en C, el cliente y la demo publicada \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Qué prácticas cubre cada parte del documento}
+    \label{tab:alcance}
+\end{table}
+
+Queda fuera el proyecto asignado por la materia, que documentamos por separado en su propio repositorio.
 
 \subsection{Organización del documento}
 
-Después de esta introducción, el marco teórico reúne los conceptos que sustentan el diseño y la sección de metodología describe la forma de trabajo y el entorno en que se desarrolló el proyecto. Enseguida se presentan el caso de estudio con sus requerimientos, el diseño conceptual y el diseño lógico de la base de datos. Las secciones siguientes describen su implementación en PostgreSQL, la población con datos y las pruebas de integridad referencial y de manipulación de datos. Por último, se presentan los resultados y las conclusiones del proyecto.
+Después de esta introducción vienen el marco teórico, con los conceptos que sostienen el diseño, y la metodología, con nuestra forma de trabajo y el entorno. Siguen el caso de estudio, el diseño conceptual y el diseño lógico. Luego la implementación en PostgreSQL, la población con datos y las pruebas de integridad. Los capítulos siguientes cubren la normalización, el álgebra y el cálculo relacional, las vistas y las consultas, los disparadores y los procedimientos, y las pruebas con integración continua. Cerramos con el sistema y su demo, y con los resultados y las conclusiones.

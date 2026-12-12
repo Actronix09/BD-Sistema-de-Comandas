@@ -3,15 +3,15 @@
 \section{Integridad referencial y manipulación de datos}
 \label{sec:integridad}
 
-En esta sección se presentan las claves foráneas del esquema y la acción referencial elegida para cada una, las pruebas con las que se comprobó su comportamiento, las operaciones de manipulación de datos y las transacciones realizadas sobre la base poblada, y los experimentos individuales en los que cada integrante analizó el efecto de cambiar una acción referencial. Este trabajo corresponde a la Práctica~5.
+En este capítulo mostramos qué acción referencial elegimos para cada clave foránea, cómo comprobamos que funcionan, qué sentencias de edición y qué transacciones probamos sobre la base poblada, y qué descubrimos cada uno al cambiar una acción en un experimento individual. Es la Práctica~5.
 
 \subsection{Claves foráneas y acciones referenciales}
 
-Cada relación del modelo extendido quedó representada por al menos una clave foránea: las diecisiete relaciones del inventario, junto con la jerarquía de Usuario y el atributo multivaluado, producen las veinticinco claves foráneas del esquema. Veintiuna son obligatorias y cuatro admiten nulos, en correspondencia con la cardinalidad mínima de su relación.
+Cada relación del modelo extendido quedó representada por al menos una clave foránea. Las diecisiete relaciones del inventario, la jerarquía de Usuario y el atributo multivaluado dan las veinticinco claves foráneas del esquema: veintiuna obligatorias y cuatro que admiten nulos, según la cardinalidad mínima de su relación.
 
-Para cada clave se eligió qué ocurre al borrar y al actualizar la fila referenciada, y la elección se justificó con una regla del negocio. El criterio general fue el siguiente: las filas que forman parte de su padre y no tienen sentido sin él, como las mesas y las cuentas de un evento, los organizadores, las filas de receta de un producto, el contenido de un paquete y las filas de cada subclase, se borran en cascada con su padre; en cambio, las filas que representan consumo, cobro, asignación de personal o un compromiso con el cliente, como las comandas, los pagos, los anticipos y los acuerdos de un paquete, impiden borrar a su padre, para conservar el historial y la atribución de responsabilidades. No se utilizó \texttt{SET NULL}, porque en este dominio una referencia opcional que ya existe registra a un responsable o un dato histórico que no debe perderse.
+Para cada una decidimos qué pasa al borrar y al actualizar la fila referenciada, y justificamos la decisión con una regla del negocio. Lo que forma parte de su padre y no tiene sentido sin él se borra en cascada: las mesas y las cuentas de un evento, sus organizadores, las filas de receta de un producto, el contenido de un paquete y las filas de cada subclase. En cambio, lo que representa consumo, cobro, asignación de personal o un compromiso con el cliente (las comandas, los pagos, los anticipos y los acuerdos de un paquete) impide borrar a su padre, para no perder el historial ni quién fue responsable de qué. No usamos \texttt{SET NULL}: en este dominio, una referencia opcional que ya existe registra a un responsable o un dato histórico que no debe perderse.
 
-Al actualizar, la cascada se usó donde corregir una clave no cambia el significado de la relación, como el número de un evento, y la restricción se usó para la identidad y el rol del personal, cuyo cambio alteraría la atribución de lo que ya se registró. La Tabla~\ref{tab:acciones} resume el resultado.
+Al actualizar, usamos la cascada donde corregir una clave no cambia el significado de la relación, como el número de un evento, y la restricción para la identidad y el rol del personal, porque cambiarlos alteraría la atribución de lo ya registrado. La Tabla~\ref{tab:acciones} resume el resultado.
 
 \begin{table}[H]
     \centering
@@ -33,20 +33,36 @@ Al actualizar, la cascada se usó donde corregir una clave no cambia el signific
 
 \subsection{Pruebas de integridad referencial}
 
-Las pruebas se ejecutan sobre la base de pruebas con los datos de ejemplo, dentro de una transacción que se revierte al terminar, de modo que no dejan cambios. Se probó una vez cada acción utilizada, contando los renglones afectados antes y después de la operación:
+Las pruebas corren sobre la base de pruebas con los datos de ejemplo, dentro de una transacción que se revierte al terminar, así que no dejan cambios. Probamos una vez cada acción que usamos, contando los renglones afectados antes y después:
 
 \begin{itemize}
-    \item \textbf{\texttt{ON DELETE RESTRICT}.} Borrar un ingrediente que forma parte de una receta es rechazado por el gestor, y la receta queda completa.
-    \item \textbf{\texttt{ON UPDATE CASCADE}.} Cambiar el número del evento 17 a 117 propaga el nuevo número a sus organizadores, mesas, cuentas, acuerdos, anticipos, comandas y pagos, y bajo el número anterior no queda ninguna fila.
-    \item \textbf{\texttt{ON UPDATE RESTRICT}.} Cambiar el identificador de un usuario que tiene su fila de mesero es rechazado, por lo que la jerarquía y la atribución del personal no se rompen.
-    \item \textbf{\texttt{ON DELETE CASCADE}.} Después de retirar las filas de historial que impiden el borrado, borrar el evento elimina también sus organizadores, mesas, cuentas y acuerdos.
+    \item \textbf{\texttt{ON DELETE RESTRICT}.} Borrar un ingrediente que forma parte de una receta es rechazado y la receta queda completa.
+    \item \textbf{\texttt{ON UPDATE CASCADE}.} Cambiar el número del evento 17 a 117 propaga el nuevo número a sus organizadores, mesas, cuentas, acuerdos, anticipos, comandas y pagos, y con el número anterior no queda ninguna fila.
+    \item \textbf{\texttt{ON UPDATE RESTRICT}.} Cambiar el identificador de un usuario que tiene fila de mesero es rechazado, de modo que la jerarquía y la atribución del personal no se rompen.
+    \item \textbf{\texttt{ON DELETE CASCADE}.} Después de retirar las filas de historial que lo impiden, borrar el evento elimina también sus organizadores, mesas, cuentas y acuerdos.
 \end{itemize}
 
-También se comprobó que una inserción con una clave foránea inexistente, como una mesa de un evento que no existe, es rechazada con el mensaje \texttt{violates foreign key constraint "fk\_mesa\_evento"}, y que por esa razón la carga debe insertar primero las tablas padre: la misma mesa se acepta en cuanto existe su evento. Por último, tres auditorías recorren el catálogo del gestor en busca de claves foráneas huérfanas, valores duplicados en columnas únicas y nulos en columnas obligatorias; las tres devolvieron cero filas.
+Comprobamos también que insertar con una clave foránea inexistente, como una mesa de un evento que no existe, se rechaza (Código~\ref{cod:fk}), y que por eso la carga tiene que insertar primero las tablas padre: la misma mesa se acepta en cuanto existe su evento. Por último, tres auditorías recorren el catálogo del gestor buscando claves foráneas huérfanas, duplicados en columnas únicas y nulos en columnas obligatorias; las tres devolvieron cero filas.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[style=terminalstyle, caption={Rechazo de una mesa sin evento}, label=cod:fk]
+=== FK inexistente: una mesa no puede apuntar a un evento ausente
+ momento | mesas
+---------+-------
+ antes   |     3
+NOTICE:  Error esperado: insert or update on table "mesa" violates
+         foreign key constraint "fk_mesa_evento"
+ momento | mesas
+---------+-------
+ despues |     3
+\end{lstlisting}
+\end{minipage}
+
+Resultado: \texttt{sql/\allowbreak{}practica5/\allowbreak{}pruebas-\allowbreak{}referenciales\allowbreak{}.sql} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica5/\allowbreak{}pruebas-\allowbreak{}referenciales\allowbreak{}.txt}.
 
 \subsection{Manipulación de datos}
 
-Las sentencias de manipulación de datos se escribieron a partir de situaciones reales del salón y se ejecutaron sobre una copia de la base poblada, con el rol de la aplicación salvo donde se indica otro. La Tabla~\ref{tab:dml} resume cada caso y su resultado.
+Escribimos las sentencias a partir de situaciones reales del salón y las ejecutamos sobre una copia de la base poblada, con el rol de la aplicación salvo donde se indica otro. La Tabla~\ref{tab:dml} resume cada caso.
 
 \begin{table}[H]
     \centering
@@ -73,15 +89,15 @@ Las sentencias de manipulación de datos se escribieron a partir de situaciones 
     \label{tab:dml}
 \end{table}
 
-La inserción con conflicto se resolvió con \texttt{ON CONFLICT DO UPDATE} sobre el índice que compara los nombres sin distinguir mayúsculas, de modo que \enquote{AGUACATE} se reconoció como el ingrediente existente. A diferencia de la carga masiva, aquí la cláusula sí pudo usarse, porque la tabla de ingredientes no tiene disparadores que se ejecuten antes de detectar el conflicto.
+La inserción con conflicto usa \texttt{ON CONFLICT DO UPDATE} sobre el índice que compara los nombres sin distinguir mayúsculas, así que \enquote{AGUACATE} se reconoció como el ingrediente existente. A diferencia de la carga masiva del Capítulo~\ref{sec:poblacion}, aquí sí pudimos usar la cláusula, porque la tabla de ingredientes no tiene disparadores que se ejecuten antes de detectar el conflicto.
 
 \subsubsection{Borrado lógico y borrado físico}
 
-El modelo ya contaba con un borrado lógico para las comandas: en lugar de eliminarlas, se cancelan, y el cálculo del total de la cuenta excluye las canceladas. Tanto el borrado lógico como el físico dejan el mismo total, pero solo el primero permite responder después qué se pidió, a qué precio, quién lo levantó y quién lo canceló. Borrar de verdad una comanda elimina ese rastro, deja sin explicación el inventario que ya se había descontado al prepararla y quita la protección de las claves foráneas, porque una comanda que existe impide borrar su cuenta, su producto y su mesero. Por ello, el borrado físico se reservó para los datos sin historia, como un borrador de paquete que nadie contrató, y además el rol de la aplicación no tiene permiso para borrar comandas.
+Las comandas ya tenían borrado lógico: en lugar de eliminarlas se cancelan, y el total de la cuenta excluye las canceladas. Los dos borrados dejan el mismo total, pero solo el lógico permite responder después qué se pidió, a qué precio, quién lo levantó y quién lo canceló. Borrar de verdad una comanda elimina ese rastro, deja sin explicación el inventario que ya se descontó y quita la protección de las claves foráneas, porque una comanda existente impide borrar su cuenta, su producto y su mesero. Por eso reservamos el borrado físico para datos sin historia, como un borrador de paquete que nadie contrató, y además el rol de la aplicación no tiene permiso de borrar comandas.
 
 \subsection{Transacciones}
 
-El primer caso es una transacción que toca tres tablas y debe quedar completa o no quedar. Al final de una cuenta, el cajero entrega las dos comandas pendientes, registra un pago de 130 pesos con 20 de propina y cierra la cuenta. Al capturar el pago, asigna la propina por error a un mesero que no atiende la mesa; en lugar de descartar todo, se regresa al punto de recuperación previo al pago, se registra el pago correcto y se confirma, como se muestra en el Código~\ref{cod:savepoint}. Al final, la cuenta quedó cerrada con saldo cero y un solo pago, y la entrega de las comandas, que ya era correcta, se conservó.
+El primer caso toca tres tablas y debe quedar completo o no quedar. Al final de una cuenta, el cajero entrega las dos comandas pendientes, registra un pago de 130 pesos con 20 de propina y cierra la cuenta. Al capturar el pago asigna la propina por error a un mesero que no atiende la mesa. En lugar de descartar todo, regresa al punto de recuperación anterior al pago, registra el correcto y confirma (Código~\ref{cod:savepoint}). La cuenta quedó cerrada con saldo cero y un solo pago, y la entrega de las comandas, que ya era correcta, se conservó.
 
 \noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=codigoC, language=SQL, caption={Transacción con punto de recuperación}, label=cod:savepoint, morekeywords={SAVEPOINT, ROLLBACK, COMMIT, BEGIN}]
@@ -107,13 +123,28 @@ COMMIT;
 \end{lstlisting}
 \end{minipage}
 
-El orden de las operaciones importa: el disparador del cierre no permite cerrar una cuenta con comandas sin terminar o con saldo, por lo que primero se entregan las comandas y se registra el pago.
+El orden importa: el disparador del cierre no deja cerrar una cuenta con comandas sin terminar o con saldo, así que primero se entregan las comandas y se registra el pago.
 
-El segundo caso es una transacción que falla a la mitad por una restricción. Una cuenta pide un café y cinco botellas de agua mineral, todos directo a preparación, cuando en el inventario solo quedan agua para cuatro. El café y las primeras cuatro botellas descuentan su receta, pero la quinta es rechazada por el disparador del inventario con el mensaje \texttt{no hay stock suficiente de "Agua mineral de 2 L"}, y a partir de ese error el gestor no acepta ninguna otra operación hasta que la transacción termine. Al revertirla, el número de comandas y las existencias del café y del agua volvieron exactamente a sus valores iniciales, lo que el script comprueba con aserciones: la base quedó como estaba, porque en un pedido no se entrega solo una parte. Lo único que no regresa es el contador de identificadores de las comandas, porque las secuencias no se revierten y los números ya utilizados quedan como un hueco.
+El segundo caso falla a la mitad por una restricción. Una cuenta pide un café y cinco botellas de agua mineral, todo directo a preparación, pero en el inventario solo alcanza para cuatro botellas. El café y las primeras cuatro descuentan su receta; la quinta la rechaza el disparador del inventario (Código~\ref{cod:stock}), y desde ese error el gestor no acepta otra operación hasta que la transacción termine. Al revertirla, el número de comandas y las existencias del café y del agua volvieron a sus valores iniciales, lo que el script comprueba con aserciones: en un pedido no se entrega solo una parte. Lo único que no regresa es el contador de identificadores de las comandas, porque las secuencias no se revierten y los números usados quedan como hueco.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[style=terminalstyle, caption={Fallo a la mitad de la transacción}, label=cod:stock]
+INSERT INTO comanda (...) SELECT 'en_preparacion', 231, 2, 95, 75, 156
+FROM generate_series(1, 5);
+ERROR:  no hay stock suficiente de "Agua mineral de 2 L" para preparar
+la comanda (quedan 0.575 pieza, la receta pide 1.000)
+SELECT count(*) FROM comanda;
+ERROR:  current transaction is aborted, commands ignored until end of
+transaction block
+ROLLBACK;
+\end{lstlisting}
+\end{minipage}
+
+Resultado: \texttt{sql/\allowbreak{}practica5/\allowbreak{}edicion-\allowbreak{}de-\allowbreak{}valores\allowbreak{}.sql} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica5/\allowbreak{}edicion-\allowbreak{}de-\allowbreak{}valores\allowbreak{}.txt}.
 
 \subsection{Experimentos individuales}
 
-Cada integrante eligió una clave foránea distinta, cambió su acción referencial de \texttt{RESTRICT} a \texttt{CASCADE} en una copia de la base y midió qué cambia al borrar una fila padre. La Tabla~\ref{tab:experimentos} resume ambos experimentos.
+Cada uno eligió una clave foránea distinta, cambió su acción de \texttt{RESTRICT} a \texttt{CASCADE} en una copia de la base y midió qué cambia al borrar una fila padre. La Tabla~\ref{tab:experimentos} resume ambos.
 
 \begin{table}[H]
     \centering
@@ -139,4 +170,6 @@ Cada integrante eligió una clave foránea distinta, cambió su acción referenc
     \label{tab:experimentos}
 \end{table}
 
-El primer experimento mostró, además, que el efecto de una cascada no se limita a la tabla que se modifica: como la cuenta ya se borraba en cascada con su evento, cambiar la acción de las comandas abre un camino para que borrar un evento sin pagos ni anticipos elimine también todas sus cuentas y comandas. El segundo mostró que una cascada puede alterar el menú y el inventario sin que nadie lo note, porque el producto sigue existiendo pero ya no descuenta el ingrediente borrado. Ambos experimentos concluyen que \texttt{CASCADE} corresponde cuando la fila hija no tiene sentido sin su padre, y que una comanda o una fila de receta sí lo tienen: la primera es la prueba de un consumo que debe cobrarse y la segunda es parte de la definición de un producto que sigue en el menú.
+Del primer experimento nos llamó la atención que el efecto de una cascada no se queda en la tabla que se modifica: como la cuenta ya se borraba en cascada con su evento, cambiar la acción de las comandas abre un camino para que borrar un evento sin pagos ni anticipos se lleve también todas sus cuentas y comandas. El segundo mostró que una cascada puede alterar el menú y el inventario sin que nadie lo note, porque el producto sigue existiendo pero ya no descuenta el ingrediente borrado. Los dos llegaron a lo mismo: \texttt{CASCADE} corresponde cuando la fila hija no tiene sentido sin su padre, y una comanda o una fila de receta sí lo tienen, porque la primera prueba un consumo que debe cobrarse y la segunda define un producto que sigue en el menú.
+
+Resultado: \texttt{sql/\allowbreak{}practica5/\allowbreak{}experimento-\allowbreak{}2.6-\allowbreak{}adrian\allowbreak{}.sql} y \texttt{experimento-\allowbreak 2.6-\allowbreak samy.sql} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica5/\allowbreak{}experimento-\allowbreak{}2.6-\allowbreak{}adrian\allowbreak{}.txt} y \texttt{experimento-\allowbreak 2.6-\allowbreak samy.txt}.
