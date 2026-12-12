@@ -1,6 +1,6 @@
 # Pendientes del proyecto
 
-**Actualizado:** 11-Diciembre-2026, en la noche: después de fusionar el #52, #53 y #54 aquí y el #3 y #4 en fuentes alternas
+**Actualizado:** 11-Diciembre-2026, en la noche: proyecto cerrado. Solo falta fusionar `cierre-final` aquí y `cierre-pendientes` en fuentes alternas
 
 | | |
 | :-- | :-- |
@@ -21,22 +21,22 @@
 | Prácticas 6, 7 y 8 · proyecto propio | ✔ | Los dos | Fusionado (#48 y #52), con el trabajo por integrante y la prueba en un clon limpio de Samy |
 | Prácticas 9 a 12 · proyecto propio | ✔ | Los dos | Fusionado (#49 y #54); el #50 es el PR que falla a propósito; clon limpio de Samy en el commit `60d346d` |
 | Documento final | ✔ | Los dos | [`Proyecto BD.pdf`](<docs/LaTeX/Proyecto BD.pdf>) cubre las Prácticas 1 a 12 y la demo, con las conclusiones personales (#53) |
-| Demo en lilyth | ✔ | Adrian | Al día hasta la Práctica 12: migraciones 001 a 100 y el servidor cobra con `CALL registrar_pago` |
-| Proyecto asignado · Prácticas 4 y 5 | ◐ | Samy | Faltan el 1.7.1 y el 1.7.2 en `integridad-almacen.md` |
+| Demo en lilyth | ✔ | Adrian | Al día hasta la Práctica 12: migraciones 001 a 100 y el servidor cobra con `CALL registrar_pago`. Probada desde el celular con datos móviles |
+| Proyecto asignado · Prácticas 4 y 5 | ✔ | Los dos | 1.7.1 a 2.5 en `integridad-almacen.md`; el 1.7.1 y el 1.7.2 están en la rama `cierre-pendientes` de fuentes alternas, por fusionar |
 | Proyecto asignado · Prácticas 6, 7 y 8 | ✔ | Los dos | Fusionado en el `main` de fuentes alternas (#3); prueba en un clon limpio de Adrian en el commit `06598a1` |
-| Proyecto asignado · Prácticas 9 a 12 | ◐ | Samy | El 3.4 ya está (#4); faltan las capturas de RelaX del cálculo |
-| Exposición final | ◐ | Los dos | Confirmar si ya se presentó |
+| Proyecto asignado · Prácticas 9 a 12 | ✔ | Samy | El 3.4, que es lo único que pide el enunciado sobre el proyecto asignado (#4) |
+| Exposición final | ✔ | Los dos | Al final no hubo presentación; la presentación quedó en `docs/exposicion/` |
 
 ---
 
-## Proyecto asignado: fuentes alternas → Samy
+## Proyecto asignado: fuentes alternas
 
 ### Prácticas 4 y 5 (`sismos-usgs/practicas-6-8/integridad-almacen.md`)
 
 | Ejercicio | Estado | Qué hay |
 | :-- | :--: | :-- |
-| 1.7.1 Carga repetible, todo o nada, con conteos y `COPY` | ◐ | La carga existe (dumps y ETL) y la prueba en un clon limpio la repitió desde cero, pero no hay sección que la justifique |
-| 1.7.2 Comparar lo cargado contra el artículo | ◐ | El README trae el hallazgo de las 74,927 fechas con un día de menos, pero no como entregable |
+| 1.7.1 Carga repetible, todo o nada, con conteos y `COPY` | ✔ | Sección 1.7.1: los seis requisitos del 1.4, `COPY` unas 12 veces más rápido que un `INSERT` por renglón y la prueba de todo o nada |
+| 1.7.2 Comparar lo cargado contra el artículo | ✔ | Sección 1.7.2: coincide en más de 300,000 sismos desde 1900; no se reproducen los 47 sismos ni los 5.5 millones de afectados de Jalisco 2017, y 74,927 fechas están un día antes |
 | 1.7.3 Tres restricciones de dominio, probadas en una copia | ✔ | Tres `CHECK` en `dim_tiempo` con `ROLLBACK` |
 | 2.3.4 Auditorías que deben salir vacías | ✔ | 0 huérfanas, 0 duplicados en 196,576 hechos |
 | 2.5 Hechos, dimensiones, grano y claves foráneas | ✔ | Sección 2.5 |
@@ -54,18 +54,9 @@
 
 | Ejercicio | Estado | Qué hay |
 | :-- | :--: | :-- |
-| Cálculo relacional | ◐ | `calculo.md` con cinco consultas; faltan las capturas de RelaX y la comparación de filas con PostgreSQL |
-| 3.4 Tres consultas analíticas con función de ventana | ✔ | `analiticas.md`, `consultas/analiticas.sql` y su evidencia. El checklist del README todavía la marca sin hacer |
+| Cálculo relacional (extra) | ✔ | `calculo.md` con cinco consultas; el enunciado no lo pide sobre el proyecto asignado |
+| 3.4 Tres consultas analíticas con función de ventana | ✔ | `analiticas.md`, `consultas/analiticas.sql` y su evidencia |
 
 ---
-
-## Demo web
-
-| Pendiente | Estado |
-| :-- | :--: |
-| Probar desde el celular con datos móviles | ✘ |
-| Plan B: el mismo contenedor en la laptop | ✘ |
-| Límite de peticiones | ✘ |
-| Preguntarle al profesor si le parece bien Tailscale Funnel | ✘ |
 
 `universidad_avanzada` solo vive en el contenedor `practica51-postgres`; no hay que borrarlo. El respaldo está en `sql/practica9-12/universidad/`.
