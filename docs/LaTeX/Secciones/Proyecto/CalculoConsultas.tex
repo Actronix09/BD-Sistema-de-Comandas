@@ -1,0 +1,445 @@
+\newpage
+
+\section{Cálculo relacional y consultas avanzadas}
+\label{sec:calculo-consultas}
+
+En este capítulo juntamos las partes 1, 2 y 3 de las Prácticas 9 a 12: escribimos consultas de nuestro proyecto en cálculo relacional, armamos la base desde cero con un solo comando, le agregamos vistas, la llevamos a otro gestor, archivamos las comandas viejas y cerramos con 30 consultas, el cuestionario 21 a 40 de \texttt{universidad\_\allowbreak{}avanzada} y un experimento con índices.
+
+\subsection{Cálculo relacional}
+
+El cálculo relacional es un lenguaje declarativo: no dice qué operadores aplicar y en qué orden, sino cómo es una fila del resultado \parencite{elmasri_navathe}. En el cálculo de tuplas cada variable recorre una relación entera (\textit{pago(p)}) y el resultado es $\{\, t \mid \mathit{condición}(t) \,\}$; en el de dominios cada variable vale una sola columna. Es lo más cercano a SQL: la variable es el alias de la tabla y el $\exists$ es un \texttt{EXISTS}.
+
+Escribimos cinco consultas de nuestro proyecto en cálculo de tuplas y las pasamos a SQL (Tabla~\ref{tab:calculo-cinco}). En todas, cada variable queda atada a su relación, así que ninguna es insegura. Como RelaX no acepta $\forall$, el «todos» de la consulta 5 lo escribimos como «no existe uno que no», igual que el ejemplo del enunciado.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{0.5cm}
+            >{\RaggedRight\arraybackslash}X
+            >{\RaggedRight\arraybackslash}p{3.6cm}
+            >{\RaggedRight\arraybackslash}p{2.8cm}
+            >{\raggedleft\arraybackslash}p{1.2cm}
+        }
+        \toprule
+        \textbf{\#} & \textbf{Pregunta} & \textbf{Cuantificador} & \textbf{SQL} & \textbf{Filas} \\
+        \midrule
+        1 & Eventos con algún pago por transferencia & $\exists$ & \texttt{EXISTS} & 3 \\
+        2 & Cuentas sin ningún pago & $\neg\exists$ & \texttt{NOT EXISTS} & 2 \\
+        3 & Productos que llevan jugo de limón & $\exists$ anidado, dos niveles & \texttt{EXISTS} dentro de \texttt{EXISTS} & 2 \\
+        4 & Meseros con una propina de más de 50 pesos & $\exists$ con una comparación & \texttt{EXISTS} & 2 \\
+        5 & Eventos con comandas y todas entregadas & $\forall$ como $\neg\exists\neg$, más un $\exists$ & \texttt{NOT EXISTS} & 6 \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Las cinco consultas en cálculo de tuplas}
+    \label{tab:calculo-cinco}
+\end{table}
+
+\subsubsection{Dos consultas con sus tres versiones}
+
+La primera es la más directa. ¿Qué eventos tuvieron al menos un pago por transferencia? En cálculo de tuplas, en álgebra (con la semirreunión $\ltimes$, que es como RelaX traduce el $\exists$) y en SQL:
+
+\[
+\begin{split}
+\{\, e.\mathit{numero\_evento},\ e.\mathit{tipo\_evento} \mid{} \\ & \quad evento(e) \wedge \exists p\,(pago(p) \\
+& \wedge\ p.\mathit{numero\_evento} = e.\mathit{numero\_evento} \\
+& \wedge\ p.\mathit{forma\_pago} = \text{'transferencia'}) \,\}
+\end{split}
+\]
+\[
+\pi_{\mathit{numero\_evento},\ \mathit{tipo\_evento}}\bigl(evento \ltimes \pi_{\mathit{numero\_evento}}(\sigma_{\mathit{forma\_pago}=\text{'transferencia'}}(pago))\bigr)
+\]
+
+\begin{lstlisting}[style=codigoC, language=SQL, caption={Consulta 1: el $\exists$ pasa tal cual a \texttt{EXISTS}}, label=cod:calculo-c1]
+SELECT e.numero_evento, e.tipo_evento
+  FROM evento e
+ WHERE EXISTS (SELECT 1
+                 FROM pago p
+                WHERE p.numero_evento = e.numero_evento
+                  AND p.forma_pago = 'transferencia')
+ ORDER BY e.numero_evento;
+\end{lstlisting}
+
+Devuelve los eventos 178, 179 y 180, que son los de los pagos 7367, 7402 y 7432 que revisamos a mano. La segunda es la que cuesta más, porque tiene un $\forall$. ¿Qué eventos tienen comandas y todas están entregadas?
+
+\[
+\begin{split}
+\{\, e.\mathit{numero\_evento},\ e.\mathit{tipo\_evento} \mid{} \\ & \quad evento(e) \\
+& \wedge\ \exists c\,(comanda(c) \wedge c.\mathit{numero\_evento} = e.\mathit{numero\_evento}) \\
+& \wedge\ \forall d\,(comanda(d) \wedge d.\mathit{numero\_evento} = e.\mathit{numero\_evento} \\
+& \qquad \rightarrow d.\mathit{estado} = \text{'entregada'}) \,\}
+\end{split}
+\]
+
+Como $a \rightarrow b$ es $\neg a \vee b$, el $\forall$ se reescribe como «no existe una comanda del evento que no esté entregada», y en álgebra queda como una diferencia. Antes de cada semirreunión proyectamos \texttt{numero\_\allowbreak{}evento}, porque \texttt{evento} y \texttt{comanda} también comparten la columna \texttt{estado}, y la reunión natural compararía el estado del evento con el de la comanda:
+
+\[
+\begin{split}
+& \pi_{\mathit{numero\_evento},\ \mathit{tipo\_evento}}\bigl(evento \ltimes \pi_{\mathit{numero\_evento}}(comanda)\bigr) \;- \\
+& \pi_{\mathit{numero\_evento},\ \mathit{tipo\_evento}}\bigl(evento \ltimes \pi_{\mathit{numero\_evento}}(\sigma_{\mathit{estado} \neq \text{'entregada'}}(comanda))\bigr)
+\end{split}
+\]
+
+\begin{lstlisting}[style=codigoC, language=SQL, caption={Consulta 5: el $\forall$ como doble negación}, label=cod:calculo-c5]
+SELECT e.numero_evento, e.tipo_evento
+  FROM evento e
+ WHERE EXISTS (SELECT 1 FROM comanda c
+                WHERE c.numero_evento = e.numero_evento)
+   AND NOT EXISTS (SELECT 1 FROM comanda d
+                    WHERE d.numero_evento = e.numero_evento
+                      AND NOT (d.estado = 'entregada'))
+ ORDER BY e.numero_evento;
+\end{lstlisting}
+
+Salen seis eventos (171, 176, 177, 178, 179 y 180) y faltan cuatro de los diez, por dos motivos distintos. El 231 está en curso y tiene una comanda pendiente. Los eventos 236, 237 y 240 todavía no tienen comandas, y sin el primer $\exists$ pasarían «por vacuidad», porque no existe ninguna comanda que no esté entregada. Ese $\exists$ es el que convierte «todas» en «todas, y hay al menos una».
+
+\subsubsection{Cómo lo comprobamos}
+
+Las cinco corren en PostgreSQL y devuelven lo que esperábamos al revisarlas contra la muestra. Además, pegamos las cinco expresiones en la pestaña TRC de RelaX \parencite{relax}, con el mismo grupo de datos de las Prácticas 6 a 8, y comparamos filas: las cinco dieron lo mismo en RelaX y en PostgreSQL. La Figura~\ref{fig:relax-c5} muestra la quinta, donde se ve cómo RelaX traduce el cálculo a álgebra, con la semirreunión para el $\exists$ y la diferencia para el $\neg\exists$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\linewidth, height=0.6\textheight, keepaspectratio]{../../evidencias/practica9-12/relax/1.1-c5.png}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Consulta 5 en la pestaña TRC de RelaX}
+    \label{fig:relax-c5}
+\end{figure}
+
+Resultado: \texttt{sql/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}calculo/\allowbreak{}correr\allowbreak{}.sh} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}1-\allowbreak{}calculo\allowbreak{}.txt} y \texttt{1-\allowbreak{}relax-\allowbreak{}comprobacion\allowbreak{}.txt}.
+
+\subsubsection{Dominios y la división}
+
+Escribimos también la consulta 3 en cálculo de dominios. Ahí las relaciones se escriben con todas sus columnas, en orden, y repetir una letra es lo que une: la consulta necesita once variables contra las tres de tuplas, y ocho no hacen nada más que ocupar un lugar. Nos quedamos con tuplas por dos razones: si se agrega una columna a \texttt{producto}, la versión de dominios deja de ser válida y la de tuplas no se entera, y además se parece más a SQL.
+
+La división de las Prácticas 6 a 8 (ingredientes que llevan todas las bebidas preparadas) la escribimos en los tres lenguajes y comparamos qué dice cada uno (Tabla~\ref{tab:como-que}). Los tres devolvieron los mismos dos ingredientes, el jugo de limón y la sal. Un cuidado al pasar de álgebra a cálculo: la división solo considera ingredientes que aparecen en \texttt{receta}, y en el cálculo eso no sale solo, así que agregamos un $\exists r$ para que un ingrediente sin receta no se colara por vacuidad. Es el mismo caso del evento sin comandas.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{3cm}
+            >{\RaggedRight\arraybackslash}p{1.6cm}
+            >{\RaggedRight\arraybackslash}X
+        }
+        \toprule
+        \textbf{Lenguaje} & \textbf{Dice} & \textbf{Por qué} \\
+        \midrule
+        Álgebra relacional & Cómo & Es una receta de operadores: elegir las preparadas, proyectar, dividir ($\div$) y reunir con \texttt{ingrediente} \\
+        Cálculo de tuplas & Qué & Describe cómo es una fila del resultado: un ingrediente tal que no existe una preparada sin él \\
+        SQL & Qué, casi & El \texttt{NOT EXISTS} doble es la misma frase del cálculo; el gestor decide el plan, y solo el \texttt{ORDER BY} es procedimental \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{La división en los tres lenguajes}
+    \label{tab:como-que}
+\end{table}
+
+\subsection{La base desde cero}
+
+Queríamos poder tirar la base entera y volver a tenerla igual con un solo comando, sin acordarnos de qué migración va antes de cuál. Eso hace \texttt{sql/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}2.1-\allowbreak{}base-\allowbreak{}desde-\allowbreak{}cero\allowbreak{}.sh}: borra la base con \texttt{DROP DATABASE IF EXISTS ... WITH (FORCE)}, la crea, aplica el esquema y las migraciones, carga los datos y cuenta los renglones de cada tabla. Como empieza por el \texttt{DROP}, se puede correr las veces que se quiera.
+
+Lo más delicado es el orden de las migraciones, que el script toma por su número y no de una lista a mano: la 1 a la 3 van antes de la carga, la 99 da los permisos, la 4 normaliza \texttt{bar\_\allowbreak{}cocina} sobre la base ya poblada y de la 5 en adelante corren al final. Así, si alguien agrega una migración 009, el script la toma sin tocarlo. Dos cosas podían fallar sin que \texttt{psql} protestara y las cubrimos: \texttt{poblar.sql} revierte toda la carga si rechaza un solo renglón pero termina con éxito (el script revisa el archivo de rechazos y se detiene si trae algo), y cada migración corre con \texttt{ON\_\allowbreak{}ERROR\_\allowbreak{}STOP}. También se niega a borrar \texttt{postgres}, las plantillas y las bases \texttt{comandas} y \texttt{comandas\_\allowbreak{}pruebas}, para que un nombre mal escrito no se lleve la base buena.
+
+La entrega pedía correrlo dos veces seguidas y guardar la segunda. Cada corrida tarda unos tres minutos y medio, casi todos en la carga, y las dos dieron los mismos números: 61,811 renglones en 20 tablas (por ejemplo 37,528 comandas, 9,640 pagos y 7,515 cuentas). \texttt{bitacora} y \texttt{comanda\_\allowbreak{}historica} salen en cero a propósito, porque la primera se llena cuando alguien edita datos y la segunda con el archivado que veremos abajo. Que dos corridas den lo mismo es lo que buscábamos: la base no depende de lo que hubiera antes.
+
+Resultado: \texttt{2.1-\allowbreak{}base-\allowbreak{}desde-\allowbreak{}cero\allowbreak{}.sh} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}2.1-\allowbreak{}segunda-\allowbreak{}corrida\allowbreak{}.txt}.
+
+\subsection{Vistas}
+
+Una vista es una consulta con nombre: no guarda renglones, guarda la forma de pedirlos \parencite{postgres_createview}. Hicimos tres, cada una para algo distinto, y las pusimos en la migración \texttt{sql/\allowbreak{}migraciones/\allowbreak{}005-\allowbreak{}vistas\allowbreak{}.sql}, porque todo cambio al esquema va en una migración numerada (Tabla~\ref{tab:vistas}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{4.3cm}
+            >{\RaggedRight\arraybackslash}p{1.8cm}
+            >{\RaggedRight\arraybackslash}X
+            >{\RaggedRight\arraybackslash}p{2.6cm}
+        }
+        \toprule
+        \textbf{Vista} & \textbf{Uso} & \textbf{Qué hace} & \textbf{¿Actualizable?} \\
+        \midrule
+        \texttt{v\_\allowbreak{}venta\_\allowbreak{}evento\_\allowbreak{}mesero} & Reporte & Una fila por evento y mesero: cuentas, comandas y total vendido, sin contar canceladas & No \\
+        \texttt{v\_\allowbreak{}usuario\_\allowbreak{}consulta} & Seguridad & Solo \texttt{id\_\allowbreak{}usuario}, \texttt{nombre}, \texttt{usuario} y \texttt{rol}; sin contraseña ni fecha de nacimiento & Sí, pero nadie puede escribir \\
+        \texttt{v\_\allowbreak{}bebida} & Edición & Las bebidas de \texttt{producto}, con \texttt{WITH LOCAL CHECK OPTION} & Sí \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Las tres vistas}
+    \label{tab:vistas}
+\end{table}
+
+La de reporte existe porque preguntar cuánto vendió un mesero en un evento obliga a juntar cinco tablas (\texttt{comanda}, \texttt{cuenta}, \texttt{evento}, \texttt{mesero} y \texttt{usuario}), y nadie quiere reescribir esa consulta cada vez. Para comprobar que la vista no inventa nada, la prueba suma todo lo que devuelve y lo compara con la consulta larga hecha a mano: las dos dan 2,261,185.00.
+
+La de seguridad es la que más nos gustó, porque resuelve algo concreto. El rol \texttt{comandas\_\allowbreak{}consulta} de la Práctica 4 leía \texttt{usuario} columna por columna, todas menos la contraseña. Ahora lee la vista y ya no tiene permiso sobre la tabla:
+
+\begin{lstlisting}[style=codigoC, language=SQL, caption={Seguridad con una vista}, label=cod:vista-seguridad]
+GRANT SELECT ON v_usuario_consulta TO comandas_consulta;
+REVOKE SELECT ON usuario FROM comandas_consulta;
+\end{lstlisting}
+
+El rol puede leer la vista aunque no la tabla porque la vista se ejecuta con los permisos de su dueño: el dueño abre la puerta y la vista decide qué se asoma \parencite{postgres_privileges}. Con \texttt{SET ROLE comandas\_\allowbreak{}consulta}, un \texttt{SELECT} sobre \texttt{usuario} da \texttt{permission denied for table usuario}, pedir \texttt{contrasena\_\allowbreak{}hash} a la vista da \texttt{column "contrasena\_\allowbreak{}hash" does not exist}, y contar la vista devuelve los 200 usuarios. La migración debe correr después de la 099; si no, esa volvería a darle al rol sus permisos por columna. También le quitamos el permiso a la vista \texttt{v\_\allowbreak{}usuario} del esquema original, porque trae la fecha de nacimiento.
+
+La tercera la hicimos para ver qué acepta el gestor. \texttt{v\_\allowbreak{}bebida} sale actualizable sin que escribamos nada más, porque cumple lo que PostgreSQL exige: un solo \texttt{FROM} con una tabla, sin \texttt{DISTINCT}, \texttt{GROUP BY} ni agregados. La prueba sube 5 pesos una bebida por la vista (la 50 pasó de 30.00 a 35.00) y la fila de \texttt{producto} cambia igual; pasar una bebida a «alimentos» con el administrador falla con \texttt{new row violates check option for view "v\_\allowbreak{}bebida"}. En cambio \texttt{v\_\allowbreak{}venta\_\allowbreak{}evento\_\allowbreak{}mesero} no se puede actualizar: un \texttt{UPDATE} de \texttt{total\_\allowbreak{}vendido} da \texttt{cannot update view}, porque cada renglón sale de sumar muchas comandas y el gestor no sabría cuáles tocar.
+
+Resultado: \texttt{sql/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}pruebas/\allowbreak{}22-\allowbreak{}vistas\allowbreak{}.sql} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}2.2-\allowbreak{}vistas\allowbreak{}.txt}.
+
+\subsection{Portabilidad a otro gestor}
+
+Elegimos SQLite 3.54.1 como segundo gestor porque ya lo teníamos y corre sin servidor. Llevamos 11 de las 18 tablas (las de nuestras cinco consultas y las que necesitan por sus claves foráneas) con sus datos reales: 240 eventos, 37,528 comandas y 9,640 pagos. El script \texttt{sql/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}portabilidad/\allowbreak{}correr-\allowbreak{}sqlite\allowbreak{}.sh} las arma desde cero, ejecuta las cinco consultas en los dos gestores y las compara.
+
+La primera sorpresa fue la carga. El \texttt{.import} de SQLite trata un campo vacío como cadena vacía y no como \texttt{NULL}, y con eso nuestros \texttt{CHECK} se rompen. Lo resolvimos importando a tablas de paso y copiando con \texttt{NULLIF(columna, '')}. Al final los conteos de las 11 tablas coincidieron y \texttt{PRAGMA foreign\_\allowbreak{}key\_\allowbreak{}check} no encontró claves rotas. La Tabla~\ref{tab:portabilidad} resume qué se pudo llevar tal cual.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{4.4cm}
+            >{\centering\arraybackslash}p{1.9cm}
+            >{\RaggedRight\arraybackslash}X
+        }
+        \toprule
+        \textbf{Elemento} & \textbf{¿Igual?} & \textbf{Qué hicimos en SQLite} \\
+        \midrule
+        \texttt{CHECK} y claves foráneas & $\checkmark$ & Igual, pero hay que encender \texttt{PRAGMA foreign\_\allowbreak{}keys = ON} en cada conexión \\
+        Índices parciales y columnas generadas & $\checkmark$ & Misma sintaxis, con otra expresión por dentro en las generadas \\
+        \texttt{GENERATED ... AS IDENTITY} & $\times$ & \texttt{INTEGER PRIMARY KEY} \\
+        Dominio \texttt{dinero} & $\times$ & \texttt{NUMERIC} en cada columna, porque no hay dominios \\
+        \texttt{TIMESTAMPTZ}, \texttt{AT TIME ZONE} & $\times$ & Texto en UTC y desfase fijo con \texttt{strftime} \\
+        \texttt{ILIKE}, \texttt{::}, \texttt{btrim}, \texttt{EXTRACT} & $\times$ & \texttt{LIKE}, \texttt{CAST}, \texttt{trim} y \texttt{strftime} \\
+        Expresión regular \texttt{\textasciitilde} del usuario & $\times$ & Una combinación de \texttt{length} y \texttt{GLOB}, porque SQLite no trae regex \\
+        \texttt{DISTINCT ON} (Q4) & $\times$ & \texttt{row\_\allowbreak{}number() OVER (PARTITION BY ...)} \\
+        Q2 y Q3 completas & $\checkmark$ & Sin ningún cambio \\
+        Disparadores, funciones PL/pgSQL, vistas y roles & $\times$ & No se llevaron \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Qué sobrevivió al cambio de gestor}
+    \label{tab:portabilidad}
+\end{table}
+
+Las cinco consultas coincidieron en renglones (6, 10, 3, 10 y 12) una vez que normalizamos la presentación, porque PostgreSQL imprime \texttt{13840.00} y SQLite \texttt{13840}. Desempatamos el \texttt{ORDER BY} por clave en Q2 y Q4, porque el desempate natural depende del gestor.
+
+Lo más peligroso de cambiar de gestor no son los errores, sino lo que sigue corriendo y devuelve otra cosa:
+
+\begin{itemize}
+    \item Insertar un evento con \texttt{fecha = '31 de febrero'} y \texttt{asistentes = 'muchos'} da error en PostgreSQL, y SQLite lo acepta y lo guarda como texto. Con \texttt{STRICT} rechaza lo segundo, pero la fecha sigue siendo texto libre.
+    \item \texttt{0.1 + 0.2 = 0.3} es verdadero en PostgreSQL (usa \texttt{NUMERIC}) y falso en SQLite (usa \texttt{REAL}), así que en dinero habría que guardar centavos como enteros.
+    \item En MySQL y MariaDB el operador \texttt{||} no concatena sino que es un \texttt{OR}, y nuestro esquema lo usa en la columna \texttt{folio} de \texttt{cuenta} y en Q2. No lo probamos, pero es lo primero que vigilaríamos: no habría error, solo ceros.
+\end{itemize}
+
+Lo que de verdad atoraría una migración son las reglas del negocio escondidas en disparadores. Tenemos 13 disparadores y 10 funciones en PL/pgSQL, y ninguno se llevó. SQLite no tiene funciones almacenadas ni \texttt{IF} dentro de un disparador, no difiere disparadores (y la especialización total de \texttt{usuario} depende de uno diferido) y no tiene roles, así que la seguridad de la Práctica 4 se perdería.
+
+Resultado: \texttt{correr-\allowbreak{}sqlite\allowbreak{}.sh} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}2.3-\allowbreak{}portabilidad\allowbreak{}.txt}.
+
+\subsection{Histórico de comandas y edición en lote}
+
+Las comandas de una boda de hace dos años no se consultan casi nunca, pero hacen lenta la tabla que se usa todos los días y tampoco se pueden tirar, porque son el registro de lo vendido. Decidimos archivarlas: pasarlas a una tabla histórica y sacarlas de \texttt{comanda}. Es la oportunidad de juntar lo de la Práctica 5 (\texttt{INSERT ... SELECT}, \texttt{UPDATE} con subconsulta y \texttt{DELETE}) en una sola situación real.
+
+La migración \texttt{sql/\allowbreak{}migraciones/\allowbreak{}006-\allowbreak{}historico\allowbreak{}.sql} crea \texttt{comanda\_\allowbreak{}historica}, con las mismas columnas y \texttt{CHECK} que \texttt{comanda} más \texttt{archivado\_\allowbreak{}el}, y agrega \texttt{evento.archivado\_\allowbreak{}el}. Tomamos tres decisiones: sin claves foráneas, para que el histórico sobreviva a que algún día se borre una cuenta o un producto viejo; con la misma clave primaria \texttt{id\_\allowbreak{}comanda}, para que una comanda no esté dos veces; y sin disparadores, porque los de \texttt{comanda} protegen el flujo del salón y un renglón archivado ya no se mueve.
+
+El script \texttt{sql/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}2.4-\allowbreak{}archivar\allowbreak{}.sql} archiva en una transacción \parencite{postgres_transactions} los eventos finalizados hace más de 12 meses, solo con comandas entregadas o canceladas (Tabla~\ref{tab:lote}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\centering\arraybackslash}p{0.8cm}
+            >{\RaggedRight\arraybackslash}p{4cm}
+            >{\RaggedRight\arraybackslash}X
+        }
+        \toprule
+        \textbf{Paso} & \textbf{Sentencia} & \textbf{Qué hace} \\
+        \midrule
+        1 & \texttt{INSERT ... SELECT} & Copia a \texttt{comanda\_\allowbreak{}historica} las comandas de esos eventos que aún no estén ahí \\
+        2 & \texttt{UPDATE evento} & Marca con la fecha de hoy los eventos cuyas comandas quedaron todas copiadas \\
+        3 & \texttt{DELETE FROM comanda} & Borra solo lo que ya está en el histórico \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Los tres pasos del archivado}
+    \label{tab:lote}
+\end{table}
+
+El orden importa: si primero borráramos y después copiáramos, un error a medias perdería comandas. Por eso el \texttt{DELETE} no repite el criterio de fechas, sino que pregunta si la comanda ya está en el histórico. Corre con el rol \texttt{comandas\_\allowbreak{}admin}, porque la aplicación no borra comandas y no queremos que empiece por esto. Antes del \texttt{COMMIT} un bloque \texttt{DO} lanza una excepción si algo no cuadra. Revisamos también que ninguno de los seis disparadores de \texttt{comanda} es de \texttt{DELETE}, y que ninguna tabla apunta a \texttt{comanda}, así que borrar no descuenta stock ni rompe claves.
+
+Salieron 28,498 comandas de 172 eventos: \texttt{comanda} pasó de 37,528 a 9,030 y \texttt{comanda\_\allowbreak{}historica} de 0 a 28,498, con el mismo total. Las seis comprobaciones del script (nada perdido, mismo importe, se movieron las que tocaban, ninguna en las dos tablas, ninguna clave repetida y ningún evento archivado con comandas vivas) dieron verdadero, y repetir el script no mueve nada (\texttt{INSERT 0 0}, \texttt{UPDATE 0}, \texttt{DELETE 0}).
+
+Nos dimos cuenta de un efecto secundario: la vista \texttt{v\_\allowbreak{}cuenta} calculaba el total sumando solo \texttt{comanda}, así que una cuenta archivada quedaba con total 0 y saldo negativo. La 006 la redefine con las mismas columnas sumando las dos tablas, y la prueba \texttt{24-\allowbreak{}archivar\allowbreak{}.sql}, que corre dentro de \texttt{BEGIN ... ROLLBACK}, guarda el saldo de todas las cuentas antes de archivar y comprueba que es el mismo después. Esa prueba también verifica que \texttt{comandas\_\allowbreak{}app} no puede borrar de ninguna de las dos tablas.
+
+Resultado: \texttt{2.4-\allowbreak{}archivar\allowbreak{}.sql} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}2.4-\allowbreak{}archivar\allowbreak{}.txt}; \texttt{24-\allowbreak{}archivar\allowbreak{}.sql} $\rightarrow$ \texttt{2.4-\allowbreak{}pruebas\allowbreak{}.txt}.
+
+\subsection{Las 30 consultas}
+
+Escribimos 30 consultas sobre el Sistema de Comandas, todas contra el esquema \texttt{public}. Cada una es un archivo de \texttt{sql/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}consultas/}, \texttt{correr.sh} las ejecuta en orden y para poder comprobar los resultados a mano casi siempre acotamos a un evento chico, el 92 o el 173. La Tabla~\ref{tab:treinta} las agrupa por tipo.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{4.4cm}
+            >{\RaggedRight\arraybackslash}p{2.2cm}
+            >{\RaggedRight\arraybackslash}X
+        }
+        \toprule
+        \textbf{Tema} & \textbf{Consultas} & \textbf{Filas devueltas} \\
+        \midrule
+        Proyección, duplicados y orden & 01, 02 & 15, 6 \\
+        Condiciones (\texttt{LIKE}, \texttt{BETWEEN}, \texttt{IN}, \texttt{NULL}) & 03 a 05 & 5, 7, 1 \\
+        Funciones agregadas & 06 a 08 & 1, 1, 1 \\
+        Agrupación & 09 a 11 & 3, 2, 2 \\
+        Reunión & 12 a 16 & 8, 10, 22, 2, 5 \\
+        Operaciones de conjuntos & 17 a 19 & 4, 1, 5 \\
+        Subconsultas en \texttt{WHERE} & 20 a 22 & 11, 4, 1 \\
+        Subconsultas en \texttt{FROM} & 23, 24 & 8, 5 \\
+        Subconsultas correlacionadas & 25 a 27 & 4, 4, 1 \\
+        Consultas analíticas & 28 a 30 & 3, 17, 7 \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Las 30 consultas por tipo}
+    \label{tab:treinta}
+\end{table}
+
+Cada resultado lo comprobamos a mano contra los datos, y varias consultas existen para enseñar una trampa. La 05 cuenta los pagos del evento 92 sin propina de tres maneras: \texttt{IS NULL} da 3, \texttt{= NULL} da 0 porque compara con «desconocido» y \texttt{<> 0} da 4, porque los nulos desaparecen sin avisar. En la 08, el evento 232 todavía no tiene comandas, y por eso \texttt{COUNT} da 0 pero \texttt{SUM}, \texttt{AVG} y \texttt{MAX} dan \texttt{NULL}: en un reporte conviene un \texttt{COALESCE}. Dos consultas, la 13 y la 14, existen para mostrar dónde una reunión interna perdería filas. Las dos que siguen son las más representativas.
+
+\begin{lstlisting}[style=codigoC, language=SQL, caption={Consulta 13: la reunión externa conserva los eventos sin cuentas}, label=cod:consulta-13]
+SELECT e.numero_evento, e.fecha, e.estado,
+       count(c.secuencial) AS cuentas
+  FROM evento e
+  LEFT JOIN cuenta c ON c.numero_evento = e.numero_evento
+ WHERE e.numero_evento >= 231
+ GROUP BY e.numero_evento, e.fecha, e.estado
+ ORDER BY e.numero_evento;
+\end{lstlisting}
+
+Con \texttt{JOIN} solo saldría el evento 231 (29 cuentas); los nueve eventos programados, que ya tienen mesas pero todavía no cuentas, desaparecerían. Con \texttt{LEFT JOIN} salen las 10 filas, y usamos \texttt{count(c.secuencial)} y no \texttt{count(*)}, que daría 1 en los renglones sin cuenta.
+
+\begin{lstlisting}[style=codigoC, language=SQL, caption={Consulta 29: los dos productos más caros de cada categoría, con empates}, label=cod:consulta-29]
+SELECT categoria, nombre, precio, lugar
+  FROM (SELECT categoria, nombre, precio,
+               RANK() OVER (PARTITION BY categoria
+                            ORDER BY precio DESC) AS lugar
+          FROM producto) r
+ WHERE lugar <= 2
+ ORDER BY categoria, lugar, nombre;
+\end{lstlisting}
+
+Con \texttt{RANK} los empates comparten lugar: en alimentos nueve productos cuestan 120 pesos y todos son lugar 2, y por eso salen 17 filas. Con \texttt{ROW\_\allowbreak{}NUMBER} veríamos uno por categoría y perderíamos los empates. Comprobamos con \texttt{max(precio)} por categoría (200, 180 y 50).
+
+Resultado: \texttt{sql/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}consultas/\allowbreak{}correr\allowbreak{}.sh} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}3.1-\allowbreak{}consultas\allowbreak{}.txt}.
+
+\subsection{Cuestionario 21 a 40 de universidad\_avanzada}
+
+Contestamos las preguntas 21 a 40 de \texttt{universidad\_\allowbreak{}avanzada}, que habían quedado pendientes de la Práctica 5.1, partiendo de las respuestas de entonces y cambiando solo lo que el enunciado nuevo pide. Cuando una pregunta pide «el más» o «la más», la consulta debe seguir bien si hay empate, y tres respuestas no lo cumplían (Tabla~\ref{tab:cuestionario}). Para comparar contra el máximo usamos una subconsulta sobre una CTE, porque se lee igual que la pregunta y no hay que escribir el máximo dos veces.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{4.4cm}
+            >{\RaggedRight\arraybackslash}X
+            >{\RaggedRight\arraybackslash}X
+        }
+        \toprule
+        \textbf{Pregunta} & \textbf{Antes} & \textbf{Ahora} \\
+        \midrule
+        31. Departamento con más profesores & Todos ordenados y leíamos el primero & Agrupamos y nos quedamos con los que igualan \texttt{MAX(profesores)} \\
+        32. Profesor con más grupos & \texttt{ORDER BY ... LIMIT 3} & Igual que la 31, contra el máximo de grupos \\
+        40. Asignatura más popular & \texttt{ORDER BY ... LIMIT 3} & Contra el máximo de inscripciones y contra el máximo de la cifra oficial \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Respuestas que cambiaron respecto a la 5.1}
+    \label{tab:cuestionario}
+\end{table}
+
+El resto de las respuestas quedó igual y coincide con las de nuestro PDF. Hay un par de decisiones que vale la pena contar. En la 38 (profesores que no imparten grupos en 2024-1, solo Roberto Silva Moreno) usamos \texttt{NOT EXISTS} y no \texttt{NOT IN}, porque \texttt{grupos.dni\_\allowbreak{}profesor} acepta \texttt{NULL} y con uno solo la consulta no devolvería nada. En la 40 las dos lecturas dan distinto y dejamos las dos: contando \texttt{inscripciones} gana CS102 (Estructuras de Datos) con 3, y sumando la cifra oficial \texttt{grupos.inscritos} gana MA101 (Cálculo I) con 86. En la 36, que cuenta los grupos al límite o con sobrecupo, usamos esa cifra oficial: salen CS101-B, justo en su cupo (40 de 40), y MA101-B, con sobrecupo (46 de 45).
+
+Resultado: \texttt{sql/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}cuestionario-\allowbreak{}21-\allowbreak{}40\allowbreak{}.sql} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}3.2-\allowbreak{}cuestionario\allowbreak{}.txt}.
+
+\subsection{Rendimiento: el costo y el beneficio de un índice}
+
+La pregunta es cotidiana: ¿cuánto cambia el tiempo de una consulta cuando le damos un índice? Es como buscar un tema en un libro: sin índice hojeamos todas las páginas, con índice vamos directo a las que importan. Lo comprobamos en PostgreSQL 16.4 con un solo script repetible.
+
+Con las 37,500 comandas reales no alcanza para notar diferencia, así que generamos 300,000 en una tabla aparte, \texttt{comanda\_\allowbreak{}masiva}, de 24 MB. No está inventada de cero: cada renglón toma al azar un evento, un mesero y un producto reales y cobra el precio del producto, y con \texttt{setseed} queda igual en cada corrida. No tiene disparadores ni claves foráneas, para poder cargarla de golpe. La consulta fue:
+
+\begin{lstlisting}[style=codigoC, language=SQL, caption={La consulta del experimento}, label=cod:rendimiento]
+SELECT count(*) AS comandas, sum(precio_cobrado) AS cobrado
+  FROM comanda_masiva
+ WHERE id_producto = 57;
+\end{lstlisting}
+
+Hay 214 productos y el 57 tiene 1,429 renglones, cerca del 0.5\,\%: un filtro selectivo, justo donde un índice debe ayudar. Antes del índice, \texttt{EXPLAIN (ANALYZE, BUFFERS)} mostró un \texttt{Parallel Seq Scan} que leyó las 3,093 páginas de la tabla; después de \texttt{CREATE INDEX ix\_\allowbreak{}comanda\_\allowbreak{}masiva\_\allowbreak{}producto ON comanda\_\allowbreak{}masiva (id\_\allowbreak{}producto)} el plan cambió a un \texttt{Bitmap Index Scan} y las páginas leídas bajaron a 1,169:
+
+\begin{lstlisting}[style=terminalstyle, caption={Los dos planes de una corrida suelta}, label=cod:planes]
+Antes:
+  ->  Parallel Seq Scan on comanda_masiva
+        Filter: (id_producto = 57)
+        Rows Removed by Filter: 99524
+ Execution Time: 13.201 ms
+Despues:
+  ->  Bitmap Index Scan on ix_comanda_masiva_producto
+        Index Cond: (id_producto = 57)
+ Execution Time: 1.024 ms
+\end{lstlisting}
+
+Una sola corrida varía mucho (caché, procesos paralelos), así que repetimos cada medición 9 veces y nos quedamos con la mediana. Probamos además dos consultas que no aprovechan el índice, cada una por una razón (Tabla~\ref{tab:rendimiento}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}p{4.8cm}
+            >{\RaggedRight\arraybackslash}p{3.4cm}
+            >{\RaggedRight\arraybackslash}X
+        }
+        \toprule
+        \textbf{Consulta} & \textbf{Operador} & \textbf{Mediana de 9 corridas} \\
+        \midrule
+        \texttt{id\_\allowbreak{}producto = 57}, sin índice & Parallel Seq Scan & 11.364 ms \\
+        \texttt{id\_\allowbreak{}producto = 57}, con índice & Bitmap Index Scan & 0.603 ms \\
+        \texttt{id\_\allowbreak{}producto::text = '57'}, con índice & Parallel Seq Scan & 16.604 ms \\
+        \texttt{id\_\allowbreak{}producto <> 57}, con índice & Parallel Seq Scan & 17.440 ms \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{Tiempos del experimento}
+    \label{tab:rendimiento}
+\end{table}
+
+La mejora es de 11.364 / 0.603 = 18.8 veces. Las otras dos se quedan con la lectura completa: con una función sobre la columna (\texttt{id\_\allowbreak{}producto::text}) la base ya no puede usar el árbol, que está ordenado por el número y no por su texto, y con \texttt{<> 57} casi toda la tabla cumple el filtro, y saltar entre el índice y casi todas las páginas costaría más que leer la tabla de corrido. Escrito sin la función (\texttt{id\_\allowbreak{}producto = '57'::int}) vuelve el \texttt{Bitmap Index Scan} y baja a 1.050 ms: es la misma pregunta, y solo cambia cómo la escribimos.
+
+El índice no es gratis (Tabla~\ref{tab:costo-indice}). Ocupa 2136 kB, el 8.6\,\% de la tabla, y hay que mantenerlo en cada escritura: insertar 100,000 renglones en una tabla igual (mediana de 5 corridas) tarda 1.79 veces más con el índice. Si una tabla se consulta por producto más de lo que se carga de golpe, el trato conviene; en una con muchas escrituras y pocas lecturas habría que pensarlo mejor. Los tiempos son de nuestra máquina y del contenedor, y lo que sí se repite en cualquiera es el cambio de operador y el orden de magnitud. El \texttt{EXPLAIN} tampoco es ANSI SQL: cada gestor lo escribe distinto y todo lo anterior es de PostgreSQL.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}
+        {
+            >{\RaggedRight\arraybackslash}X
+            >{\RaggedRight\arraybackslash}p{4cm}
+        }
+        \toprule
+        \textbf{INSERT de 100,000 renglones} & \textbf{Mediana de 5 corridas} \\
+        \midrule
+        Sin el índice por producto & 129.406 ms \\
+        Con el índice por producto & 231.798 ms \\
+        \bottomrule
+    \end{tabularx}
+    \captionsetup{labelfont=bf, textfont=it, labelsep=newline, justification=raggedright, singlelinecheck=false}
+    \caption{El costo del índice en la escritura}
+    \label{tab:costo-indice}
+\end{table}
+
+Resultado: \texttt{sql/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}rendimiento/\allowbreak{}3.3-\allowbreak{}rendimiento\allowbreak{}.sql} $\rightarrow$ \texttt{evidencias/\allowbreak{}practica9-\allowbreak{}12/\allowbreak{}3.3-\allowbreak{}rendimiento\allowbreak{}.txt}.
