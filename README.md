@@ -404,7 +404,7 @@ Los enunciados de las prácticas y de los proyectos parciales, tal como los publ
 - [Diagrama entidad-relación](<modelo/diagrama-er.png>)
 - [Diagrama entidad-relación extendido en notación de Peter Chen](<modelo/diagrama-eer-chen.png>)
 - [Diagrama entidad-relación extendido en notación Crow's Foot](<modelo/diagrama-eer-crowsfeet.png>)
-- [Diagrama relacional del sistema de comandas](<modelo/diagrama-relacional.png>), con las migraciones 001 a 003
+- [Diagrama relacional del sistema de comandas](<modelo/diagrama-relacional.png>), con las migraciones 001 a 008
 
 ## Datos
 

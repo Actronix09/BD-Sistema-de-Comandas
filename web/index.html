@@ -138,21 +138,21 @@
     </p>
 
     <ul class="cifras">
-      <li><strong>17</strong> tablas</li>
-      <li><strong>97</strong> columnas</li>
-      <li><strong>25</strong> claves foráneas</li>
-      <li><strong>6</strong> vistas</li>
+      <li><strong>20</strong> tablas</li>
+      <li><strong>124</strong> columnas</li>
+      <li><strong>27</strong> claves foráneas</li>
+      <li><strong>9</strong> vistas</li>
     </ul>
 
     <figure class="figura">
       <div class="lienzo lienzo-ajustado">
         <img src="imagenes/diagrama-relacional.svg"
-             alt="Diagrama relacional del Sistema de Comandas con sus 17 tablas: a la izquierda el evento con evento_organizador, anticipo y cuenta, y arriba el inventario (ingrediente y receta); al centro mesa, comanda, pago y acuerdo; a la derecha el catálogo (producto, paquete y paquete_producto) y la jerarquía de Usuario (usuario, mesero, bar_cocina y cajero_admin), unidas por sus 25 claves foráneas."
-             width="2795" height="1572"
+             alt="Diagrama relacional del Sistema de Comandas con sus 20 tablas: arriba el inventario y el catálogo (ingrediente, receta, producto, paquete y paquete_producto); a la izquierda el evento con evento_organizador, anticipo, cuenta y la bitácora de auditoría; al centro acuerdo, mesa, comanda y pago; a la derecha la jerarquía de Usuario (usuario, mesero, bar_cocina con su estacion y cajero_admin) y el histórico de comandas, unidas por sus 27 claves foráneas."
+             width="1642" height="1660"
              data-completa="imagenes/diagrama-relacional.svg" data-natural>
       </div>
       <figcaption>
-        <span>Clave primaria subrayada, clave foránea en cursiva, <code>?</code> admite nulos y columnas generadas en gris con ⚙. Línea continua: relación identificadora.</span>
+        <span>🔑 clave primaria, 🔗 clave foránea y <code>NN</code> no admite nulos. Cada línea toma el color de la tabla a la que apunta y lleva en sus extremos la cardinalidad en pata de gallo. La «d» marca la especialización disjunta y total de Usuario. Incluye las migraciones 001 a 008.</span>
         <button type="button" class="boton" data-abrir="imagenes/diagrama-relacional.svg" data-natural>
           Ver en tamaño completo
         </button>
