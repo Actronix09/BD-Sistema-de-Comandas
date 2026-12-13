@@ -56,6 +56,7 @@ Cada práctica tiene su sección abajo, con una tabla que enlaza a sus documento
 - [Prácticas 9, 10, 11 y 12. Cálculo, vistas, consultas, pruebas y flujo de integración](#prácticas-9-10-11-y-12-cálculo-vistas-consultas-pruebas-y-flujo-de-integración)
 - [Documento de desarrollo](#documento-de-desarrollo)
 - [Exposiciones](#exposiciones)
+- [Evidencias de la entrega final](#evidencias-de-la-entrega-final)
 - [Enunciados](#enunciados)
 - [Diagramas](#diagramas)
 - [Datos](#datos)
@@ -388,6 +389,10 @@ Reúne todo el desarrollo, de la Práctica 1 a la 12, más el sistema y su demo 
 La presentación del primer parcial está en **[Exposicion-primer-parcial.pdf](<docs/exposicion/Exposicion-primer-parcial.pdf>)**. Son 18 diapositivas: el problema y la entrevista, la propuesta, los tres diagramas, la landing y el prototipo, el proyecto asignado de entonces (*Seismic Data Visualization System for Mexico*, con lo que nos costó levantarlo), su modelo ER, los tres artículos y un anexo con una consulta.
 
 La presentación de la exposición final (12 de diciembre) está en **[Exposicion-final.pdf](<docs/exposicion/Exposicion-final.pdf>)**. Son 16 diapositivas: el problema y la entrevista, la propuesta, los diagramas ER, EER y relacional, la normalización de `bar_cocina`, la landing, la arquitectura, la demo en línea, el proyecto asignado (fuentes alternas) y los artículos de cada integrante.
+
+## Evidencias de la entrega final
+
+Las capturas del proyecto propio para el portafolio están en **[`evidencias/entrega-final/`](<evidencias/entrega-final/README.md>)**, en una galería por parcial con lo que comprueba cada una: los diagramas y la landing del primero, el registro desde la página pública con su `SELECT` y el diagrama de arquitectura del segundo, y la versión final funcionando del tercero.
 
 ## Enunciados
 
