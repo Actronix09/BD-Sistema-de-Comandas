@@ -1,6 +1,6 @@
 # Evidencias de la entrega final · Sistema de Comandas
 
-Capturas del proyecto propio para el portafolio del tercer parcial, ordenadas por parcial. Abajo de cada una dice lo que comprueba; al picarle se abre en tamaño completo. Se tomaron entre el 11 y el 13 de diciembre de 2026 sobre las páginas publicadas y la base de la demo en lilyth, con las cuentas de prueba. Ninguna muestra contraseñas de la base, cadenas de conexión ni tokens.
+Capturas del proyecto propio para el portafolio del tercer parcial, ordenadas por parcial. Abajo de cada una dice lo que comprueba; al picarle se abre en tamaño completo. Las de páginas web se tomaron en Zen, con un perfil limpio. Se tomaron entre el 11 y el 13 de diciembre de 2026 sobre las páginas publicadas y la base de la demo en lilyth, con las cuentas de prueba. Ninguna muestra contraseñas de la base, cadenas de conexión ni tokens.
 
 | | Dónde |
 | :-- | :-- |
@@ -23,19 +23,19 @@ Las evidencias del **proyecto asignado** (Sismos y fuentes alternas) están en s
     <td width="50%" valign="top">
       <a href="parcial1/01-er.png"><img src="parcial1/01-er.png" alt="Diagrama entidad-relación"></a>
       <p><b>1 · Modelo entidad-relación</b><br>
-      <sub>El diagrama de la Práctica 1, abierto desde su URL pública en el repositorio.</sub></p>
+      <sub>El diagrama de la Práctica 1, abierto en Zen desde su URL pública en el repositorio.</sub></p>
     </td>
     <td width="50%" valign="top">
       <a href="parcial1/02-eer.png"><img src="parcial1/02-eer.png" alt="Modelo entidad-relación extendido"></a>
       <p><b>2 · Modelo entidad-relación extendido</b><br>
-      <sub>En notación de Chen, tal como lo publica la landing.</sub></p>
+      <sub>En notación de Chen, abierto en el visor de tamaño completo de la landing.</sub></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="parcial1/03-relacional.png"><img src="parcial1/03-relacional.png" alt="Diagrama relacional"></a>
       <p><b>3 · Modelo relacional</b><br>
-      <sub>Publicado en la landing, con las migraciones 001 a 008: 20 tablas, 27 claves foráneas en pata de gallo y la especialización disjunta y total de Usuario.</sub></p>
+      <sub>En el visor de la landing (al 67 % para que quepa completo), con las migraciones 001 a 008: 20 tablas, 27 claves foráneas en pata de gallo y la especialización disjunta y total de Usuario. En tamaño completo: <a href="../../modelo/diagrama-relacional.png"><code>modelo/diagrama-relacional.png</code></a>.</sub></p>
     </td>
     <td width="50%" valign="top">
       <a href="parcial1/04-landing-bd.png"><img src="parcial1/04-landing-bd.png" alt="Landing del proyecto"></a>

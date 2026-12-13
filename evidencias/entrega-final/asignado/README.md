@@ -149,7 +149,7 @@ Las tres consultas son de Samuel, sobre el almacén de Sismos ampliado con el cr
 
 ## Tercer parcial · mejoras implementadas
 
-Las tres mejoras están en `main` de fuentes alternas. Se ejecutan con `./iniciar.sh`, que corre el ETL de cada almacén, y se comprueban con `python verificar.py`. Las capturas se tomaron el 13-Diciembre-2026 con el sistema levantado desde un clon limpio.
+Las tres mejoras están en `main` de fuentes alternas. Se ejecutan con `./iniciar.sh`, que corre el ETL de cada almacén, y se comprueban con `python verificar.py`. Las capturas se tomaron en Zen el 13-Diciembre-2026, con el sistema levantado desde un clon limpio.
 
 | Mejora | Dónde está el cambio | Commit | Antes | Después |
 | :-- | :-- | :-- | :-- | :-- |
@@ -162,7 +162,7 @@ Las tres mejoras están en `main` de fuentes alternas. Se ejecutan con `./inicia
     <td colspan="2" valign="top">
       <a href="parcial3/01-sismos-fechas-antes-despues.png"><img src="parcial3/01-sismos-fechas-antes-despues.png" alt="Fechas antes y después"></a>
       <p><b>1 · Sismos: antes y después de corregir la fecha</b><br>
-      <sub>Con M ≥ 4.5 y todas las soluciones, la confirmación con ComCat pasa de 64.2 % con la fecha del DW a 83.5 % con la corregida. La gráfica por hora muestra que el error está en los sismos nocturnos, y la tabla, ejemplos como el de Tehuantepec de 2017.</sub></p>
+      <sub>Con M ≥ 4.5 y todas las soluciones, la confirmación con ComCat pasa de 64.2 % con la fecha del DW a 83.5 % con la corregida. La gráfica por hora muestra que el error está en los sismos nocturnos.</sub></p>
     </td>
   </tr>
   <tr>
