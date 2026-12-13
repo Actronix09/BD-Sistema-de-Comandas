@@ -1,0 +1,61 @@
+---
+title: Arquitectura del despliegue · Sistema de Comandas (12-Diciembre-2026)
+config:
+  theme: base
+  fontFamily: "Inter, DejaVu Sans, sans-serif"
+  themeVariables:
+    darkMode: true
+    background: "#11161c"
+    fontFamily: "Inter, Noto Sans, DejaVu Sans, sans-serif"
+    fontSize: "16px"
+    primaryTextColor: "#e6edf3"
+    lineColor: "#8b98a5"
+    edgeLabelBackground: "#11161c"
+    clusterBkg: "#141b21"
+    titleColor: "#f0883e"
+  flowchart:
+    htmlLabels: true
+    wrappingWidth: 420
+    curve: basis
+    nodeSpacing: 60
+    rankSpacing: 70
+    padding: 18
+---
+flowchart TB
+    subgraph INTERNET["INTERNET · cualquiera, desde el navegador y sin instalar nada"]
+        direction LR
+        nav["<b>Navegador</b><br/>Computadora o celular<br/><small>Chrome, Firefox o Safari</small>"]
+        pages["<b>Sitio web · GitHub Pages</b><br/><code>actronix09.github.io/Sistema-de-Comandas</code><br/>App Qt 6.8.3 / QML compilada a WebAssembly<br/><small>Emscripten 3.1.56 · DNS y HTTPS de *.github.io</small>"]
+        funnel["<b>Tailscale Funnel</b> · entrada desde Internet<br/><code>wss://lilyth.tail2ed638.ts.net</code> (443)<br/><small>DNS público *.ts.net y TLS automático<br/>Túnel saliente: sin abrir puertos del router</small>"]
+        nav -->|"① HTTPS<br/>descarga la app"| pages
+        pages -->|"② wss://<br/>la app abre el WebSocket"| funnel
+    end
+
+    subgraph LILYTH["lilyth · PC de casa · Fedora CoreOS 45.20261118.3.1 · Podman 6.2.0 con Quadlet · red interna «comandas»"]
+        direction RL
+        ts["<b>Tailscale 1.104.7</b><br/>contenedor <code>tailscale</code><br/>Termina el TLS del Funnel<br/><code>proxy → http://127.0.0.1:9000</code>"]
+        srv["<b>Backend · servidor en C</b><br/>contenedor <code>comandas-servidor</code><br/>Debian 13 · puerto 9000<br/>civetweb 1.16 · cJSON 1.7.18<br/>libpq 17.12 · libsodium 1.0.18<br/><small>39 operaciones {id, op, datos}<br/>Solo acepta el Origin actronix09.github.io<br/>Credenciales en su .env, fuera del repositorio</small>"]
+        db[("<b>SGBD · PostgreSQL 16.4</b><br/>contenedor <code>comandas-db</code><br/>Base comandas · migraciones 001 a 008, 099 y 100<br/>Rol de la app: app_comandas<br/><small>Solo en 127.0.0.1:5433: nunca se expone a Internet<br/>Datos de la demo: se reinician a las 3:30</small>")]
+        ts -->|"④ ws:// :9000"| srv
+        srv -->|"⑤ SQL · libpq"| db
+    end
+
+    subgraph SALON["EN EL SALÓN · solo la red local"]
+        app["<b>Sistema final del salón</b><br/>Meseros, cocina, bar y caja con la app de escritorio Qt<br/><small>Mismo protocolo, directo por la WiFi del salón</small>"]
+    end
+
+    %% Las flechas entre zonas van de grupo a grupo para que cada grupo conserve su dirección
+    INTERNET ==>|"③ túnel cifrado de Tailscale: del Funnel al contenedor tailscale"| LILYTH
+    SALON ==>|"ws://IP-del-servidor:9000, directo al servidor en C"| LILYTH
+
+    classDef azul fill:#1a2129,stroke:#5b9cf5,stroke-width:2.5px,color:#e6edf3
+    classDef morado fill:#1a2129,stroke:#a371f7,stroke-width:2.5px,color:#e6edf3
+    classDef naranja fill:#1a2129,stroke:#f0883e,stroke-width:2.5px,color:#e6edf3
+    classDef verde fill:#1a2129,stroke:#3fb9a0,stroke-width:2.5px,color:#e6edf3
+    class nav,pages,funnel azul
+    class ts morado
+    class srv,app naranja
+    class db verde
+    style INTERNET fill:#141b21,stroke:#2b4a75,stroke-width:2px,color:#5b9cf5
+    style LILYTH fill:#141b21,stroke:#2f6f63,stroke-width:2px,color:#3fb9a0
+    style SALON fill:#141b21,stroke:#7a4a2a,stroke-width:2px,color:#f0883e
