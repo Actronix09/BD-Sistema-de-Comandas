@@ -8,7 +8,7 @@ Capturas del proyecto propio para el portafolio del tercer parcial, ordenadas po
 | :-: | :-- | :-- |
 | 1 | [`01-er.png`](<parcial1/01-er.png>) | El diagrama entidad-relación de la Práctica 1, abierto desde su URL pública en el repositorio |
 | 2 | [`02-eer.png`](<parcial1/02-eer.png>) | El modelo entidad-relación extendido en notación de Chen, tal como lo publica la landing |
-| 3 | `03-relacional.png` | Pendiente: el diagrama relacional ya está regenerado con las migraciones 001 a 008 (20 tablas); la captura se toma en su URL pública cuando se publique en `main` |
+| 3 | [`03-relacional.png`](<parcial1/03-relacional.png>) | El diagrama relacional publicado en la landing, con las migraciones 001 a 008: 20 tablas, 27 claves foráneas en pata de gallo y la especialización disjunta y total de Usuario (tomada el 13-Diciembre-2026) |
 | 4 | [`04-landing-bd.png`](<parcial1/04-landing-bd.png>) | La landing del proyecto en su URL pública: nombre, problema e integrantes |
 | 5 | [`05-landing-demo.png`](<parcial1/05-landing-demo.png>) | La página pública del sistema de comandas: la app conectada a `lilyth.tail2ed638.ts.net`, con el evento en curso que leyó de la base |
 
