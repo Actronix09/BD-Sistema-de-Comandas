@@ -1,0 +1,42 @@
+OK  Agua conserva consumo y clima originales
+OK  Reportes integrados completos y consumo preservado
+OK  Reportes enlazados al tiempo del modelo original
+OK  Frontend original de agua recibe datos de PostgreSQL
+OK  API agua /resumen
+OK  API agua /colonias
+OK  API agua /curva_pr
+OK  API agua /clases
+OK  API agua /serie_mensual
+OK  API agua /alcaldias
+OK  API agua /puntos
+OK  API agua /ubicacion
+OK  API agua /bitacora
+OK  Agua rechaza periodos invertidos
+OK  Obras: folios de la API coinciden con CSV oficial
+OK  Obras: montos coinciden con CSV sin duplicar relaciones
+OK  Obras vinculadas a dimensiones originales
+OK  Sin dimensiones de obra duplicadas
+OK  Expedientes operativos corresponden a obras oficiales
+OK  Filtro de sector en backend de obras
+OK  Búsqueda sin coincidencias no devuelve datos de ejemplo
+OK  Trazabilidad a registros originales y relaciones
+OK  Sismos conserva dimensiones y hecho de impacto originales
+OK  Cruce USGS enlazado a dim_sismos y dim_tiempo originales
+OK  Cruce integrado completo y sin duplicar
+OK  Tehuantepec M8.2: fecha original recorrida y confirmada con UTC corregida
+OK  Sismos: la fecha corregida aumenta la confirmación M≥4.5
+OK  API sismos /resumen
+OK  API sismos /cobertura
+OK  API sismos /serie
+OK  API sismos /concordancia
+OK  API sismos /histograma/delta_magnitud
+OK  API sismos /dispersion
+OK  API sismos /eventos
+OK  API sismos /discrepancias
+OK  API sismos /solo/usgs
+OK  API sismos /solo/ssn
+OK  API sismos /bitacora
+OK  API sismos /original
+OK  Sismos rechaza variantes desconocidas
+OK  Frontend original de sismos muestra el cruce desde PostgreSQL
+OK  Mapas económicos originales reciben las 32 entidades

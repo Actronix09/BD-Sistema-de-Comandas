@@ -12,6 +12,8 @@ Capturas del proyecto propio para el portafolio del tercer parcial, ordenadas po
 - [Segundo parcial · aplicación conectada](#segundo-parcial--aplicación-conectada)
 - [Tercer parcial · versión final funcionando](#tercer-parcial--versión-final-funcionando)
 
+Las evidencias del **proyecto asignado** (Sismos y fuentes alternas) están en su propia galería: [`asignado/`](<asignado/README.md>).
+
 ---
 
 ## Primer parcial · diseño
