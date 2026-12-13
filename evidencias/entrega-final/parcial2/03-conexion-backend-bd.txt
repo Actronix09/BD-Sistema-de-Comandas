@@ -1,0 +1,30 @@
+actron@lilyth:~$ sudo podman exec tailscale tailscale funnel status
+
+# Funnel on:
+#     - https://lilyth.tail2ed638.ts.net
+
+https://lilyth.tail2ed638.ts.net (Funnel on)
+|-- / proxy http://127.0.0.1:9000
+
+
+actron@lilyth:~$ sudo podman ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+NAMES              IMAGE                                   STATUS                 PORTS
+tailscale          docker.io/tailscale/tailscale:stable    Up 6 days              
+hdmi-in-audio      localhost/alsa-utils:latest             Up 6 days              
+comandas-db        docker.io/library/postgres:16.4-alpine  Up 20 hours (healthy)  127.0.0.1:5433->5432/tcp
+comandas-servidor  localhost/comandas-servidor-c:latest    Up 20 hours            0.0.0.0:9000->9000/tcp
+
+actron@lilyth:~$ sudo podman inspect comandas-servidor --format '{{.Name}} -> red comandas, IP {{.NetworkSettings.Networks.comandas.IPAddress}}'
+comandas-servidor -> red comandas, IP 10.89.0.20
+
+actron@lilyth:~$ sudo podman exec comandas-db psql -U comandas -d comandas -c "SELECT usename, application_name, client_addr, backend_start::timestamp(0), state FROM pg_stat_activity WHERE backend_type = 'client backend' AND pid <> pg_backend_pid();"
+   usename    | application_name  | client_addr |    backend_start    | state 
+--------------+-------------------+-------------+---------------------+-------
+ app_comandas | servidor_comandas | 10.89.0.20  | 2026-12-12 03:38:29 | idle
+(1 row)
+
+
+actron@lilyth:~$ sudo podman logs comandas-servidor 2>&1 | grep -E 'OP_CREAR_PEDIDO|OP_CREAR_CUENTA' | tail -2
+[2026-12-12 23:47:16] 10.89.0.1 meseroDemo1 OP_CREAR_CUENTA: ok
+[2026-12-12 23:48:40] 10.89.0.1 meseroDemo1 OP_CREAR_PEDIDO: ok
+
