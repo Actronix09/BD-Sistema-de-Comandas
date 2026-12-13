@@ -112,8 +112,9 @@ Las tres consultas son de Samuel, sobre el almacén de Sismos ampliado con el cr
             <sub>En su computadora: <code>git clone</code> limpio desde GitHub, la revisión <code>55ba6ae</code> y los tres almacenes.</sub></p>
           </td>
           <td width="50%" valign="top">
+            <a href="parcial2/05-clon-samuel.png"><img src="parcial2/05-clon-samuel.png" alt="Clon de Samuel"></a>
             <p><b>5 · Clon de Hernandez Barrios Samuel Rodrigo</b><br>
-            <sub>Pendiente: la captura de su computadora.</sub></p>
+            <sub>En su computadora con Windows: el repositorio abierto en VS Code, en la revisión <code>55ba6ae</code>, con los tres almacenes (13-Diciembre-2026).</sub></p>
           </td>
         </tr>
       </table>
