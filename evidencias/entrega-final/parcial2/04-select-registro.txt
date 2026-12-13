@@ -1,14 +1,14 @@
-actron@lilyth:~$ sudo podman exec comandas-db psql -U comandas -d comandas -c "SELECT c.id_comanda, c.fecha_hora::timestamp(0) AS fecha_hora, cu.folio, cu.nombre AS cuenta, c.id_mesero, p.nombre AS producto, c.estado, c.precio_cobrado FROM comanda c JOIN cuenta cu USING (numero_evento, secuencial) JOIN producto p USING (id_producto) WHERE c.id_comanda = 37529;"
- id_comanda |     fecha_hora      |  folio  |        cuenta        | id_mesero | producto |  estado   | precio_cobrado 
-------------+---------------------+---------+----------------------+-----------+----------+-----------+----------------
-      37529 | 2026-12-12 23:48:41 | 231-1-8 | Prueba entrega final |       201 | Tacos    | pendiente |          30.00
+actron@lilyth:~$ sudo podman exec comandas-db psql -U comandas -d comandas -c "SELECT c.id_comanda, c.fecha_hora::timestamp(0) AS fecha_hora, cu.folio, cu.nombre AS cuenta, c.id_mesero, p.nombre AS producto, c.estado, c.precio_cobrado FROM comanda c JOIN cuenta cu USING (numero_evento, secuencial) JOIN producto p USING (id_producto) WHERE c.id_comanda = 37530;"
+ id_comanda |     fecha_hora      |  folio  |         cuenta          | id_mesero | producto |  estado   | precio_cobrado 
+------------+---------------------+---------+-------------------------+-----------+----------+-----------+----------------
+      37530 | 2026-12-13 01:47:12 | 231-1-9 | Prueba desde explorador |       201 | Tacos    | pendiente |          30.00
 (1 row)
 
 
-actron@lilyth:~$ sudo podman exec comandas-db psql -U comandas -d comandas -c "SELECT * FROM cuenta WHERE (numero_evento, secuencial) = (231, 8);"
- numero_evento | secuencial | numero_mesa |        nombre        |  folio  | estado  
----------------+------------+-------------+----------------------+---------+---------
-           231 |          8 |           1 | Prueba entrega final | 231-1-8 | abierta
+actron@lilyth:~$ sudo podman exec comandas-db psql -U comandas -d comandas -c "SELECT * FROM cuenta WHERE (numero_evento, secuencial) = (231, 9);"
+ numero_evento | secuencial | numero_mesa |         nombre          |  folio  | estado  
+---------------+------------+-------------+-------------------------+---------+---------
+           231 |          9 |           1 | Prueba desde explorador | 231-1-9 | abierta
 (1 row)
 
 

@@ -11,8 +11,8 @@ actron@lilyth:~$ sudo podman ps --format "table {{.Names}}\t{{.Image}}\t{{.Statu
 NAMES              IMAGE                                   STATUS                 PORTS
 tailscale          docker.io/tailscale/tailscale:stable    Up 6 days              
 hdmi-in-audio      localhost/alsa-utils:latest             Up 6 days              
-comandas-db        docker.io/library/postgres:16.4-alpine  Up 20 hours (healthy)  127.0.0.1:5433->5432/tcp
-comandas-servidor  localhost/comandas-servidor-c:latest    Up 20 hours            0.0.0.0:9000->9000/tcp
+comandas-db        docker.io/library/postgres:16.4-alpine  Up 22 hours (healthy)  127.0.0.1:5433->5432/tcp
+comandas-servidor  localhost/comandas-servidor-c:latest    Up 22 hours            0.0.0.0:9000->9000/tcp
 
 actron@lilyth:~$ sudo podman inspect comandas-servidor --format '{{.Name}} -> red comandas, IP {{.NetworkSettings.Networks.comandas.IPAddress}}'
 comandas-servidor -> red comandas, IP 10.89.0.20
@@ -25,6 +25,6 @@ actron@lilyth:~$ sudo podman exec comandas-db psql -U comandas -d comandas -c "S
 
 
 actron@lilyth:~$ sudo podman logs comandas-servidor 2>&1 | grep -E 'OP_CREAR_PEDIDO|OP_CREAR_CUENTA' | tail -2
-[2026-12-12 23:47:16] 10.89.0.1 meseroDemo1 OP_CREAR_CUENTA: ok
-[2026-12-12 23:48:40] 10.89.0.1 meseroDemo1 OP_CREAR_PEDIDO: ok
+[2026-12-13 01:43:45] 10.89.0.1 meseroDemo1 OP_CREAR_CUENTA: ok
+[2026-12-13 01:47:12] 10.89.0.1 meseroDemo1 OP_CREAR_PEDIDO: ok
 

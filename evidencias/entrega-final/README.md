@@ -52,7 +52,7 @@ Las evidencias del **proyecto asignado** (Sismos y fuentes alternas) están en s
 
 ## Segundo parcial · aplicación conectada
 
-Se registró una cuenta y una comanda de prueba desde la página pública. El navegador llegó al servidor por la ruta de Internet: GitHub Pages → Tailscale Funnel (`209.177.145.137`) → lilyth.
+Se registró una cuenta y una comanda de prueba desde la página pública, en Zen, el 13-Diciembre-2026 a la 1:47. La página se descarga de GitHub Pages y habla con el servidor de lilyth por el WebSocket del Funnel de Tailscale.
 
 <table>
   <tr>
@@ -64,14 +64,14 @@ Se registró una cuenta y una comanda de prueba desde la página pública. El na
     <td width="50%" valign="top">
       <a href="parcial2/02a-registro-confirmar.png"><img src="parcial2/02a-registro-confirmar.png" alt="Confirmar la orden"></a>
       <p><b>2a · El flujo de registro</b><br>
-      <sub>El Mesero Demo 1 abrió la cuenta «Prueba entrega final» (folio 231-1-8) en la mesa 1 y confirma un taco.</sub></p>
+      <sub>El Mesero Demo 1 abrió la cuenta «Prueba desde explorador» (folio 231-1-9) en la mesa 1 y confirma un taco.</sub></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="parcial2/02b-registro-guardado.png"><img src="parcial2/02b-registro-guardado.png" alt="Registro guardado"></a>
       <p><b>2b · El registro terminado</b><br>
-      <sub>La comanda aparece en «Mis órdenes» como pendiente, a las 23:48.</sub></p>
+      <sub>La comanda aparece en «Mis órdenes» como pendiente, a la 1:47.</sub></p>
     </td>
     <td width="50%" valign="top">
       <a href="parcial2/03-conexion-backend-bd.png"><img src="parcial2/03-conexion-backend-bd.png" alt="Conexión del backend con la base"></a>
@@ -83,7 +83,7 @@ Se registró una cuenta y una comanda de prueba desde la página pública. El na
     <td colspan="2" valign="top">
       <a href="parcial2/04-select-registro.png"><img src="parcial2/04-select-registro.png" alt="SELECT del registro"></a>
       <p><b>4 · El <code>SELECT</code> por la misma clave</b> · <a href="parcial2/04-select-registro.txt">texto</a><br>
-      <sub>La comanda <code>id_comanda = 37529</code> y su cuenta <code>(numero_evento, secuencial) = (231, 8)</code> están guardadas en la base.</sub></p>
+      <sub>La comanda <code>id_comanda = 37530</code> y su cuenta <code>(numero_evento, secuencial) = (231, 9)</code> están guardadas en la base.</sub></p>
     </td>
   </tr>
 </table>
