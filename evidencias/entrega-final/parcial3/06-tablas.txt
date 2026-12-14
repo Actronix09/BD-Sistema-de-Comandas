@@ -1,0 +1,26 @@
+actron@lilyth:~$ sudo podman exec comandas-db psql -U comandas -d comandas -c "SELECT c.relname AS tabla, (SELECT count(*) FROM pg_attribute a WHERE a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped) AS columnas, (xpath('/row/n/text()', query_to_xml(format('SELECT count(*) AS n FROM %I', c.relname), false, true, '')))[1]::text::int AS filas, pg_size_pretty(pg_total_relation_size(c.oid)) AS tamano FROM pg_class c WHERE c.relnamespace = 'public'::regnamespace AND c.relkind = 'r' ORDER BY 1;"
+       tabla        | columnas | filas | tamano  
+--------------------+----------+-------+---------
+ acuerdo            |        5 |    27 | 144 kB
+ anticipo           |        7 |    18 | 96 kB
+ bar_cocina         |        3 |     2 | 24 kB
+ bitacora           |        9 |   385 | 184 kB
+ cajero_admin       |        4 |     3 | 24 kB
+ comanda            |       16 |   181 | 7472 kB
+ comanda_historica  |       13 |     0 | 24 kB
+ cuenta             |        6 |    48 | 1904 kB
+ estacion           |        2 |     2 | 24 kB
+ evento             |       10 |    12 | 120 kB
+ evento_organizador |        2 |    16 | 88 kB
+ ingrediente        |        5 |    75 | 8976 kB
+ mesa               |        3 |    48 | 392 kB
+ mesero             |        3 |     2 | 56 kB
+ pago               |       13 |    42 | 1704 kB
+ paquete            |        3 |     4 | 32 kB
+ paquete_producto   |        2 |    35 | 72 kB
+ producto           |        6 |    43 | 112 kB
+ receta             |        3 |   122 | 136 kB
+ usuario            |        9 |     7 | 120 kB
+(20 rows)
+
+

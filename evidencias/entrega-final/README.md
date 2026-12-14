@@ -86,6 +86,13 @@ Se registró una cuenta y una comanda de prueba desde la página pública, en Ze
       <sub>La comanda <code>id_comanda = 37530</code> y su cuenta <code>(numero_evento, secuencial) = (231, 9)</code> están guardadas en la base.</sub></p>
     </td>
   </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <a href="parcial2/05-restricciones.png"><img src="parcial2/05-restricciones.png" alt="Restricciones de la base"></a>
+      <p><b>5 · Las restricciones de la base</b> · <a href="parcial2/05-restricciones.txt">texto</a><br>
+      <sub>Consultadas en <code>pg_constraint</code> de la base de la demo en lilyth (14-Diciembre-2026): las 20 tablas con su clave primaria, 27 claves foráneas, 4 <code>UNIQUE</code>, 46 <code>CHECK</code> y 14 disparadores. Abajo, las reglas <code>CHECK</code> de <code>comanda</code> y <code>pago</code>, como que una comanda cancelada siempre diga qué cajero la canceló o que la propina no pase del monto.</sub></p>
+    </td>
+  </tr>
 </table>
 
 ### Diagrama de arquitectura
@@ -98,7 +105,7 @@ Se registró una cuenta y una comanda de prueba desde la página pública, en Ze
 
 ## Tercer parcial · versión final funcionando
 
-Cinco capturas de la versión final, tomadas el 11-Diciembre-2026, la noche de la exposición. Las de la app son de la demo pública y las de la base son consultas a la base de la demo en lilyth.
+Seis capturas de la versión final. Las cinco primeras se tomaron el 11-Diciembre-2026, la noche de la exposición, y la de las tablas el 14-Diciembre-2026. Las de la app son de la demo pública y las de la base son consultas a la base de la demo en lilyth.
 
 <table>
   <tr>
@@ -130,6 +137,13 @@ Cinco capturas de la versión final, tomadas el 11-Diciembre-2026, la noche de l
       <a href="parcial3/05-validacion-reglas.png"><img src="parcial3/05-validacion-reglas.png" alt="Disparadores y procedimientos"></a>
       <p><b>5 · Validación</b><br>
       <sub>Los disparadores que hacen cumplir las reglas del negocio en la base, y los procedimientos de pago y cierre de evento con quién puede ejecutarlos.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <a href="parcial3/06-tablas.png"><img src="parcial3/06-tablas.png" alt="Tablas del sistema"></a>
+      <p><b>6 · Las tablas del sistema</b> · <a href="parcial3/06-tablas.txt">texto</a><br>
+      <sub>Las 20 tablas de la base de la demo en lilyth, con sus columnas, sus renglones contados con <code>count(*)</code> y su tamaño (14-Diciembre-2026). Los datos de la demo se reinician cada noche a las 3:30, así que los renglones cambian de un día a otro.</sub></p>
     </td>
   </tr>
 </table>
