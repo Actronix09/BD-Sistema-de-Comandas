@@ -46,6 +46,20 @@ En el primer parcial nos asignaron **Sismos**: el *Seismic Data Visualization Sy
       <sub>Las cinco tablas del data warehouse con sus renglones (319,592 sismos y 196,576 hechos de impacto) y los cinco sismos más fuertes del catálogo: los mismos datos del SSN que describe el artículo.</sub></p>
     </td>
   </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <a href="parcial1/05-eer-sismos.png"><img src="parcial1/05-eer-sismos.png" alt="Modelo entidad-relación extendido de Sismos"></a>
+      <p><b>5 · Modelo entidad-relación extendido de Sismos</b><br>
+      <sub>En notación de Chen, el que hicimos en el primer parcial a partir del almacén del artículo (<a href="https://github.com/Samuel-Hdzx07/Proyecto-Asig-Sismos/blob/3618348/eer.png"><code>eer.png</code></a> del fork). <code>SISMO</code> se localiza en una <code>ENTIDAD_FEDERATIVA</code>, la relación <code>IMPACTA</code> guarda la población afectada y el riesgo, y los dos censos son entidades débiles identificadas por la entidad y el año.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <a href="parcial1/06-correspondencia-eer-tablas.png"><img src="parcial1/06-correspondencia-eer-tablas.png" alt="Correspondencia del EER con las tablas"></a>
+      <p><b>6 · Del modelo a las tablas</b><br>
+      <sub>Sismos no tiene un diagrama relacional aparte. Esta tabla, de <a href="https://github.com/Samuel-Hdzx07/Proyecto-Asig-Sismos/blob/3618348/correspondencia-con-el-esquema.pdf"><code>correspondencia-con-el-esquema.pdf</code></a>, dice en qué tabla del esquema en estrella quedó cada elemento del EER y qué información se pierde en el camino, como el año de los censos o la clave territorial común.</sub></p>
+    </td>
+  </tr>
 </table>
 
 ---
@@ -146,6 +160,32 @@ Las tres consultas son de Samuel, sobre el almacén de Sismos ampliado con el cr
   </tr>
 </table>
 
+### Diagrama del sistema y restricciones
+
+El diagrama junta los cuatro diagramas de flujo que ya trae fuentes alternas en sus README (el general y uno por almacén), sin cambiarles nada, solo dibujados con el mismo estilo que la arquitectura del proyecto propio. Sus fuentes Mermaid están en [`parcial2/10-diagrama-sistema/`](<parcial2/10-diagrama-sistema/>). Las restricciones se consultaron en `pg_constraint` el 14-Diciembre-2026, con los tres almacenes levantados desde un clon limpio de [`55ba6ae`](https://github.com/Actronix09/fuentes-alternas/commit/55ba6ae).
+
+<table>
+  <tr>
+    <td colspan="2" valign="top">
+      <a href="parcial2/10-diagrama-sistema.png"><img src="parcial2/10-diagrama-sistema.png" alt="Diagrama del sistema de fuentes alternas"></a>
+      <p><b>10 · Diagrama del sistema</b><br>
+      <sub>Los tres almacenes siguen el mismo patrón: la fuente oficial pasa por un ETL en Python a <code>staging</code>, de ahí a un hecho nuevo que se une con el almacén original del artículo, y ese hecho lo leen la API con su tablero y la interfaz original. Abajo, el recorrido de sismos (SSN ↔ USGS ComCat), agua (reportes de SACMEX) y obra pública (registros de la SHCP).</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="parcial2/11-restricciones-sismos.png"><img src="parcial2/11-restricciones-sismos.png" alt="Restricciones del almacén de Sismos"></a>
+      <p><b>11 · Restricciones del almacén de Sismos</b> · <a href="parcial2/11-restricciones-sismos.txt">texto</a><br>
+      <sub>Las tablas del almacén original (<code>public</code>) y las del cruce (<code>dw</code>) con sus claves primarias, foráneas, <code>UNIQUE</code> y <code>CHECK</code>. El hecho original <code>fact_impacto_sismos_imputed</code> tiene sus cuatro claves foráneas pero ninguna clave primaria; el hecho nuevo <code>fact_cruce_usgs</code> sí la tiene, apunta a <code>dim_sismos</code> y <code>dim_tiempo</code> del artículo y sus <code>CHECK</code> obligan a que un sismo confirmado tenga su evento de USGS.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="parcial2/12-restricciones-agua-obras.png"><img src="parcial2/12-restricciones-agua-obras.png" alt="Restricciones de agua y obras"></a>
+      <p><b>12 · Restricciones de agua y obra pública</b> · <a href="parcial2/12-restricciones-agua-obras.txt">texto</a><br>
+      <sub>En agua, el hecho nuevo de reportes no repite un folio de SACMEX (<code>UNIQUE (recurso, folio)</code>) y comparte el tiempo y la colonia con el almacén original. En obras, los <code>CHECK</code> de origen exigen folio y URL de la fuente a las obras importadas de la SHCP, y los expedientes apuntan a <code>warehouse.fact_srft</code>.</sub></p>
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## Tercer parcial · mejoras implementadas
@@ -203,6 +243,32 @@ Las tres mejoras están en `main` de fuentes alternas. Se ejecutan con `./inicia
       <a href="parcial3/07-obras-expedientes.png"><img src="parcial3/07-obras-expedientes.png" alt="Expedientes"></a>
       <p><b>7 · Obras: los expedientes</b><br>
       <sub>Cada folio oficial con su obra, estatus y contratos.</sub></p>
+    </td>
+  </tr>
+</table>
+
+### Las tablas del sistema
+
+Cada almacén con sus tablas por esquema, sus columnas y sus renglones contados con `count(*)`. Se tomaron el 14-Diciembre-2026, con los tres almacenes levantados desde un clon limpio de `55ba6ae` y su ETL completo.
+
+<table>
+  <tr>
+    <td colspan="2" valign="top">
+      <a href="parcial3/09-tablas-sismos.png"><img src="parcial3/09-tablas-sismos.png" alt="Tablas del almacén de Sismos"></a>
+      <p><b>9 · Sismos</b> · <a href="parcial3/09-tablas-sismos.txt">texto</a><br>
+      <sub>16 tablas. En <code>public</code> siguen las cinco del artículo con sus 319,592 sismos y 196,576 hechos de impacto, junto al hecho nuevo <code>fact_cruce_usgs</code> (97,431 renglones). En <code>dw</code> está el cruce con los 340,547 sismos de las dos fuentes, y en <code>staging</code> y <code>etl</code> lo que se descargó y la bitácora.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="parcial3/10-tablas-agua.png"><img src="parcial3/10-tablas-agua.png" alt="Tablas del almacén de agua"></a>
+      <p><b>10 · Agua</b> · <a href="parcial3/10-tablas-agua.txt">texto</a><br>
+      <sub>20 tablas. Los 70,886 consumos y los 181 días de clima originales, más los 555,752 reportes de SACMEX en <code>dw</code> y en el almacén original.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="parcial3/11-tablas-obras.png"><img src="parcial3/11-tablas-obras.png" alt="Tablas del almacén de obras"></a>
+      <p><b>11 · Obra pública</b> · <a href="parcial3/11-tablas-obras.txt">texto</a><br>
+      <sub>39 tablas (las particiones por año de la auditoría se cuentan dentro de su tabla). Las 59 obras de la SHCP en las tablas originales y en <code>warehouse.fact_srft</code>; las tablas que solo llena la operación del municipio, como informes o personal, siguen vacías.</sub></p>
     </td>
   </tr>
 </table>

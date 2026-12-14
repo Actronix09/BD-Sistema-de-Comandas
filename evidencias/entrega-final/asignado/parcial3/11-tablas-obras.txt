@@ -1,0 +1,45 @@
+actron@actronix-pc:clon$ podman exec fa-obras-db-1 psql -U obras -d obras_publicas -c "SELECT n.nspname AS esquema, c.relname AS tabla, (SELECT count(*) FROM pg_attribute a WHERE a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped) AS columnas, (xpath('/row/n/text()', query_to_xml(format('SELECT count(*) AS n FROM %I.%I', n.nspname, c.relname), false, true, '')))[1]::text::int AS filas FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.relkind IN ('r', 'p') AND n.nspname NOT IN ('pg_catalog', 'information_schema') AND NOT c.relispartition ORDER BY 1, 2;"
+  esquema  |         tabla          | columnas | filas 
+-----------+------------------------+----------+-------
+ etl       | bitacora               |        7 |     8
+ etl       | ejecucion              |        6 |     2
+ public    | acta_entrega           |        4 |     0
+ public    | constructora           |        4 |     7
+ public    | contrato_srft          |       14 |    68
+ public    | costos                 |        5 |     0
+ public    | expediente_srft        |        8 |    59
+ public    | financia               |        2 |    59
+ public    | financiamiento_srft    |        6 |    59
+ public    | firmantes              |        6 |     0
+ public    | fuente_presupuestaria  |        3 |     1
+ public    | imagenes_informe       |        8 |     0
+ public    | informe_fuente_srft    |        8 |    59
+ public    | informes               |        9 |     0
+ public    | obra                   |       16 |    59
+ public    | opcion_seleccion       |        5 |     0
+ public    | permisos               |        4 |     0
+ public    | personal               |        7 |     0
+ public    | pobladores             |        8 |     0
+ public    | presupuesto_obra       |        5 |    59
+ public    | propuestas_obras       |        9 |     0
+ public    | proyectista            |        3 |     0
+ public    | region                 |        4 |    38
+ public    | supervisor             |        2 |     0
+ public    | votos_propuestas       |        5 |     0
+ staging   | srft                   |        7 |    59
+ warehouse | dim_constructora       |        9 |     7
+ warehouse | dim_fuente             |        8 |     1
+ warehouse | dim_obra               |       22 |   118
+ warehouse | dim_personal           |       15 |     0
+ warehouse | dim_poblador           |        7 |     0
+ warehouse | dim_presupuesto        |        8 |    59
+ warehouse | dim_propuesta          |       11 |     0
+ warehouse | dim_region             |        9 |    38
+ warehouse | dim_tiempo             |       19 |  4018
+ warehouse | dim_tipo_evento        |       11 |    18
+ warehouse | fact_eventos_auditoria |       30 |    59
+ warehouse | fact_obra_mensual      |       14 |     0
+ warehouse | fact_srft              |       23 |    59
+(39 rows)
+
+

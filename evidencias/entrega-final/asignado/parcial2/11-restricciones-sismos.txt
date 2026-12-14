@@ -1,0 +1,34 @@
+actron@actronix-pc:clon$ podman exec fa-sismos-db psql -U sismos -d sismos_dw -c "SELECT c.conrelid::regclass AS tabla, count(*) FILTER (WHERE contype = 'p') AS pk, count(*) FILTER (WHERE contype = 'f') AS fk, count(*) FILTER (WHERE contype = 'u') AS uniq, count(*) FILTER (WHERE contype = 'c') AS checks FROM pg_constraint c WHERE c.connamespace IN ('public'::regnamespace, 'dw'::regnamespace) GROUP BY c.conrelid ORDER BY 1;"
+            tabla            | pk | fk | uniq | checks 
+-----------------------------+----+----+------+--------
+ dw.dim_fuente               |  1 |  0 |    1 |      0
+ dw.dim_tiempo               |  1 |  0 |    1 |      0
+ dw.dim_rango_magnitud       |  1 |  0 |    1 |      1
+ dw.dim_sismo                |  1 |  3 |    1 |      0
+ dw.fact_cruce_sismo         |  1 |  4 |    2 |      4
+ dim_economia                |  1 |  0 |    0 |      0
+ dim_sismos                  |  1 |  0 |    0 |      0
+ dim_tiempo                  |  1 |  0 |    0 |      0
+ dim_zonas                   |  1 |  0 |    0 |      0
+ fact_impacto_sismos_imputed |  0 |  4 |    0 |      0
+ dim_fuente_sismo            |  1 |  0 |    1 |      0
+ fact_cruce_usgs             |  1 |  3 |    0 |      3
+(12 rows)
+
+
+actron@actronix-pc:clon$ podman exec fa-sismos-db psql -U sismos -d sismos_dw -c "SELECT conrelid::regclass AS tabla, conname AS restriccion, regexp_replace(pg_get_constraintdef(oid), '::(text|character varying|numeric)(\[\])?', '', 'g') AS regla FROM pg_constraint WHERE conrelid IN ('fact_impacto_sismos_imputed'::regclass, 'fact_cruce_usgs'::regclass) AND contype IN ('f', 'c') ORDER BY 1, contype DESC, 2;"
+            tabla            |                 restriccion                  |                             regla                              
+-----------------------------+----------------------------------------------+----------------------------------------------------------------
+ fact_impacto_sismos_imputed | fact_impacto_sismos_imputed_id_economia_fkey | FOREIGN KEY (id_economia) REFERENCES dim_economia(id_economia)
+ fact_impacto_sismos_imputed | fact_impacto_sismos_imputed_id_sismo_fkey    | FOREIGN KEY (id_sismo) REFERENCES dim_sismos(id_sismo)
+ fact_impacto_sismos_imputed | fact_impacto_sismos_imputed_id_tiempo_fkey   | FOREIGN KEY (id_tiempo) REFERENCES dim_tiempo(id_tiempo)
+ fact_impacto_sismos_imputed | fact_impacto_sismos_imputed_id_zonas_fkey    | FOREIGN KEY (id_zonas) REFERENCES dim_zonas(id_zonas)
+ fact_cruce_usgs             | fact_cruce_usgs_id_fuente_fkey               | FOREIGN KEY (id_fuente) REFERENCES dim_fuente_sismo(id_fuente)
+ fact_cruce_usgs             | fact_cruce_usgs_id_sismo_fkey                | FOREIGN KEY (id_sismo) REFERENCES dim_sismos(id_sismo)
+ fact_cruce_usgs             | fact_cruce_usgs_id_tiempo_fkey               | FOREIGN KEY (id_tiempo) REFERENCES dim_tiempo(id_tiempo)
+ fact_cruce_usgs             | fact_cruce_usgs_check                        | CHECK (((resultado = 'ambas') = (id_usgs IS NOT NULL)))
+ fact_cruce_usgs             | fact_cruce_usgs_resultado_check              | CHECK ((resultado = ANY (ARRAY['ambas', 'solo_ssn'])))
+ fact_cruce_usgs             | fact_cruce_usgs_variante_check               | CHECK ((variante = ANY (ARRAY['corregida', 'dw_original'])))
+(10 rows)
+
+

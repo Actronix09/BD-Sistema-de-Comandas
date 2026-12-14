@@ -1,0 +1,26 @@
+actron@actronix-pc:clon$ podman exec fa-agua-db psql -U agua -d agua_dw -c "SELECT n.nspname AS esquema, c.relname AS tabla, (SELECT count(*) FROM pg_attribute a WHERE a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped) AS columnas, (xpath('/row/n/text()', query_to_xml(format('SELECT count(*) AS n FROM %I.%I', n.nspname, c.relname), false, true, '')))[1]::text::int AS filas FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.relkind IN ('r', 'p') AND n.nspname NOT IN ('pg_catalog', 'information_schema') AND NOT c.relispartition ORDER BY 1, 2;"
+ esquema |          tabla           | columnas | filas  
+---------+--------------------------+----------+--------
+ dw      | dim_indice_des           |        2 |      4
+ dw      | dim_medio_recepcion      |        2 |     19
+ dw      | dim_tiempo               |        7 |   2223
+ dw      | dim_tipo_reporte         |        4 |     23
+ dw      | dim_ubicacion            |        8 |   1550
+ dw      | fact_consumo_agua        |       12 |  70886
+ dw      | fact_reporte_agua        |       11 | 555752
+ dw      | manzana                  |        6 |  22858
+ etl     | bitacora                 |        7 |     77
+ etl     | ejecucion                |        6 |      2
+ etl     | recurso                  |        7 |      3
+ public  | dim_equivalencia_colonia |        2 |   1550
+ public  | dim_indice_des           |        2 |      4
+ public  | dim_tiempo               |        6 |   2223
+ public  | dim_ubicacion            |        5 |   1553
+ public  | fact_clima               |        7 |    181
+ public  | fact_consumo_agua        |       12 |  70886
+ public  | fact_reporte_agua        |       10 | 555752
+ staging | consumo                  |       18 |  70886
+ staging | reporte_agua             |       14 | 555752
+(20 rows)
+
+

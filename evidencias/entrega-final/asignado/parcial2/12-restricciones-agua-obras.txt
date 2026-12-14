@@ -1,0 +1,40 @@
+actron@actronix-pc:clon$ podman exec fa-agua-db psql -U agua -d agua_dw -c "SELECT conrelid::regclass AS tabla, conname AS restriccion, regexp_replace(pg_get_constraintdef(oid), '::(text|character varying|numeric)(\[\])?', '', 'g') AS regla FROM pg_constraint WHERE conrelid IN ('dw.fact_reporte_agua'::regclass, 'public.fact_reporte_agua'::regclass, 'public.dim_equivalencia_colonia'::regclass) ORDER BY 1, contype DESC, 2;"
+          tabla           |                restriccion                |                                 regla                                 
+--------------------------+-------------------------------------------+-----------------------------------------------------------------------
+ dw.fact_reporte_agua     | fact_reporte_agua_recurso_folio_key       | UNIQUE (recurso, folio)
+ dw.fact_reporte_agua     | fact_reporte_agua_pkey                    | PRIMARY KEY (id_reporte)
+ dw.fact_reporte_agua     | fact_reporte_agua_id_medio_fkey           | FOREIGN KEY (id_medio) REFERENCES dw.dim_medio_recepcion(id_medio)
+ dw.fact_reporte_agua     | fact_reporte_agua_id_tiempo_fkey          | FOREIGN KEY (id_tiempo) REFERENCES dw.dim_tiempo(id_tiempo)
+ dw.fact_reporte_agua     | fact_reporte_agua_id_tipo_fkey            | FOREIGN KEY (id_tipo) REFERENCES dw.dim_tipo_reporte(id_tipo)
+ dw.fact_reporte_agua     | fact_reporte_agua_id_ubicacion_fkey       | FOREIGN KEY (id_ubicacion) REFERENCES dw.dim_ubicacion(id_ubicacion)
+ dw.fact_reporte_agua     | fact_reporte_agua_metodo_ubicacion_check  | CHECK ((metodo_ubicacion = ANY (ARRAY['nombre', 'manzana_cercana'])))
+ dim_equivalencia_colonia | dim_equivalencia_colonia_pkey             | PRIMARY KEY (id_dw)
+ dim_equivalencia_colonia | dim_equivalencia_colonia_id_dw_fkey       | FOREIGN KEY (id_dw) REFERENCES dw.dim_ubicacion(id_ubicacion)
+ dim_equivalencia_colonia | dim_equivalencia_colonia_id_original_fkey | FOREIGN KEY (id_original) REFERENCES dim_ubicacion(id_ubicacion)
+ fact_reporte_agua        | fact_reporte_agua_pkey                    | PRIMARY KEY (recurso, folio)
+ fact_reporte_agua        | fact_reporte_agua_id_tiempo_fkey          | FOREIGN KEY (id_tiempo) REFERENCES dim_tiempo(id_tiempo)
+ fact_reporte_agua        | fact_reporte_agua_id_ubicacion_fkey       | FOREIGN KEY (id_ubicacion) REFERENCES dim_ubicacion(id_ubicacion)
+(13 rows)
+
+
+actron@actronix-pc:clon$ podman exec fa-obras-db-1 psql -U obras -d obras_publicas -c "SELECT conrelid::regclass AS tabla, conname AS restriccion, left(regexp_replace(pg_get_constraintdef(oid), '::(text|character varying|numeric)(\[\])?', '', 'g'), 100) AS regla FROM pg_constraint WHERE conrelid IN ('obra'::regclass, 'presupuesto_obra'::regclass, 'region'::regclass, 'expediente_srft'::regclass, 'warehouse.fact_srft'::regclass) AND contype IN ('c', 'u', 'f') ORDER BY 1, contype DESC, 2;"
+        tabla        |          restriccion          |                                                regla                                                 
+---------------------+-------------------------------+------------------------------------------------------------------------------------------------------
+ region              | region_barrio_origen          | CHECK (((id_region ~~ 'SRFT:%') OR (barrio IS NOT NULL)))
+ obra                | obra_codigo_expediente_key    | UNIQUE (codigo_expediente)
+ obra                | constructora                  | FOREIGN KEY (id_constructora) REFERENCES constructora(id_constructora)
+ obra                | region                        | FOREIGN KEY (id_region) REFERENCES region(id_region)
+ obra                | supervisor                    | FOREIGN KEY (codigo_supervisor) REFERENCES supervisor(codigo_personal)
+ obra                | obra_requisitos_origen        | CHECK ((((origen_datos = 'SHCP_SRFT') AND (folio_fuente IS NOT NULL) AND (fuente_url IS NOT NULL)) O
+ presupuesto_obra    | presupuesto_obra_id_obra_key  | UNIQUE (id_obra)
+ presupuesto_obra    | obra_rel                      | FOREIGN KEY (id_obra) REFERENCES obra(id_obra)
+ presupuesto_obra    | proyectistacargo              | FOREIGN KEY (id_proyectista) REFERENCES proyectista(codigo_personal)
+ presupuesto_obra    | presupuesto_requisitos_origen | CHECK (((origen_datos = 'SHCP_SRFT') OR ((origen_datos = 'OPERATIVO') AND (id_proyectista IS NOT NUL
+ warehouse.fact_srft | fact_srft_obra_key_fkey       | FOREIGN KEY (obra_key) REFERENCES warehouse.dim_obra(obra_key)
+ warehouse.fact_srft | fact_srft_tiempo_key_fkey     | FOREIGN KEY (tiempo_key) REFERENCES warehouse.dim_tiempo(tiempo_key)
+ expediente_srft     | expediente_srft_folio_key     | UNIQUE (folio)
+ expediente_srft     | expediente_srft_folio_fkey    | FOREIGN KEY (folio) REFERENCES warehouse.fact_srft(folio)
+ expediente_srft     | expediente_srft_id_obra_fkey  | FOREIGN KEY (id_obra) REFERENCES obra(id_obra)
+(15 rows)
+
+

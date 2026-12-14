@@ -1,0 +1,31 @@
+---
+title: Agua · reportes de SACMEX
+config:
+  theme: base
+  fontFamily: "Inter, DejaVu Sans, sans-serif"
+  themeVariables:
+    darkMode: true
+    background: "#11161c"
+    fontFamily: "Inter, Noto Sans, DejaVu Sans, sans-serif"
+    fontSize: "16px"
+    primaryColor: "#1a2129"
+    primaryBorderColor: "#5b9cf5"
+    primaryTextColor: "#e6edf3"
+    lineColor: "#8b98a5"
+    edgeLabelBackground: "#11161c"
+    titleColor: "#f0883e"
+  flowchart:
+    curve: basis
+    nodeSpacing: 50
+    rankSpacing: 60
+    padding: 16
+---
+flowchart LR
+  A[CSV oficiales SACMEX] --> B[Validación en Python]
+  B --> C[staging]
+  C --> D[dw: normalización y ubicación]
+  D --> E[public.fact_reporte_agua]
+  F[DW original: consumo y clima] --> E
+  E --> G[API y gráfico mensual]
+  D --> H[Análisis de colonias y mapas]
+  F --> I[Frontend original conectado]

@@ -1,0 +1,22 @@
+actron@actronix-pc:clon$ podman exec fa-sismos-db psql -U sismos -d sismos_dw -c "SELECT n.nspname AS esquema, c.relname AS tabla, (SELECT count(*) FROM pg_attribute a WHERE a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped) AS columnas, (xpath('/row/n/text()', query_to_xml(format('SELECT count(*) AS n FROM %I.%I', n.nspname, c.relname), false, true, '')))[1]::text::int AS filas FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.relkind IN ('r', 'p') AND n.nspname NOT IN ('pg_catalog', 'information_schema') AND NOT c.relispartition ORDER BY 1, 2;"
+ esquema |            tabla            | columnas | filas  
+---------+-----------------------------+----------+--------
+ dw      | dim_fuente                  |        8 |      2
+ dw      | dim_rango_magnitud          |        4 |      6
+ dw      | dim_sismo                   |       20 | 340547
+ dw      | dim_tiempo                  |        7 |  17100
+ dw      | fact_cruce_sismo            |       14 | 114958
+ etl     | bitacora                    |        7 |     33
+ etl     | ejecucion                   |        6 |      2
+ public  | dim_economia                |        9 |     32
+ public  | dim_fuente_sismo            |        7 |      2
+ public  | dim_sismos                  |        8 | 319592
+ public  | dim_tiempo                  |        7 | 319592
+ public  | dim_zonas                   |        6 |     32
+ public  | fact_cruce_usgs             |       18 |  97431
+ public  | fact_impacto_sismos_imputed |        9 | 196576
+ staging | ssn_evento                  |       12 | 315497
+ staging | usgs_evento                 |       22 |  25050
+(16 rows)
+
+

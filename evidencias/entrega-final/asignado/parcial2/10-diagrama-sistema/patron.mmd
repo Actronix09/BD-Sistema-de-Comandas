@@ -1,0 +1,29 @@
+---
+title: Fuentes alternas · patrón común de los tres almacenes
+config:
+  theme: base
+  fontFamily: "Inter, DejaVu Sans, sans-serif"
+  themeVariables:
+    darkMode: true
+    background: "#11161c"
+    fontFamily: "Inter, Noto Sans, DejaVu Sans, sans-serif"
+    fontSize: "16px"
+    primaryColor: "#1a2129"
+    primaryBorderColor: "#5b9cf5"
+    primaryTextColor: "#e6edf3"
+    lineColor: "#8b98a5"
+    edgeLabelBackground: "#11161c"
+    titleColor: "#f0883e"
+  flowchart:
+    curve: basis
+    nodeSpacing: 50
+    rankSpacing: 60
+    padding: 16
+---
+flowchart LR
+  F[Fuente oficial] --> E[ETL en Python: extracción, validación y bitácora]
+  E --> S[staging]
+  S --> N[Hecho nuevo]
+  O[DW original del artículo] --> N
+  N --> A[API Flask y tablero]
+  N --> I[Interfaz original del artículo]

@@ -1,0 +1,31 @@
+---
+title: Obra pública · registros de la SHCP
+config:
+  theme: base
+  fontFamily: "Inter, DejaVu Sans, sans-serif"
+  themeVariables:
+    darkMode: true
+    background: "#11161c"
+    fontFamily: "Inter, Noto Sans, DejaVu Sans, sans-serif"
+    fontSize: "16px"
+    primaryColor: "#1a2129"
+    primaryBorderColor: "#5b9cf5"
+    primaryTextColor: "#e6edf3"
+    lineColor: "#8b98a5"
+    edgeLabelBackground: "#11161c"
+    titleColor: "#f0883e"
+  flowchart:
+    curve: basis
+    nodeSpacing: 50
+    rankSpacing: 60
+    padding: 16
+---
+flowchart LR
+  A[SHCP: ZIP oficial 2025] --> B[CSV: entidad 15 y municipio 86]
+  B --> C[Validación y SHA-256]
+  C --> D[staging.srft: originales y relaciones]
+  D --> E[warehouse.dim_obra original]
+  F[warehouse.dim_tiempo original] --> G[warehouse.fact_srft nuevo]
+  E --> G
+  G --> H[Backend Flask original: blueprint srft]
+  H --> I[Mapa, tabla, filtros y presupuesto]

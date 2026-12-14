@@ -1,0 +1,32 @@
+---
+title: Sismos · validación cruzada SSN ↔ USGS ComCat
+config:
+  theme: base
+  fontFamily: "Inter, DejaVu Sans, sans-serif"
+  themeVariables:
+    darkMode: true
+    background: "#11161c"
+    fontFamily: "Inter, Noto Sans, DejaVu Sans, sans-serif"
+    fontSize: "16px"
+    primaryColor: "#1a2129"
+    primaryBorderColor: "#5b9cf5"
+    primaryTextColor: "#e6edf3"
+    lineColor: "#8b98a5"
+    edgeLabelBackground: "#11161c"
+    titleColor: "#f0883e"
+  flowchart:
+    curve: basis
+    nodeSpacing: 50
+    rankSpacing: 60
+    padding: 16
+---
+flowchart LR
+  A[USGS ComCat: FDSN API] --> B[Python validation]
+  S[Paper DW: SSN SQL] --> B
+  B --> C[staging]
+  C --> D[dw: SSN ↔ USGS cross-match]
+  S --> O[public: original DW]
+  D --> E[public.fact_cruce_usgs]
+  O --> E
+  D --> G[API and validation dashboard]
+  E --> H[Connected original PHP frontend]
